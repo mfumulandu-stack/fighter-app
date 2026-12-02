@@ -7,7 +7,35 @@
 // durchspielen kann. index.ts prueft nur noch die Signatur und ruft
 // handleStripeEvent() auf.
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+// ── Monatsbeitrag gilt fuer den KALENDERMONAT ──
+// Wer im Dezember zahlt, ist bis Ende Dezember dabei - nicht "30 Tage ab
+// Zahlung". Das Monatsende wird nach deutscher Zeit (Europe/Berlin, inkl.
+// Sommerzeit) berechnet: letzte Millisekunde des Monats um 23:59:59.999.
+const BERLIN = "Europe/Berlin";
+
+function berlinParts(utcMs) {
+  const p = new Intl.DateTimeFormat("en-US", {
+    timeZone: BERLIN, hourCycle: "h23",
+    year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric",
+  }).formatToParts(new Date(utcMs));
+  const g = (t) => Number(p.find((x) => x.type === t).value);
+  return { y: g("year"), m: g("month"), d: g("day"), h: g("hour"), mi: g("minute"), s: g("second") };
+}
+
+function berlinOffsetMs(utcMs) {
+  const q = berlinParts(utcMs);
+  return Date.UTC(q.y, q.m - 1, q.d, q.h, q.mi, q.s) - Math.floor(utcMs / 1000) * 1000;
+}
+
+export function endOfMonthBerlin(nowMs) {
+  const { y, m } = berlinParts(nowMs);
+  const nextMonthWall = Date.UTC(y, m, 1, 0, 0, 0); // 1. des Folgemonats, 00:00 Berliner Uhrzeit
+  // Die Umstellung Sommer-/Winterzeit liegt nie genau am Monatswechsel, der
+  // Versatz kurz davor ist also der richtige.
+  const offset = berlinOffsetMs(nextMonthWall - 2 * 60 * 60 * 1000);
+  return nextMonthWall - offset - 1;
+}
 
 // ── Signatur ──────────────────────────────────────────────────────────────
 
@@ -158,7 +186,7 @@ export async function handleStripeEvent(event, deps) {
     if (await existsBySession("event_memberships", session.id)) {
       return ok({ duplicate: true });
     }
-    const validUntil = new Date(now() + 30 * DAY_MS).toISOString();
+    const validUntil = new Date(endOfMonthBerlin(now())).toISOString();
     const ins = await rest("event_memberships", {
       method: "POST",
       headers: { Prefer: "return=minimal" },

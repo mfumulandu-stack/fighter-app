@@ -19,6 +19,7 @@ import React, { useState, useEffect } from 'react';
 import { SUPA_URL, SUPA_KEY, RED, APP_STORE_ID } from './constants';
 import { adminFetch, uploadPhoto } from './supabaseApi';
 import { photoFn, REASON_LABEL } from './photoCheck';
+import { sortEventsForAdmin } from './eventOrder';
 import { buildTimeSeries, activeUserCounts, countSince, equipmentRanking, totalEquipmentClicks, eventRevenue, eventParticipationStats, gymStats, rankingActiveCount, DAY_MS } from './adminAnalytics';
 import { participantStatus, adminStatusLabel, capacityCount, paidAmount, revenueOf, paidCount, activeMembersFor, unpaidRows } from './eventPayment';
 
@@ -855,7 +856,7 @@ export default function AdminPanel({
                   <div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noEvents}</div>
                 ):(
                   <div style={{display:'flex',flexDirection:'column',gap:8}}>
-                    {[...events].sort((a,b)=>new Date(a.event_date)-new Date(b.event_date)).map(ev=>{
+                    {sortEventsForAdmin(events).map(ev=>{
                       const parts=eventParticipants[ev.id]||[];
                       const typeColors={'Sparring':RED,'Community Training':'#27ae60','Wettkampf':'#d4a017','Open Mat':'#2980b9','Seminar':'#8e44ad'};
                       const color=typeColors[ev.event_type]||RED;

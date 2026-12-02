@@ -29,6 +29,8 @@ import OnboardingTour from './OnboardingTour';
 import SwipeableChatRow from './SwipeableChatRow';
 import ErrorBoundary from './ErrorBoundary';
 import ImgPositionEditor from './ImgPositionEditor';
+import PhotoCropEditor from './PhotoCropEditor';
+import { sortEventsForApp } from './eventOrder';
 import { rankCompare } from './rankOrder';
 import CityPicker from './CityPicker';
 import { loadCityIndex, nearestCity } from './cityIndex';
@@ -238,6 +240,7 @@ function MainApp(){
   const [imgEditorSrc,setImgEditorSrc]=useState(null);
   const [imgEditorCallback,setImgEditorCallback]=useState(null);
   const [showImgEditor,setShowImgEditor]=useState(false);
+  const [cropReq,setCropReq]=useState(null); // Bildausschnitt-Editor: {file,done}
   const [recentSwiped,setRecentSwiped]=useState([]);
   const [whoLikedMe,setWhoLikedMe]=useState([]);
   const [adminMessages,setAdminMessages]=useState([]);
@@ -1334,25 +1337,10 @@ function MainApp(){
         data=await r.json();
       }
       if(Array.isArray(data)){
-        // Anzeige-Reihenfolge: kommende Events zuerst (das naechste ganz
-        // oben), erst danach vergangene Events (am weitesten zurueckliegende
-        // ganz unten). So rutscht ein Event automatisch nach unten, sobald
-        // sein Termin verstrichen ist - ganz ohne dass irgendwer die Liste
-        // von Hand neu sortiert. "isPast" hier bewusst genauso berechnet wie
-        // weiter unten beim Rendern (nur das Datum, ohne Uhrzeit), damit
-        // Sortierung und die "Vergangen"-Markierung immer zusammenpassen.
-        const heute=new Date(new Date().toDateString());
-        data=[...data].sort((a,b)=>{
-          const aPast=!!(a.event_date&&new Date(a.event_date)<heute);
-          const bPast=!!(b.event_date&&new Date(b.event_date)<heute);
-          if(aPast!==bPast)return aPast?1:-1;
-          const aKey=(a.event_date||'')+' '+(a.event_time||'00:00');
-          const bKey=(b.event_date||'')+' '+(b.event_time||'00:00');
-          if(aKey===bKey)return 0;
-          // Kommende Events: das naechste zuerst (aufsteigend).
-          // Vergangene Events: das zuletzt verstrichene zuerst (absteigend).
-          return aPast?(aKey<bKey?1:-1):(aKey<bKey?-1:1);
-        });
+        // Anzeige-Reihenfolge: kommende Events zuerst, das zuletzt geschaltete
+        // (created_at) ganz oben. Danach vergangene Events, das zuletzt
+        // verstrichene zuerst. Die Regeln stehen in eventOrder.js (getestet).
+        data=sortEventsForApp(data);
         // Load participants count for each event
         const parts={};
         await Promise.all(data.map(async ev=>{
@@ -2234,39 +2222,50 @@ function MainApp(){
     });
   }
 
+  // Bildausschnitt waehlen (Raster + Vorschau), danach erst hochladen. Ist das
+  // Bild nicht lesbar (exotisches Format), laeuft es wie frueher direkt
+  // komprimiert durch - siehe onLoadError beim Editor.
+  function openCrop(file,done){setCropReq({file,done});}
+
   async function handlePhoto(e){
-    const file=e.target.files[0];if(!file||!session)return;
-    setUploading(true);
-    setAvatarPreview(URL.createObjectURL(file));
-    showMsg(L('Foto wird komprimiert...', 'Compressing photo...', 'Compression de la photo...', 'Comprimiendo foto...'));
-    try{
-      const compressed=await compressImage(file,800,0.82);
-      const sizeMB=(compressed.size/1024/1024).toFixed(1);
-      const path='fighter_'+session.userId+'_'+Date.now()+'.jpg';
-      const url=await uploadPhoto(compressed,path,session.token);
-      if(url){setAvatarUrl(url);showMsg(L('Foto hochgeladen! (','Photo uploaded! (','Photo chargée ! (','¡Foto subida! (')+sizeMB+'MB)');}
-      else showMsg('Upload fehlgeschlagen');
-    }catch{showMsg('Upload fehlgeschlagen');}
-    setUploading(false);
+    const file=e.target.files[0];e.target.value='';
+    if(!file||!session)return;
+    openCrop(file,async(cropped)=>{
+      setUploading(true);
+      setAvatarPreview(URL.createObjectURL(cropped));
+      // Das Gesicht liegt nach dem Zuschneiden in der Mitte.
+      setProfile(p=>({...p,imgPosX:50,imgPosY:50}));
+      showMsg(L('Foto wird hochgeladen...', 'Uploading photo...', 'Chargement de la photo...', 'Subiendo foto...'));
+      try{
+        const sizeMB=(cropped.size/1024/1024).toFixed(1);
+        const path='fighter_'+session.userId+'_'+Date.now()+'.jpg';
+        const url=await uploadPhoto(cropped,path,session.token);
+        if(url){setAvatarUrl(url);showMsg(L('Foto hochgeladen! (','Photo uploaded! (','Photo chargée ! (','¡Foto subida! (')+sizeMB+'MB)');}
+        else showMsg('Upload fehlgeschlagen');
+      }catch{showMsg('Upload fehlgeschlagen');}
+      setUploading(false);
+    });
   }
 
   async function handleCoachAvatarUpload(e){
-    const file=e.target.files[0];if(!file||!session)return;
-    setUploadingCoachAvatar(true);
-    setCoachAvatarPreview(URL.createObjectURL(file));
-    showMsg(L('Trainer-Foto wird komprimiert...', 'Compressing coach photo...', 'Compression de la photo du coach...', 'Comprimiendo foto de entrenador...'));
-    try{
-      const compressed=await compressImage(file,800,0.82);
-      const path='coach_'+session.userId+'_'+Date.now()+'.jpg';
-      const url=await uploadPhoto(compressed,path,session.token);
-      if(url){
-        setCoachAvatarPreview(url);
-        setProfile(p=>({...p,coachAvatarUrl:url}));
-        setEditProfile(p=>({...p,coachAvatarUrl:url}));
-        showMsg(L('Trainer-Foto hochgeladen!', 'Coach photo uploaded!', 'Photo du coach chargée !', '¡Foto de entrenador subida!'));
-      }else showMsg('Upload fehlgeschlagen');
-    }catch{showMsg('Upload fehlgeschlagen');}
-    setUploadingCoachAvatar(false);
+    const file=e.target.files[0];e.target.value='';
+    if(!file||!session)return;
+    openCrop(file,async(cropped)=>{
+      setUploadingCoachAvatar(true);
+      setCoachAvatarPreview(URL.createObjectURL(cropped));
+      showMsg(L('Trainer-Foto wird hochgeladen...', 'Uploading coach photo...', 'Chargement de la photo du coach...', 'Subiendo foto de entrenador...'));
+      try{
+        const path='coach_'+session.userId+'_'+Date.now()+'.jpg';
+        const url=await uploadPhoto(cropped,path,session.token);
+        if(url){
+          setCoachAvatarPreview(url);
+          setProfile(p=>({...p,coachAvatarUrl:url}));
+          setEditProfile(p=>({...p,coachAvatarUrl:url}));
+          showMsg(L('Trainer-Foto hochgeladen!', 'Coach photo uploaded!', 'Photo du coach chargée !', '¡Foto de entrenador subida!'));
+        }else showMsg('Upload fehlgeschlagen');
+      }catch{showMsg('Upload fehlgeschlagen');}
+      setUploadingCoachAvatar(false);
+    });
   }
 
   async function handleGalleryUpload(e){
@@ -3184,6 +3183,10 @@ function MainApp(){
     <div style={{height:'100dvh',overflowY:'auto',WebkitOverflowScrolling:'touch',background:'#f5f5f7',display:'flex',flexDirection:'column',alignItems:'center',padding:'0 0 40px'}}>
       <style>{css}</style>
       {showImgEditor&&imgEditorSrc&&<ImgPositionEditor src={imgEditorSrc} onSave={imgEditorCallback} onCancel={()=>setShowImgEditor(false)}/>}
+      {cropReq&&<PhotoCropEditor file={cropReq.file} L={L}
+        onCancel={()=>setCropReq(null)}
+        onDone={async(blob)=>{const r=cropReq;setCropReq(null);await r.done(blob);}}
+        onLoadError={async()=>{const r=cropReq;setCropReq(null);await r.done(await compressImage(r.file,800,0.82));}}/>}
       <div style={{width:'100%',maxWidth:420,padding:'calc(32px + env(safe-area-inset-top)) 24px 0',textAlign:'center'}}>
         <div className='rj fadeUp' style={{fontSize:64,color:'#1a1a1a',letterSpacing:6,lineHeight:1}}>FIGHTER</div>
         <div style={{color:RED,fontSize:11,letterSpacing:7,marginTop:5,fontWeight:600}}>{L('FINDE DEINEN GEGNER', 'FIND YOUR OPPONENT', 'TROUVE TON ADVERSAIRE', 'ENCUENTRA A TU RIVAL')}</div>
@@ -3290,10 +3293,11 @@ function MainApp(){
                   style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'#e0e0e0'),background:profile.isPro===val?'#fdf0ef':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
                   <div style={{fontSize:26,marginBottom:4}}>{icon}</div>
                   <div style={{color:profile.isPro===val?RED:'#555',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
-                  <div style={{color:'#aaa',fontSize:10,marginTop:2}}>{val?L('Wettkampf-Erfahrung', 'Competition experience', 'Expérience en compétition', 'Experiencia en competición'):L('Einsteiger / Hobbyist', 'Beginner / hobbyist', 'Débutant / amateur', 'Principiante / aficionado')}</div>
+                  <div style={{color:'#aaa',fontSize:10,marginTop:2}}>{val?L('Profi-Vertrag oder Geld verdient', 'Pro contract or paid fights', 'Contrat pro ou combats rémunérés', 'Contrato profesional o combates pagados'):L('Alles andere – auch mit Wettkämpfen', 'Everything else – even with competitions', 'Tout le reste – même avec des compétitions', 'Todo lo demás – también con competiciones')}</div>
                 </button>
               ))}
             </div>
+            <div style={{color:'#999',fontSize:11,lineHeight:1.5,marginTop:8}}>{L('Profi bist du nur mit Profi-Vertrag oder wenn du mit Kämpfen Geld verdienst. Alles andere ist Amateur – auch mit Wettkampf-Erfahrung.', 'You are only a pro with a professional contract or if you earn money from fighting. Everything else is amateur – even with competition experience.', 'Tu n’es pro que si tu as un contrat professionnel ou si tu gagnes de l’argent en combattant. Tout le reste est amateur – même avec de l’expérience en compétition.', 'Solo eres profesional con un contrato profesional o si ganas dinero peleando. Todo lo demás es amateur, incluso con experiencia en competición.')}</div>
             <Lbl>{L('Land', 'Country', 'Pays', 'País')}</Lbl>
             <div style={{display:'flex',flexWrap:'wrap',gap:7,marginTop:2}}>
               {[['🇩🇪','DE','Deutschland'],['🇦🇹','AT','Österreich'],['🇨🇭','CH','Schweiz'],['🇫🇷','FR','Frankreich'],['🇬🇧','GB','UK'],['🇺🇸','US','USA'],['🇳🇱','NL','Niederlande'],['🇧🇪','BE','Belgien'],['🇮🇹','IT','Italien'],['🇪🇸','ES','Spanien'],['🇧🇬','BG','Bulgarien'],['🇭🇷','HR','Kroatien'],['🇨🇾','CY','Zypern'],['🇨🇿','CZ','Tschechien'],['🇩🇰','DK','Dänemark'],['🇪🇪','EE','Estland'],['🇫🇮','FI','Finnland'],['🇬🇷','GR','Griechenland'],['🇭🇺','HU','Ungarn'],['🇮🇪','IE','Irland'],['🇱🇻','LV','Lettland'],['🇱🇹','LT','Litauen'],['🇱🇺','LU','Luxemburg'],['🇲🇹','MT','Malta'],['🇵🇱','PL','Polen'],['🇵🇹','PT','Portugal'],['🇷🇴','RO','Rumänien'],['🇸🇰','SK','Slowakei'],['🇸🇮','SI','Slowenien'],['🇸🇪','SE','Schweden'],['🌍','OTHER','Andere']].map(([flag,code,name])=>(
@@ -3539,6 +3543,11 @@ function MainApp(){
     <div style={{height:'100dvh',background:darkMode?'#1a1a1a':'#f5f5f7',fontFamily:'DM Sans,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd}>
       <style>{css}</style>
       {msg&&<div style={{position:'fixed',top:60,left:'50%',transform:'translateX(-50%)',background:'#fff',border:'1px solid '+RED,borderRadius:14,padding:'10px 18px',color:'#1a1a1a',fontSize:13,zIndex:9999,fontWeight:600,boxShadow:'0 4px 20px rgba(0,0,0,0.1)',whiteSpace:'pre-wrap',wordBreak:'break-word',maxWidth:'92vw',lineHeight:1.4}}>{msg}</div>}
+
+      {cropReq&&<PhotoCropEditor file={cropReq.file} L={L}
+        onCancel={()=>setCropReq(null)}
+        onDone={async(blob)=>{const r=cropReq;setCropReq(null);await r.done(blob);}}
+        onLoadError={async()=>{const r=cropReq;setCropReq(null);await r.done(await compressImage(r.file,800,0.82));}}/>}
 
       {/* SLIDE-OUT MENU OVERLAY */}
       {showMenu&&(
@@ -4303,20 +4312,23 @@ function MainApp(){
                       <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:8}}>{L('PROFILBILD', 'PROFILE PHOTO', 'PHOTO DE PROFIL', 'FOTO DE PERFIL')}</div>
                       <label style={{cursor:'pointer',display:'inline-block',position:'relative'}}>
                         <input type='file' accept='image/*' style={{display:'none'}} onChange={async(e)=>{
-                          const file=e.target.files[0];if(!file||!session)return;
-                          showMsg(L('Foto wird hochgeladen...', 'Uploading photo...', 'Chargement de la photo...', 'Subiendo foto...'));
-                          const compressed=await compressImage(file,800,0.82);
-                          const path='fighter_'+session.userId+'_'+Date.now()+'.jpg';
-                          const url=await uploadPhoto(compressed,path,session.token);
-                          if(url){
-                            setAvatarUrl(url);setAvatarPreview(url);
-                            await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{
-                              method:'PATCH',
-                              headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},
-                              body:JSON.stringify({avatar_url:url})
-                            });
-                            showMsg(L('Foto geändert ✓', 'Photo changed ✓', 'Photo modifiée ✓', 'Foto cambiada ✓'));
-                          }
+                          const file0=e.target.files[0];e.target.value='';
+                          if(!file0||!session)return;
+                          openCrop(file0,async(compressed)=>{
+                            showMsg(L('Foto wird hochgeladen...', 'Uploading photo...', 'Chargement de la photo...', 'Subiendo foto...'));
+                            const path='fighter_'+session.userId+'_'+Date.now()+'.jpg';
+                            const url=await uploadPhoto(compressed,path,session.token);
+                            if(url){
+                              setAvatarUrl(url);setAvatarPreview(url);
+                              setProfile(p=>({...p,imgPosX:50,imgPosY:50}));
+                              await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{
+                                method:'PATCH',
+                                headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},
+                                body:JSON.stringify({avatar_url:url,img_pos_x:50,img_pos_y:50})
+                              });
+                              showMsg(L('Foto geändert ✓', 'Photo changed ✓', 'Photo modifiée ✓', 'Foto cambiada ✓'));
+                            }else showMsg('Upload fehlgeschlagen');
+                          });
                         }}/>
                         <div style={{width:80,height:80,borderRadius:'50%',overflow:'hidden',border:'3px solid '+RED,background:'#f0f0f0',margin:'0 auto',position:'relative'}}>
                           {avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:28}}>👤</div>}
@@ -4382,6 +4394,7 @@ function MainApp(){
                           </button>
                         ))}
                       </div>
+                      <div style={{color:'#999',fontSize:11,lineHeight:1.5,marginTop:8}}>{L('Profi bist du nur mit Profi-Vertrag oder wenn du mit Kämpfen Geld verdienst. Alles andere ist Amateur – auch mit Wettkampf-Erfahrung.', 'You are only a pro with a professional contract or if you earn money from fighting. Everything else is amateur – even with competition experience.', 'Tu n’es pro que si tu as un contrat professionnel ou si tu gagnes de l’argent en combattant. Tout le reste est amateur – même avec de l’expérience en compétition.', 'Solo eres profesional con un contrato profesional o si ganas dinero peleando. Todo lo demás es amateur, incluso con experiencia en competición.')}</div>
                     </div>
                     <div>
                       <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:8}}>{L('LAND', 'COUNTRY', 'PAYS', 'PAÍS')}</div>
@@ -4557,56 +4570,6 @@ function MainApp(){
               {profile.bio&&<div style={{color:'#aaa',fontSize:12,marginTop:6,fontStyle:'italic'}}>'{profile.bio}'</div>}
             </div>
 
-            {/* FREUNDE EINLADEN / REWARD-SYSTEM */}
-            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.06)'}}>
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('🎁 FREUNDE EINLADEN', '🎁 INVITE FRIENDS', '🎁 INVITER DES AMIS', '🎁 INVITA A AMIGOS')}</div>
-                <div style={{color:RED,fontSize:13,fontWeight:700}}>{myProfile?.referral_count||0} {(myProfile?.referral_count||0)===1?'Freund':'Freunde'}</div>
-              </div>
-              <div style={{color:darkMode?'#999':'#666',fontSize:12,marginBottom:12,lineHeight:1.4}}>
-                {L('Lade Freunde mit deinem Link ein. Jeder, der sich registriert und sein Profil fertig anlegt, schaltet dir den nächsten Marken-Rabattcode bei Equipment und Supplements frei.','Invite friends with your link. Everyone who signs up and completes their profile unlocks your next brand discount code in Equipment and Supplements.',"Invite des amis avec ton lien. Chaque personne qui s'inscrit et termine son profil débloque pour toi le prochain code de remise de marque dans Équipement et Compléments.",'Invita a amigos con tu enlace. Cada persona que se registre y complete su perfil te desbloquea el siguiente código de descuento de marca en Equipamiento y Suplementos.')}
-              </div>
-              {myProfile?.id&&(
-                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert! 📋', 'Code copied! 📋', 'Code copié ! 📋', '¡Código copiado! 📋'));}}
-                  style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px dashed '+RED+'88',marginBottom:10,cursor:'pointer'}}>
-                  <div>
-                    <div style={{color:darkMode?'#999':'#777',fontSize:10,letterSpacing:1}}>{L('DEIN EINLADUNGSCODE', 'YOUR INVITE CODE', 'TON CODE D\'INVITATION', 'TU CÓDIGO DE INVITACIÓN')}</div>
-                    <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:4}}>{inviteCodeOf(myProfile.id)}</div>
-                  </div>
-                  <div style={{color:RED,fontSize:11,fontWeight:700}}>{L('KOPIEREN', 'COPY', 'COPIER', 'COPIAR')}</div>
-                </div>
-              )}
-              <button onClick={()=>{
-                const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
-                const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
-                if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
-                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'));}
-              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
-                {L('🔗 EINLADUNGSLINK TEILEN', '🔗 SHARE INVITE LINK', '🔗 PARTAGER LE LIEN D\'INVITATION', '🔗 COMPARTIR ENLACE DE INVITACIÓN')}
-              </button>
-              <div style={{display:'flex',flexDirection:'column',gap:8}}>
-                {[['🛒 Equipment','equipment',()=>{setShowEquipment(true);}],['💊 Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
-                  const refCount=myProfile?.referral_count||0;
-                  const cat=rewardBrands[key]||{order:[],labelByKey:{}};
-                  const total=cat.order.length;
-                  const unlockedN=Math.min(refCount,total);
-                  const nextBrandKey=unlockedN<total?cat.order[unlockedN]:null;
-                  const nextBrandLabel=nextBrandKey?cat.labelByKey[nextBrandKey]:null;
-                  return (
-                    <div key={key} onClick={openScreen} role='button' style={{padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer'}}>
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                        <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>{label}</span>
-                        <span style={{color:total>0&&unlockedN===total?'#27ae60':RED,fontSize:12,fontWeight:700}}>{unlockedN}/{total} Marken</span>
-                      </div>
-                      {total===0&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>{L('Noch keine Marken-Rabatte hier', 'No brand discounts here yet', 'Pas encore de remises de marques ici', 'Aún no hay descuentos de marcas aquí')}</div>}
-                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>🔒 Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
-                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('✅ Alle Marken-Codes freigeschaltet!', '✅ All brand codes unlocked!', '✅ Tous les codes de marque sont débloqués !', '✅ ¡Todos los códigos de marca desbloqueados!')}</div>}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* GALERIE */}
             <div style={{marginBottom:9}}>
               <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>📸 FOTOS ({myGallery.length}/3)</div>
@@ -4666,6 +4629,55 @@ function MainApp(){
             <button onClick={saveProfile} disabled={saving} style={{width:'100%',padding:'14px',borderRadius:10,background:saving?'#eee':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:saving?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer',transition:'all 0.2s'}}>
               {saving?t.saving:t.saveProfil}
             </button>
+            {/* FREUNDE EINLADEN / REWARD-SYSTEM */}
+            <div style={{marginTop:11,background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.06)'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
+                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('🎁 FREUNDE EINLADEN', '🎁 INVITE FRIENDS', '🎁 INVITER DES AMIS', '🎁 INVITA A AMIGOS')}</div>
+                <div style={{color:RED,fontSize:13,fontWeight:700}}>{myProfile?.referral_count||0} {(myProfile?.referral_count||0)===1?'Freund':'Freunde'}</div>
+              </div>
+              <div style={{color:darkMode?'#999':'#666',fontSize:12,marginBottom:12,lineHeight:1.4}}>
+                {L('Lade Freunde mit deinem Link ein. Jeder, der sich registriert und sein Profil fertig anlegt, schaltet dir den nächsten Marken-Rabattcode bei Equipment und Supplements frei.','Invite friends with your link. Everyone who signs up and completes their profile unlocks your next brand discount code in Equipment and Supplements.',"Invite des amis avec ton lien. Chaque personne qui s'inscrit et termine son profil débloque pour toi le prochain code de remise de marque dans Équipement et Compléments.",'Invita a amigos con tu enlace. Cada persona que se registre y complete su perfil te desbloquea el siguiente código de descuento de marca en Equipamiento y Suplementos.')}
+              </div>
+              {myProfile?.id&&(
+                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert! 📋', 'Code copied! 📋', 'Code copié ! 📋', '¡Código copiado! 📋'));}}
+                  style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px dashed '+RED+'88',marginBottom:10,cursor:'pointer'}}>
+                  <div>
+                    <div style={{color:darkMode?'#999':'#777',fontSize:10,letterSpacing:1}}>{L('DEIN EINLADUNGSCODE', 'YOUR INVITE CODE', 'TON CODE D\'INVITATION', 'TU CÓDIGO DE INVITACIÓN')}</div>
+                    <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:4}}>{inviteCodeOf(myProfile.id)}</div>
+                  </div>
+                  <div style={{color:RED,fontSize:11,fontWeight:700}}>{L('KOPIEREN', 'COPY', 'COPIER', 'COPIAR')}</div>
+                </div>
+              )}
+              <button onClick={()=>{
+                const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
+                const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
+                if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
+                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'));}
+              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
+                {L('🔗 EINLADUNGSLINK TEILEN', '🔗 SHARE INVITE LINK', '🔗 PARTAGER LE LIEN D\'INVITATION', '🔗 COMPARTIR ENLACE DE INVITACIÓN')}
+              </button>
+              <div style={{display:'flex',flexDirection:'column',gap:8}}>
+                {[['🛒 Equipment','equipment',()=>{setShowEquipment(true);}],['💊 Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
+                  const refCount=myProfile?.referral_count||0;
+                  const cat=rewardBrands[key]||{order:[],labelByKey:{}};
+                  const total=cat.order.length;
+                  const unlockedN=Math.min(refCount,total);
+                  const nextBrandKey=unlockedN<total?cat.order[unlockedN]:null;
+                  const nextBrandLabel=nextBrandKey?cat.labelByKey[nextBrandKey]:null;
+                  return (
+                    <div key={key} onClick={openScreen} role='button' style={{padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer'}}>
+                      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                        <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>{label}</span>
+                        <span style={{color:total>0&&unlockedN===total?'#27ae60':RED,fontSize:12,fontWeight:700}}>{unlockedN}/{total} Marken</span>
+                      </div>
+                      {total===0&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>{L('Noch keine Marken-Rabatte hier', 'No brand discounts here yet', 'Pas encore de remises de marques ici', 'Aún no hay descuentos de marcas aquí')}</div>}
+                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>🔒 Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
+                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('✅ Alle Marken-Codes freigeschaltet!', '✅ All brand codes unlocked!', '✅ Tous les codes de marque sont débloqués !', '✅ ¡Todos los códigos de marca desbloqueados!')}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             {/* VERIFIZIERTER KAMPFREKORD */}
             <div id='record-verify-box' style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginTop:8,marginBottom:8}}>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:10}}>{L('🏅 KAMPFREKORD VERIFIZIEREN', '🏅 VERIFY FIGHT RECORD', '🏅 VÉRIFIER LE PALMARÈS', '🏅 VERIFICAR RÉCORD DE COMBATE')}</div>

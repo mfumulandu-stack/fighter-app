@@ -8,6 +8,7 @@ import {
   handleStripeEvent,
   verifyStripeSignature,
   isPaidSession,
+  endOfMonthBerlin,
 } from '../supabase/functions/stripe-webhook/logic.js';
 
 const SUPA = 'https://x.supabase.co';
@@ -284,16 +285,48 @@ describe('Monatsbeitrag', () => {
     metadata: { event_id: 'E1', profile_id: 'A', type: 'membership', creator_id: 'ORG' }, ...over,
   });
 
-  test('legt 30 Tage Mitgliedschaft an', async () => {
+  test('Mitgliedschaft gilt bis Monatsende (Berliner Zeit), nicht 30 Tage', async () => {
     const e = makeEnv();
     const r = await handleStripeEvent(evt('checkout.session.completed', mSession()), e.deps);
     expect(r.status).toBe(200);
     expect(e.db.event_memberships).toHaveLength(1);
     const m = e.db.event_memberships[0];
     expect(m).toMatchObject({ user_id: 'A', event_creator_id: 'ORG', amount_paid: 30, stripe_session_id: 'cs_m' });
-    expect(new Date(m.valid_until).getTime()).toBe(NOW + 30 * 24 * 3600 * 1000);
+    // NOW = 10.11.2026 -> gueltig bis 30.11.2026 23:59:59.999 Berlin (= 22:59:59.999 UTC)
+    expect(m.valid_until).toBe('2026-11-30T22:59:59.999Z');
     expect(e.db.event_participants).toHaveLength(0);
     expect(e.pushes.map((p) => p.title)).toEqual(['📅 Mitgliedschaft aktiv']);
+    expect(e.pushes[0].body || e.pushes[0].message || JSON.stringify(e.pushes[0])).toContain('30.11.2026');
+  });
+
+  describe('endOfMonthBerlin', () => {
+    const iso = (s) => new Date(endOfMonthBerlin(Date.parse(s))).toISOString();
+    test('Winterzeit (November): Ende 30.11. 23:59:59.999 Berlin', () => {
+      expect(iso('2026-11-10T12:00:00Z')).toBe('2026-11-30T22:59:59.999Z');
+    });
+    test('Sommerzeit (Juli): Ende 31.07. 23:59:59.999 Berlin', () => {
+      expect(iso('2026-07-15T12:00:00Z')).toBe('2026-07-31T21:59:59.999Z');
+    });
+    test('Zahlung am 1. um 00:30 Berliner Zeit zaehlt schon zum neuen Monat', () => {
+      // 30.11. 23:30 UTC = 01.12. 00:30 Berlin -> Dezember
+      expect(iso('2026-11-30T23:30:00Z')).toBe('2026-12-31T22:59:59.999Z');
+      // 30.11. 22:30 UTC = 30.11. 23:30 Berlin -> noch November
+      expect(iso('2026-11-30T22:30:00Z')).toBe('2026-11-30T22:59:59.999Z');
+    });
+    test('Letzter Tag, spaet abends: gilt nur noch bis Mitternacht', () => {
+      expect(iso('2026-12-31T22:00:00Z')).toBe('2026-12-31T22:59:59.999Z');
+    });
+    test('Monate rund um die Zeitumstellung (Maerz/April, Oktober/November)', () => {
+      expect(iso('2026-03-15T12:00:00Z')).toBe('2026-03-31T21:59:59.999Z'); // Sommerzeit ab 29.03.
+      expect(iso('2026-03-28T12:00:00Z')).toBe('2026-03-31T21:59:59.999Z');
+      expect(iso('2026-10-10T12:00:00Z')).toBe('2026-10-31T22:59:59.999Z'); // Winterzeit ab 25.10.
+      expect(iso('2026-10-20T12:00:00Z')).toBe('2026-10-31T22:59:59.999Z');
+    });
+    test('Dezember -> Jahreswechsel, Februar im Schaltjahr', () => {
+      expect(iso('2026-12-05T12:00:00Z')).toBe('2026-12-31T22:59:59.999Z');
+      expect(iso('2028-02-10T12:00:00Z')).toBe('2028-02-29T22:59:59.999Z');
+      expect(iso('2027-02-10T12:00:00Z')).toBe('2027-02-28T22:59:59.999Z');
+    });
   });
 
   test('zweimal zugestellt: nur eine Mitgliedschaft', async () => {
