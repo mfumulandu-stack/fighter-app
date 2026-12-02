@@ -110,12 +110,12 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
   const scale = rect ? fw / rect.sw : 1;
   const line = 'rgba(255,255,255,0.55)';
   const band = (side) => ({ position: 'absolute', top: 0, bottom: 0, [side]: 0, width: '12.5%', background: 'rgba(0,0,0,0.45)', borderLeft: side === 'right' ? '1px dashed rgba(255,255,255,0.6)' : 'none', borderRight: side === 'left' ? '1px dashed rgba(255,255,255,0.6)' : 'none' });
-  const btn = { flex: 1, padding: '13px', borderRadius: 10, border: 'none', fontFamily: 'Rajdhani,sans-serif', fontWeight: 700, fontSize: 15, letterSpacing: 1, cursor: 'pointer' };
+  const btn = { flex: 1, padding: '13px', borderRadius: 10, border: 'none', fontFamily: 'Barlow Condensed,sans-serif', fontWeight: 700, fontSize: 15, letterSpacing: 1, cursor: 'pointer' };
 
   return (
     <div data-testid='crop-editor' style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.97)', zIndex: 10050, display: 'flex', flexDirection: 'column', overflowY: 'auto', padding: 'calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))' }}>
       <div style={{ margin: 'auto 0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div style={{ color: '#fff', fontFamily: 'Rajdhani,sans-serif', fontSize: 18, fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>
+      <div style={{ color: '#fff', fontFamily: 'Barlow Condensed,sans-serif', fontSize: 18, fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>
         {L('BILDAUSSCHNITT', 'PHOTO CROP', 'CADRAGE DE LA PHOTO', 'ENCUADRE DE LA FOTO')}
       </div>
       <div style={{ color: '#aaa', fontSize: 12, marginBottom: 12, textAlign: 'center', maxWidth: 320, lineHeight: 1.45 }}>

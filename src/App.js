@@ -1,3 +1,5 @@
+/* UI-REFRESH-1 */
+import Icon from './Icon';
 import React, { useState, useEffect, useRef } from 'react';
 import { sortFightersByRank } from './matchScore';
 import { setupPushRegistration } from './pushRegistration';
@@ -173,7 +175,7 @@ function MainApp(){
         // Deshalb hier nur merken - der Effekt "Zahlung bestaetigen" (bei joinEventMonthly) prueft, sobald der
         // Login da ist, ob die bezahlte Anmeldung wirklich existiert, und meldet dann das Ergebnis.
         pendingTicketRef.current={eventId:search.get('event'),membership:search.get('membership')==='1'};
-        setTimeout(()=>showMsg(L('✅ Zahlung erhalten – deine Anmeldung wird bestätigt …', '✅ Payment received – confirming your registration …', '✅ Paiement reçu – confirmation de ton inscription …', '✅ Pago recibido – confirmando tu inscripción …')),800);
+        setTimeout(()=>showMsg(L('Zahlung erhalten – deine Anmeldung wird bestätigt …', 'Payment received – confirming your registration …', 'Paiement reçu – confirmation de ton inscription …', 'Pago recibido – confirmando tu inscripción …')),800);
         window.history.replaceState(null,'',window.location.pathname);
       }else if(search.get('ticket')==='cancelled'){
         setTimeout(()=>showMsg(L('Zahlung abgebrochen – kein Ticket gekauft', 'Payment cancelled – no ticket bought', 'Paiement annulé – aucun billet acheté', 'Pago cancelado – no se compró ninguna entrada')),800);
@@ -701,7 +703,7 @@ function MainApp(){
           body:JSON.stringify(body)
         });
         setMyProfile(mp=>mp?{...mp,...body}:mp);
-        showMsg(L('📍 Standort gespeichert — ', '📍 Location saved — ', '📍 Localisation sauvegardée — ', '📍 Ubicación guardada — ')+c.name);
+        showMsg(L('Standort gespeichert — ', 'Location saved — ', 'Localisation sauvegardée — ', 'Ubicación guardada — ')+c.name);
       }catch{}
     }
   }
@@ -728,9 +730,9 @@ function MainApp(){
               body:JSON.stringify({lat,lon,location_source:'gps',city:city||myProfile.city||profile.city})
             });
           }
-          showMsg((L('📍 Standort gespeichert', '📍 Location saved', '📍 Localisation sauvegardée', '📍 Ubicación guardada'))+(city?' — '+city:'')+'!');
+          showMsg((L('Standort gespeichert', 'Location saved', 'Localisation sauvegardée', 'Ubicación guardada'))+(city?' — '+city:'')+'!');
         }catch{
-          showMsg(L('📍 GPS Standort gespeichert!', '📍 GPS location saved!', '📍 Position GPS sauvegardée!', '📍 ¡Ubicación GPS guardada!'));
+          showMsg(L('GPS Standort gespeichert!', 'GPS location saved!', 'Position GPS sauvegardée!', '¡Ubicación GPS guardada!'));
           if(session&&myProfile){
             await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{
               method:'PATCH',
@@ -791,7 +793,7 @@ function MainApp(){
   function showMsg(text){setMsg(text);const isError=/Fehler|Error|Erreur|❌/.test(text);setTimeout(()=>setMsg(''),isError?15000:3000);}
   // Freunde einladen (eigener Einladungslink mit ?ref=, wie im Stats-Tab)
   function inviteFriends(){
-    shareLink({title:'Fighter App',text:L('🥊 Ich suche Trainingspartner auf Fighter. Komm dazu und melde dich mit meinem Link an:', '🥊 I\'m looking for training partners on Fighter. Join me and sign up with my link:', '🥊 Je cherche des partenaires d\'entraînement sur Fighter. Rejoins-moi et inscris-toi avec mon lien :', '🥊 Busco compañeros de entrenamiento en Fighter. Únete y regístrate con mi enlace:'),url:inviteUrl(myProfile?.id),onCopied:()=>showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'))});
+    shareLink({title:'Fighter App',text:L('Ich suche Trainingspartner auf Fighter. Komm dazu und melde dich mit meinem Link an:', 'I\'m looking for training partners on Fighter. Join me and sign up with my link:', 'Je cherche des partenaires d\'entraînement sur Fighter. Rejoins-moi et inscris-toi avec mon lien :', 'Busco compañeros de entrenamiento en Fighter. Únete y regístrate con mi enlace:'),url:inviteUrl(myProfile?.id),onCopied:()=>showMsg(L('Einladungslink kopiert!', 'Invite link copied!', 'Lien d\'invitation copié !', '¡Enlace de invitación copiado!'))});
   }
 
   async function registerPush(userId,token){
@@ -932,7 +934,7 @@ function MainApp(){
       // (Der Nutzer kann die App neu starten; die Session bleibt erhalten.)
       setAuthReady(true);
       setScreen('auth');
-      showMsg('⚠️ Verbindungsproblem — bitte App neu starten');
+      showMsg('Verbindungsproblem — bitte App neu starten');
     }
   }
 
@@ -940,7 +942,7 @@ function MainApp(){
     if(!('Notification' in window))return;
     if(Notification.permission==='default'){
       const perm=await Notification.requestPermission();
-      if(perm==='granted')showMsg(L('🔔 Benachrichtigungen aktiviert!', '🔔 Notifications enabled!', '🔔 Notifications activées!', '🔔 ¡Notificaciones activadas!'));
+      if(perm==='granted')showMsg(L('Benachrichtigungen aktiviert!', 'Notifications enabled!', 'Notifications activées!', '¡Notificaciones activadas!'));
     }
   }
 
@@ -948,7 +950,7 @@ function MainApp(){
   // action=write-review öffnet direkt das Bewertungsfenster.
   function openAppStoreReview(){
     if(!APP_STORE_ID){
-      showMsg('⚠️ App-Store-ID noch nicht eingetragen (in App.js ganz oben)');
+      showMsg('App-Store-ID noch nicht eingetragen (in App.js ganz oben)');
       return;
     }
     try{localStorage.setItem('fighter_rate_done','1');}catch{}
@@ -1080,7 +1082,7 @@ function MainApp(){
         const unread=data.filter(m=>!m.read);
         if(unread.length>0){
           setShowAdminMsg(true);
-          sendLocalNotification(L('📢 Nachricht vom Fighter Team', '📢 Message from the Fighter team', '📢 Message de l\'équipe Fighter', '📢 Mensaje del equipo de Fighter'),L('Du hast '+unread.length+' neue Nachricht(en)','You have '+unread.length+' new message(s)','Tu as '+unread.length+' nouveau(x) message(s)','Tienes '+unread.length+' mensaje(s) nuevo(s)'));
+          sendLocalNotification(L('Nachricht vom Fighter Team', 'Message from the Fighter team', 'Message de l\'équipe Fighter', 'Mensaje del equipo de Fighter'),L('Du hast '+unread.length+' neue Nachricht(en)','You have '+unread.length+' new message(s)','Tu as '+unread.length+' nouveau(x) message(s)','Tienes '+unread.length+' mensaje(s) nuevo(s)'));
         }
       }
     }catch{}
@@ -1156,7 +1158,7 @@ function MainApp(){
         setNewLikesCount(newLikes.length);
         setLikesBannerSeen(''); // Banner wieder zeigen bei neuen Likes
         try{localStorage.removeItem('fighter_banner_seen');}catch{}
-        sendLocalNotification('🥊 '+newLikes.length+' neue Fighter interessieren sich für dich!','Schau nach wer dich geliket hat');
+        sendLocalNotification(''+newLikes.length+' neue Fighter interessieren sich für dich!','Schau nach wer dich geliket hat');
       }
     }catch{}
   }
@@ -1232,7 +1234,7 @@ function MainApp(){
       });
       const rows=r.ok?await r.json():null;
       if(!r.ok||!Array.isArray(rows)||rows.length===0){
-        showMsg(L('❌ Löschen nicht möglich. Bitte melde dich bei uns.', '❌ Deleting not possible. Please contact us.', '❌ Suppression impossible. Contacte-nous.', '❌ No se puede eliminar. Contáctanos.'));
+        showMsg(L('Löschen nicht möglich. Bitte melde dich bei uns.', 'Deleting not possible. Please contact us.', 'Suppression impossible. Contacte-nous.', 'No se puede eliminar. Contáctanos.'));
         return;
       }
       setFightHistory(prev=>{
@@ -1397,9 +1399,9 @@ function MainApp(){
         setShowAdmin(false);
         setActiveChat(m);
       }else{
-        showMsg(L('❌ Chat konnte nicht geöffnet werden', '❌ Chat could not be opened', '❌ Impossible d\'ouvrir le chat', '❌ No se pudo abrir el chat'));
+        showMsg(L('Chat konnte nicht geöffnet werden', 'Chat could not be opened', 'Impossible d\'ouvrir le chat', 'No se pudo abrir el chat'));
       }
-    }catch(e){showMsg('❌ Fehler: '+e.message);}
+    }catch(e){showMsg('Fehler: '+e.message);}
   }
 
   // Legt eine "wartende" Anmeldung an: erst wenn der ausgewaehlte Freund
@@ -1420,9 +1422,9 @@ function MainApp(){
         loadEvents(session);
       }else{
         const t=await r.text().catch(()=>'');
-        showMsg(L('❌ Fehler (','❌ Error (','❌ Erreur (','❌ Error (')+r.status+'): '+t.slice(0,150));
+        showMsg(L('Fehler (','Error (','Erreur (','Error (')+r.status+'): '+t.slice(0,150));
       }
-    }catch(e){showMsg('❌ Fehler: '+e.message);}
+    }catch(e){showMsg('Fehler: '+e.message);}
   }
 
   // Zahlung bestaetigen: Nach der Rueckkehr von Stripe traegt der Server die Anmeldung erst ein paar
@@ -1441,14 +1443,14 @@ function MainApp(){
             :await dbSelect('event_participants','event_id=eq.'+pending.eventId+'&user_id=eq.'+myProfile.id+'&paid=eq.true&select=id&limit=1',token);
           if(Array.isArray(found)&&found.length>0){
             await loadEvents(session);
-            showMsg(L('✅ Bezahlt – du bist angemeldet 🎟️', '✅ Paid – you are registered 🎟️', '✅ Payé – tu es inscrit 🎟️', '✅ Pagado – estás inscrito 🎟️'));
+            showMsg(L('Bezahlt – du bist angemeldet', 'Paid – you are registered', 'Payé – tu es inscrit', 'Pagado – estás inscrito'));
             return;
           }
         }catch(e){console.error('Zahlung bestaetigen',e);}
         await new Promise(r=>setTimeout(r,2000));
       }
       loadEvents(session);
-      showMsg(L('⏳ Zahlung wird noch bestätigt – du bekommst eine Nachricht, sobald alles gebucht ist.', '⏳ Payment is still being confirmed – you will get a message as soon as it is booked.', '⏳ Paiement en cours de confirmation – tu recevras un message dès que tout est réservé.', '⏳ El pago aún se está confirmando – recibirás un mensaje en cuanto esté reservado.'));
+      showMsg(L('Zahlung wird noch bestätigt – du bekommst eine Nachricht, sobald alles gebucht ist.', 'Payment is still being confirmed – you will get a message as soon as it is booked.', 'Paiement en cours de confirmation – tu recevras un message dès que tout est réservé.', 'El pago aún se está confirmando – recibirás un mensaje en cuanto esté reservado.'));
     })();
   },[session?.token,myProfile?.id]);
 
@@ -1468,8 +1470,8 @@ function MainApp(){
       });
       const d=await r.json();
       if(d.url){window.location.href=d.url;}
-      else{showMsg('❌ Fehler: '+(d.error||L('Zahlungsseite konnte nicht erstellt werden', 'Payment page could not be created', 'La page de paiement n\'a pas pu être créée', 'No se pudo crear la página de pago')));}
-    }catch(e){showMsg('❌ Fehler: '+e.message);}
+      else{showMsg('Fehler: '+(d.error||L('Zahlungsseite konnte nicht erstellt werden', 'Payment page could not be created', 'La page de paiement n\'a pas pu être créée', 'No se pudo crear la página de pago')));}
+    }catch(e){showMsg('Fehler: '+e.message);}
   }
 
   async function joinEvent(eventId,price){
@@ -1493,8 +1495,8 @@ function MainApp(){
         });
         const d=await r.json();
         if(d.url){window.location.href=d.url;}
-        else{showMsg('❌ Fehler: '+(d.error||L('Zahlungsseite konnte nicht erstellt werden', 'Payment page could not be created', 'La page de paiement n\'a pas pu être créée', 'No se pudo crear la página de pago')));}
-      }catch(e){showMsg('❌ Fehler: '+e.message);}
+        else{showMsg('Fehler: '+(d.error||L('Zahlungsseite konnte nicht erstellt werden', 'Payment page could not be created', 'La page de paiement n\'a pas pu être créée', 'No se pudo crear la página de pago')));}
+      }catch(e){showMsg('Fehler: '+e.message);}
       return;
     }
     try{
@@ -1511,17 +1513,17 @@ function MainApp(){
       if(!r.ok){
         const d=await r.text();
         console.error('Anmelden fehlgeschlagen',r.status,d);
-        showMsg(L('❌ Anmelden fehlgeschlagen (','❌ Registration failed (','❌ Inscription échouée (','❌ Falló la inscripción (')+r.status+')');
+        showMsg(L('Anmelden fehlgeschlagen (','Registration failed (','Inscription échouée (','Falló la inscripción (')+r.status+')');
         return;
       }
       const angelegt=await r.json().catch(()=>[]);
       if(!Array.isArray(angelegt)||angelegt.length===0){
         console.error('Anmelden: 0 Zeilen angelegt',{eventId,profileId:myProfile.id});
-        showMsg(L('❌ Anmelden nicht moeglich - keine Berechtigung', '❌ Registration not possible — no permission', '❌ Inscription impossible — pas d\'autorisation', '❌ No se puede inscribir — sin permiso'));
+        showMsg(L('Anmelden nicht moeglich - keine Berechtigung', 'Registration not possible — no permission', 'Inscription impossible — pas d\'autorisation', 'No se puede inscribir — sin permiso'));
         return;
       }
       await loadEvents(session);
-      showMsg(L('Du nimmst teil! 🥊', 'You\'re in! 🥊', 'Tu participes ! 🥊', '¡Participas! 🥊'));
+      showMsg(L('Du nimmst teil!', 'You\'re in!', 'Tu participes !', '¡Participas!'));
     }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
   }
 
@@ -1538,7 +1540,7 @@ function MainApp(){
       if(!r.ok){
         const d=await r.text();
         console.error('Abmelden fehlgeschlagen',r.status,d);
-        showMsg('❌ Abmelden fehlgeschlagen ('+r.status+')');
+        showMsg('Abmelden fehlgeschlagen ('+r.status+')');
         return;
       }
       // WICHTIG: return=representation liefert die tatsaechlich geloeschten
@@ -1549,7 +1551,7 @@ function MainApp(){
       const geloescht=await r.json().catch(()=>[]);
       if(!Array.isArray(geloescht)||geloescht.length===0){
         console.error('Abmelden: 0 Zeilen geloescht - vermutlich RLS-Regel',{eventId,profileId:myProfile.id});
-        showMsg(L('❌ Abmelden nicht moeglich - keine Berechtigung', '❌ Cancelling not possible — no permission', '❌ Désinscription impossible — pas d\'autorisation', '❌ No se puede cancelar — sin permiso'));
+        showMsg(L('Abmelden nicht moeglich - keine Berechtigung', 'Cancelling not possible — no permission', 'Désinscription impossible — pas d\'autorisation', 'No se puede cancelar — sin permiso'));
         return;
       }
       await loadEvents(session);
@@ -1584,12 +1586,12 @@ function MainApp(){
       const evTitle=newEvent.title,evCity=newEvent.city,evType=newEvent.event_type;
       setNewEvent({title:'',description:'',event_type:'Sparring',city:'',address:'',event_date:'',event_time:'',max_participants:10,styles:[],price:'',priceMonthly:''});
       await loadEvents(session);
-      showMsg(L('Event erstellt! 🎉', 'Event created! 🎉', 'Événement créé ! 🎉', '¡Evento creado! 🎉'));
+      showMsg(L('Event erstellt!', 'Event created!', 'Événement créé !', '¡Evento creado!'));
       // Alle Nutzer per Push ueber das neue Event benachrichtigen
       fetch(SUPA_URL+'/functions/v1/broadcast-push',{
         method:'POST',
         headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-        body:JSON.stringify({title:'📅 Neues Event: '+evType,body:evTitle+(evCity?' in '+evCity:'')+' - jetzt anmelden!',data:{type:'event'}})
+        body:JSON.stringify({title:'Neues Event: '+evType,body:evTitle+(evCity?' in '+evCity:'')+' - jetzt anmelden!',data:{type:'event'}})
       }).catch(err=>console.error('event push',err));
     }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
     setCreatingEvent(false);
@@ -1639,7 +1641,7 @@ function MainApp(){
     });
     setEditEventId(null);
     setShowCreateEvent(true);
-    showMsg(L('📋 Als Vorlage übernommen — Datum/Uhrzeit bitte neu setzen', '📋 Copied as template — please set date/time again', '📋 Repris comme modèle — redéfinis la date et l\'heure', '📋 Copiado como plantilla — vuelve a poner fecha y hora'));
+    showMsg(L('Als Vorlage übernommen — Datum/Uhrzeit bitte neu setzen', 'Copied as template — please set date/time again', 'Repris comme modèle — redéfinis la date et l\'heure', 'Copiado como plantilla — vuelve a poner fecha y hora'));
   }
 
   async function saveEventEdit(){
@@ -1673,20 +1675,20 @@ function MainApp(){
       if(!r.ok){
         const d=await r.text();
         console.error('Event speichern fehlgeschlagen',r.status,d);
-        showMsg('❌ Speichern fehlgeschlagen ('+r.status+')');
+        showMsg('Speichern fehlgeschlagen ('+r.status+')');
         setCreatingEvent(false);
         return;
       }
       const geaendert=await r.json().catch(()=>[]);
       if(!Array.isArray(geaendert)||geaendert.length===0){
         console.error('Event speichern: 0 Zeilen geaendert',{editEventId});
-        showMsg(L('❌ Speichern fehlgeschlagen - Event nicht gefunden', '❌ Saving failed — event not found', '❌ Échec de l\'enregistrement — événement introuvable', '❌ Error al guardar — evento no encontrado'));
+        showMsg(L('Speichern fehlgeschlagen - Event nicht gefunden', 'Saving failed — event not found', 'Échec de l\'enregistrement — événement introuvable', 'Error al guardar — evento no encontrado'));
         setCreatingEvent(false);
         return;
       }
       closeEventForm();
       await loadEvents(session);
-      showMsg(L('Event gespeichert ✅', 'Event saved ✅', 'Événement enregistré ✅', 'Evento guardado ✅'));
+      showMsg(L('Event gespeichert', 'Event saved', 'Événement enregistré', 'Evento guardado'));
     }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
     setCreatingEvent(false);
   }
@@ -1751,7 +1753,7 @@ function MainApp(){
           body:JSON.stringify({coach_id:coachId,user_id:session.userId,stars})
         });
       }
-      showMsg('⭐ Bewertung gespeichert');
+      showMsg('Bewertung gespeichert');
       const newList=await loadCoaches(session);
 
       if(target?.user_id&&target.user_id!==session.userId){
@@ -1759,7 +1761,7 @@ function MainApp(){
         fetch(SUPA_URL+'/functions/v1/send-push',{
           method:'POST',
           headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-          body:JSON.stringify({recipientUserId:target.user_id,title:'⭐ Neue Bewertung!',body:raterName+' hat dich mit '+stars+' Sternen bewertet',data:{type:'coach_rating'}})
+          body:JSON.stringify({recipientUserId:target.user_id,title:'Neue Bewertung!',body:raterName+' hat dich mit '+stars+' Sternen bewertet',data:{type:'coach_rating'}})
         }).catch(err=>console.error('coach rating push',err));
 
         const newIndex=newList.findIndex(c=>c.id===coachId);
@@ -1767,7 +1769,7 @@ function MainApp(){
           fetch(SUPA_URL+'/functions/v1/send-push',{
             method:'POST',
             headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-            body:JSON.stringify({recipientUserId:target.user_id,title:'🏆 Du bist aufgestiegen!',body:'Du stehst jetzt auf Platz '+(newIndex+1)+' in der Trainer-Rangliste',data:{type:'coach_rank_up'}})
+            body:JSON.stringify({recipientUserId:target.user_id,title:'Du bist aufgestiegen!',body:'Du stehst jetzt auf Platz '+(newIndex+1)+' in der Trainer-Rangliste',data:{type:'coach_rank_up'}})
           }).catch(err=>console.error('coach rank push',err));
         }
       }
@@ -1979,7 +1981,7 @@ function MainApp(){
       });
       if(!patchRes.ok){
         const errText=await patchRes.text().catch(()=>'');
-        showMsg(L('❌ Fehler beim Speichern (Status ','❌ Error saving (status ','❌ Erreur d\'enregistrement (statut ','❌ Error al guardar (estado ')+patchRes.status+'): '+errText.slice(0,150));
+        showMsg(L('Fehler beim Speichern (Status ','Error saving (status ','Erreur d\'enregistrement (statut ','Error al guardar (estado ')+patchRes.status+'): '+errText.slice(0,150));
         setSavingEdit(false);
         return;
       }
@@ -2095,7 +2097,7 @@ function MainApp(){
         const wasRankOk=rankIssuesOf(myProfile).length===0;
         if(Array.isArray(res)&&res[0])setMyProfile(res[0]);
         const nowRankOk=Array.isArray(res)&&res[0]?rankIssuesOf(res[0]).length===0:false;
-        showMsg(nowRankOk&&!wasRankOk?L('Gespeichert! ✓ Du erscheinst jetzt in der Rangliste 🏆', 'Saved! ✓ You now appear in the ranking 🏆', 'Enregistré ! ✓ Tu apparais maintenant dans le classement 🏆', '¡Guardado! ✓ Ahora apareces en el ranking 🏆'):'Gespeichert! ✓');
+        showMsg(nowRankOk&&!wasRankOk?L('Gespeichert! ✓ Du erscheinst jetzt in der Rangliste', 'Saved! ✓ You now appear in the ranking', 'Enregistré ! ✓ Tu apparais maintenant dans le classement', '¡Guardado! ✓ Ahora apareces en el ranking'):'Gespeichert! ✓');
         loadAllProfiles(session);
         // Rangliste neu pruefen, falls sich Sieg/Niederlage-Werte geaendert haben -
         // benachrichtigt alle, die dadurch ueberholt wurden
@@ -2119,14 +2121,14 @@ function MainApp(){
         // tut einfach nichts".
         if(!upsertRes.ok){
           console.error('saveProfile upsert failed',upsertRes.status,res);
-          showMsg(L('❌ Profil konnte nicht gespeichert werden: ','❌ Profile could not be saved: ','❌ Le profil n\'a pas pu être enregistré : ','❌ No se pudo guardar el perfil: ')+(res?.message||res?.error||JSON.stringify(res)).toString().slice(0,150));
+          showMsg(L('Profil konnte nicht gespeichert werden: ','Profile could not be saved: ','Le profil n\'a pas pu être enregistré : ','No se pudo guardar el perfil: ')+(res?.message||res?.error||JSON.stringify(res)).toString().slice(0,150));
           setSaving(false);
           return;
         }
         const profile_data=Array.isArray(res)?res[0]:null;
         if(profile_data&&profile_data.id){
           setMyProfile(profile_data);
-          showMsg(L('Profil erstellt! 🥊', 'Profile created! 🥊', 'Profil créé! 🥊', '¡Perfil creado! 🥊'));
+          showMsg(L('Profil erstellt!', 'Profile created!', 'Profil créé!', '¡Perfil creado!'));
           // Freunde-einladen-Rabatt: falls diese Person ueber einen
           // Einladungslink kam (?ref=...), jetzt - und erst jetzt, nach
           // erfolgreich ANGELEGTEM Profil, nicht schon bei der blossen
@@ -2592,7 +2594,7 @@ function MainApp(){
     // Karte wieder hinzufügen
     setCards(prev=>[...prev, profile]);
     setLastSwiped(null);
-    showMsg(L('↩️ Rückgängig!', '↩️ Undone!', '↩️ Annulé !', '↩️ ¡Deshecho!'));
+    showMsg(L('Rückgängig!', 'Undone!', 'Annulé !', '¡Deshecho!'));
   }
 
   async function doSwipe(dir){
@@ -2622,7 +2624,7 @@ function MainApp(){
                 body:JSON.stringify({profile_a_id:myProfile.id,profile_b_id:top.id})
               });
             }catch{}
-            sendLocalNotification('🥊 ITS A MATCH!',top.name+' hat dich auch geliket!');
+            sendLocalNotification('ITS A MATCH!',top.name+' hat dich auch geliket!');
             // Push an den anderen Matching-Partner schicken
             (async()=>{
               try{
@@ -2634,7 +2636,7 @@ function MainApp(){
                   const r=await fetch(SUPA_URL+'/functions/v1/send-push',{
                     method:'POST',
                     headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-                    body:JSON.stringify({recipientUserId:top.user_id,title:'🥊 Neues Match!',body:myName+' hat dich auch geliket!'})
+                    body:JSON.stringify({recipientUserId:top.user_id,title:'Neues Match!',body:myName+' hat dich auch geliket!'})
                   });
                   const d=await r.json().catch(()=>({}));
                   // TEMPORAERE DIAGNOSE: zeigt das echte Ergebnis, damit wir
@@ -2654,7 +2656,7 @@ function MainApp(){
                   await fetch(SUPA_URL+'/functions/v1/send-push',{
                     method:'POST',
                     headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-                    body:JSON.stringify({recipientUserId:top.user_id,title:'👀 Jemand interessiert sich für dich!',body:'Schau nach, wer dich geliket hat 🥊',data:{type:'like'}})
+                    body:JSON.stringify({recipientUserId:top.user_id,title:'Jemand interessiert sich für dich!',body:'Schau nach, wer dich geliket hat',data:{type:'like'}})
                   });
                 }
               }catch(err){console.error('like push',err);}
@@ -2863,7 +2865,7 @@ function MainApp(){
       <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain',padding:'12px 16px calc(24px + env(safe-area-inset-bottom))',display:'flex',flexDirection:'column',gap:10}}>
         {whoLikedMe.length===0?(
           <div style={{textAlign:'center',padding:'60px 20px',color:darkMode?'#555':'#bbb'}}>
-            <div style={{fontSize:48,marginBottom:12}}>🥊</div>
+            <div style={{fontSize:48,marginBottom:12}}><Icon name='swords' size={40}/></div>
             <div style={{fontSize:14}}>{t.noOneLiked}</div>
             <div style={{fontSize:12,marginTop:6}}>{t.keepSwiping}</div>
           </div>
@@ -2871,7 +2873,7 @@ function MainApp(){
           <div key={i} style={{flexShrink:0,background:darkMode?'#1a1a1a':'#fff',borderRadius:14,border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),overflow:'hidden',boxShadow:'0 2px 8px rgba(0,0,0,0.06)'}}>
             <div style={{display:'flex',alignItems:'center',gap:12,padding:'12px 14px'}}>
               <div onClick={()=>{setViewProfile(p);}} style={{width:54,height:54,borderRadius:12,overflow:'hidden',flexShrink:0,cursor:'pointer',border:'2px solid '+RED+'44'}}>
-                {p.avatar_url?<img loading="lazy" src={p.avatar_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',background:'#2a2a2a',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>🥊</div>}
+                {p.avatar_url?<img loading="lazy" src={p.avatar_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',background:'#2a2a2a',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}><Icon name='swords' size={22}/></div>}
               </div>
               <div style={{flex:1}} onClick={()=>{setViewProfile(p);}}>
                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:15,cursor:'pointer'}}>{p.name}</div>
@@ -2888,10 +2890,10 @@ function MainApp(){
                   setWhoLikedTab(false);
                   loadMatches(session,myProfile);
                   loadWhoLikedMe(session,myProfile);
-                  sendLocalNotification('🥊 MATCH!',p.name+L(' — ihr könnt jetzt chatten!',' — you can chat now!',' — vous pouvez discuter maintenant !',' — ¡ya podéis chatear!'));
+                  sendLocalNotification('MATCH!',p.name+L(' — ihr könnt jetzt chatten!',' — you can chat now!',' — vous pouvez discuter maintenant !',' — ¡ya podéis chatear!'));
                 }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
-              }} style={{background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',borderRadius:10,padding:'10px 14px',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',flexShrink:0}}>
-                ⚔️ MATCH
+              }} style={{background:`${RED}`,border:'none',borderRadius:10,padding:'10px 14px',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',flexShrink:0}}>
+                MATCH
               </button>
               <button onClick={async()=>{
                 // Entfernen - kein Match, zaehlt wie ein normales Wegwischen
@@ -2899,7 +2901,7 @@ function MainApp(){
                   await dbInsert('swipes',{swiper_id:myProfile.id,target_id:p.id,direction:'pass'},session.token);
                   setWhoLikedMe(prev=>prev.filter(x=>x.id!==p.id));
                 }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
-              }} style={{background:'none',border:'1px solid '+(darkMode?'#333':'#ddd'),borderRadius:10,padding:'10px 12px',color:darkMode?'#777':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',flexShrink:0}}>
+              }} style={{background:'none',border:'1px solid '+(darkMode?'#333':'#ddd'),borderRadius:10,padding:'10px 12px',color:darkMode?'#777':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',flexShrink:0}}>
                 ✕
               </button>
             </div>
@@ -2915,9 +2917,9 @@ function MainApp(){
       <div style={{position:'relative',width:'100%',height:340,overflow:'hidden',flexShrink:0}}>
         {(viewProfile.is_coach&&viewProfile.coach_avatar_url?viewProfile.coach_avatar_url:viewProfile.avatar_url)
           ?<img loading="lazy" src={viewProfile.is_coach&&viewProfile.coach_avatar_url?viewProfile.coach_avatar_url:viewProfile.avatar_url} onClick={()=>setLightboxImg(viewProfile.is_coach&&viewProfile.coach_avatar_url?viewProfile.coach_avatar_url:viewProfile.avatar_url)} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:(viewProfile.img_pos_x||50)+'% '+(viewProfile.img_pos_y||30)+'%',cursor:'zoom-in'}} alt=''/>
-          :<div style={{width:'100%',height:'100%',background:'#222',display:'flex',alignItems:'center',justifyContent:'center',fontSize:80}}>🥊</div>}
+          :<div style={{width:'100%',height:'100%',background:'#222',display:'flex',alignItems:'center',justifyContent:'center',fontSize:80}}><Icon name='swords' size={40}/></div>}
         <div style={{position:'absolute',inset:0,background:'linear-gradient(to bottom,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.75) 100%)'}}/>
-        <button onClick={()=>{setViewProfile(null);}} style={{position:'absolute',top:'calc(14px + env(safe-area-inset-top))',left:14,background:'rgba(0,0,0,0.45)',border:'none',color:'#fff',fontSize:20,cursor:'pointer',fontFamily:'Rajdhani,sans-serif',fontWeight:700,borderRadius:8,padding:'4px 12px'}}>{t.back}</button>
+        <button onClick={()=>{setViewProfile(null);}} style={{position:'absolute',top:'calc(14px + env(safe-area-inset-top))',left:14,background:'rgba(0,0,0,0.45)',border:'none',color:'#fff',fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,borderRadius:8,padding:'4px 12px'}}>{t.back}</button>
         <div style={{position:'absolute',bottom:16,left:16,right:16}}>
           <div className='rj' style={{color:'#fff',fontSize:28,letterSpacing:2,lineHeight:1}}>{viewProfile.name}</div>
           {viewProfileVer&&viewProfileVer.id===viewProfile.id&&viewProfileVer.record_verified==='verified'&&viewProfileVer.gym_verified===true&&(
@@ -2937,7 +2939,7 @@ function MainApp(){
       <div style={{padding:'12px',maxWidth:420,margin:'0 auto',width:'100%'}}>
         {viewProfile.gallery&&(Array.isArray(viewProfile.gallery)?viewProfile.gallery:[]).length>0&&(
           <div style={{marginBottom:10}}>
-            <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>{L('📸 FOTOS', '📸 PHOTOS', '📸 PHOTOS', '📸 FOTOS')}</div>
+            <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>{L('FOTOS', 'PHOTOS', 'PHOTOS', 'FOTOS')}</div>
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:7}}>
               {(Array.isArray(viewProfile.gallery)?viewProfile.gallery:[]).slice(0,3).map((g,i)=>(
                 <div key={i} style={{aspectRatio:'1/1',borderRadius:12,overflow:'hidden',background:darkMode?'#1a1a1a':'#f0f0f0',border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
@@ -2956,10 +2958,10 @@ function MainApp(){
           ))}
         </div>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:6}}>
-          {[[L('GEWICHTSKLASSE', 'WEIGHT CLASS', 'CATÉGORIE DE POIDS', 'CATEGORÍA DE PESO'),viewProfile.weight_class||'-','#2980b9'],[L('GYM', 'GYM', 'SALLE', 'GIMNASIO'),viewProfile.gym||'-','#8e44ad'],[L('GRÖSSE', 'HEIGHT', 'TAILLE', 'ALTURA'),viewProfile.height?(viewProfile.height+'cm'):'-','#27ae60'],[L('GEWICHT', 'WEIGHT', 'POIDS', 'PESO'),viewProfile.weight?(viewProfile.weight+'kg'):'-','#e67e22'],...(viewProfile.belt?[[L('GÜRTELRANG', 'BELT RANK', 'GRADE DE CEINTURE', 'GRADO DE CINTURÓN'),viewProfile.belt,'#d4a017']]:[])].map(([label,val,color])=>(
-            <div key={label} onClick={color==='#8e44ad'&&val!=='-'?()=>openGymByName(val):undefined} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'10px 12px',border:'1px solid '+color+(color==='#8e44ad'&&val!=='-'?'88':'22'),cursor:color==='#8e44ad'&&val!=='-'?'pointer':'default'}}>
+          {[[L('GEWICHTSKLASSE', 'WEIGHT CLASS', 'CATÉGORIE DE POIDS', 'CATEGORÍA DE PESO'),viewProfile.weight_class||'-','#c0392b'],[L('GYM', 'GYM', 'SALLE', 'GIMNASIO'),viewProfile.gym||'-','#c0392b'],[L('GRÖSSE', 'HEIGHT', 'TAILLE', 'ALTURA'),viewProfile.height?(viewProfile.height+'cm'):'-','#27ae60'],[L('GEWICHT', 'WEIGHT', 'POIDS', 'PESO'),viewProfile.weight?(viewProfile.weight+'kg'):'-','#e67e22'],...(viewProfile.belt?[[L('GÜRTELRANG', 'BELT RANK', 'GRADE DE CEINTURE', 'GRADO DE CINTURÓN'),viewProfile.belt,'#d4a017']]:[])].map(([label,val,color])=>(
+            <div key={label} onClick={color==='#c0392b'&&val!=='-'?()=>openGymByName(val):undefined} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'10px 12px',border:'1px solid '+color+(color==='#c0392b'&&val!=='-'?'88':'22'),cursor:color==='#c0392b'&&val!=='-'?'pointer':'default'}}>
               <div style={{color:'#bbb',fontSize:10,letterSpacing:1}}>{label}</div>
-              {color==='#8e44ad'&&val!=='-'?(()=>{
+              {color==='#c0392b'&&val!=='-'?(()=>{
                 const gb=findGymByName(val);
                 const logo=gb?((gymLogos&&gymLogos[gb.code]?.logo_url)||gb.logo_url):null;
                 return(<div style={{display:'flex',alignItems:'center',gap:8,marginTop:4}}>
@@ -2973,8 +2975,8 @@ function MainApp(){
           ))}
         </div>
         {viewProfile.is_coach&&(
-          <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid #8e44ad33',marginTop:10}}>
-            <div style={{color:'#8e44ad',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>{L('🎓 TRAINER-PROFIL', '🎓 COACH PROFILE', '🎓 PROFIL DU COACH', '🎓 PERFIL DE ENTRENADOR')}</div>
+          <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid #c0392b33',marginTop:10}}>
+            <div style={{color:'#c0392b',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>{L('TRAINER-PROFIL', 'COACH PROFILE', 'PROFIL DU COACH', 'PERFIL DE ENTRENADOR')}</div>
             {viewProfile.coach_bio&&<div style={{color:darkMode?'#ccc':'#555',fontSize:12,lineHeight:1.5,marginBottom:10}}>{viewProfile.coach_bio}</div>}
             {!myProfile||viewProfile.id!==myProfile.id?(
               <>
@@ -2994,7 +2996,7 @@ function MainApp(){
         {/* TRAININGS-HISTORIE auf fremdem Profil — immer anzeigen */}
         <div style={{padding:'0 12px',marginTop:12}}>
           <div style={{display:'flex',alignItems:'center',gap:6,marginBottom:8}}>
-            <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,letterSpacing:2}}>{L('🤝 TRAININGS-HISTORIE', '🤝 TRAINING HISTORY', '🤝 HISTORIQUE D\'ENTRAÎNEMENT', '🤝 HISTORIAL DE ENTRENAMIENTO')}</div>
+            <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,letterSpacing:2}}>{L('TRAININGS-HISTORIE', 'TRAINING HISTORY', 'HISTORIQUE D\'ENTRAÎNEMENT', 'HISTORIAL DE ENTRENAMIENTO')}</div>
             <div style={{background:viewProfile.history_public?'#27ae6018':'#88888818',border:'1px solid '+(viewProfile.history_public?'#27ae6044':'#88888844'),borderRadius:10,padding:'1px 7px',color:viewProfile.history_public?'#27ae60':'#888888',fontSize:10,fontWeight:700}}>
               {viewProfile.history_public?L('ÖFFENTLICH', 'PUBLIC', 'PUBLIC', 'PÚBLICO'):L('PRIVAT', 'PRIVATE', 'PRIVÉ', 'PRIVADO')}
             </div>
@@ -3003,18 +3005,18 @@ function MainApp(){
             <div style={{display:'flex',flexDirection:'column',gap:5}}>
               {viewProfileHistory.map((f,i)=>(
                 <div key={f.id||i} style={{background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:8,padding:'9px 11px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),display:'flex',alignItems:'center',gap:9}}>
-                  <div style={{width:30,height:30,borderRadius:8,background:'#2980b918',border:'1px solid #2980b933',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,flexShrink:0}}>🥊</div>
+                  <div style={{width:30,height:30,borderRadius:8,background:'#c0392b18',border:'1px solid #c0392b33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,flexShrink:0}}><Icon name='swords' size={14}/></div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{f.opponent_name}</div>
                     <div style={{color:'#aaa',fontSize:10,marginTop:1}}>{f.fight_type}{f.fight_type&&f.fight_date?' · ':''}{f.fight_date}</div>
                   </div>
-                  {f.location&&<div style={{color:'#ccc',fontSize:10,flexShrink:0}}>📍 {f.location}</div>}
+                  {f.location&&<div style={{color:'#ccc',fontSize:10,flexShrink:0}}>{f.location}</div>}
                 </div>
               ))}
             </div>
           ):viewProfile.history_public&&viewProfileHistory.length===0?(
             <div style={{background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:8,padding:'12px',textAlign:'center',border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-              <div style={{fontSize:20,marginBottom:4}}>🤝</div>
+              <div style={{fontSize:20,marginBottom:4}}><Icon name='users' size={20}/></div>
               <div style={{color:'#aaa',fontSize:12}}>{t.noHistory}</div>
             </div>
           ):(
@@ -3024,7 +3026,7 @@ function MainApp(){
               <div style={{filter:'blur(4px)',pointerEvents:'none',opacity:0.4}}>
                 {[1,2,3].map(i=>(
                   <div key={i} style={{background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:8,padding:'9px 11px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),display:'flex',alignItems:'center',gap:9,marginBottom:5}}>
-                    <div style={{width:30,height:30,borderRadius:8,background:'#2980b918',border:'1px solid #2980b933',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13}}>🥊</div>
+                    <div style={{width:30,height:30,borderRadius:8,background:'#c0392b18',border:'1px solid #c0392b33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13}}><Icon name='swords' size={14}/></div>
                     <div style={{flex:1}}>
                       <div style={{background:darkMode?'#333':'#e0e0e0',height:12,borderRadius:4,width:'60%',marginBottom:6}}/>
                       <div style={{background:darkMode?'#2a2a2a':'#eee',height:9,borderRadius:4,width:'40%'}}/>
@@ -3034,7 +3036,7 @@ function MainApp(){
               </div>
               {/* Lock Overlay */}
               <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:6,background:'rgba(0,0,0,0.05)'}}>
-                <div style={{fontSize:24}}>🔒</div>
+                <div style={{fontSize:24}}><Icon name='lock' size={24}/></div>
                 <div style={{color:darkMode?'#aaa':'#888',fontSize:12,fontWeight:700,textAlign:'center'}}>{L('Trainings-Historie ist privat', 'Training history is private', 'L\'historique d\'entraînement est privé', 'El historial de entrenamiento es privado')}</div>
                 <div style={{color:darkMode?'#666':'#bbb',fontSize:10,textAlign:'center'}}>{L('Dieser User hat seine Historie nicht öffentlich gemacht', 'This user has not made their history public', 'Cet utilisateur n\'a pas rendu son historique public', 'Este usuario no ha hecho público su historial')}</div>
               </div>
@@ -3047,10 +3049,10 @@ function MainApp(){
             const updated=isBlocked?blockedUsers.filter(id=>id!==viewProfile.id):[...blockedUsers,viewProfile.id];
             setBlockedUsers(updated);
             localStorage.setItem('fighter_blocked',JSON.stringify(updated));
-            showMsg(isBlocked?'Nutzer entsperrt':'Nutzer blockiert 🚫');
+            showMsg(isBlocked?'Nutzer entsperrt':'Nutzer blockiert');
             setViewProfile(null);
-          }} style={{flex:1,padding:'11px',borderRadius:10,background:darkMode?'#2a1a1a':'#fff5f5',border:'1px solid #c0392b44',color:'#c0392b',fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
-            🚫 {blockedUsers.includes(viewProfile.id)?'Entsperren':'Blockieren'}
+          }} style={{flex:1,padding:'11px',borderRadius:10,background:darkMode?'#1a1a1a':'#ffffff',border:'1px solid #c0392b44',color:'#c0392b',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+            {blockedUsers.includes(viewProfile.id)?'Entsperren':'Blockieren'}
           </button>
           <button onClick={async()=>{
             if(reportSent[viewProfile.id]){showMsg('Bereits gemeldet');return;}
@@ -3059,8 +3061,8 @@ function MainApp(){
             const ok=await reportProfile(session?.token,{reportedId,reportedName:viewProfile.name,reason:'Gemeldet aus Profil'});
             if(ok){showMsg(L('Profil wurde gemeldet ✓', 'Profile reported ✓', 'Profil signalé ✓', 'Perfil reportado ✓'));}
             else{setReportSent(r=>({...r,[reportedId]:false}));showMsg(L('Melden hat nicht geklappt. Bitte später noch einmal versuchen.', 'Reporting failed. Please try again later.', 'Le signalement a échoué. Réessaie plus tard.', 'No se pudo reportar. Inténtalo más tarde.'));}
-          }} style={{flex:1,padding:'11px',borderRadius:10,background:darkMode?'#1a1a2a':'#f5f5ff',border:'1px solid #2980b944',color:'#2980b9',fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
-            {reportSent[viewProfile.id]?'✓ Gemeldet':'⚠️ Melden'}
+          }} style={{flex:1,padding:'11px',borderRadius:10,background:darkMode?'#1a1a1a':'#f5f5f7',border:'1px solid #c0392b44',color:'#c0392b',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+            {reportSent[viewProfile.id]?'✓ Gemeldet':'Melden'}
           </button>
         </div>
       </div>
@@ -3080,10 +3082,10 @@ function MainApp(){
       <div style={{background:'#fff',borderRadius:16,padding:'28px 22px',width:'100%',maxWidth:360,boxShadow:'0 8px 40px rgba(0,0,0,0.3)'}}>
         {recoveryDone?(
           <>
-            <div className='rj' style={{color:'#1a1a1a',fontSize:20,letterSpacing:2,marginBottom:10}}>{L('✅ PASSWORT GEÄNDERT', '✅ PASSWORD CHANGED', '✅ MOT DE PASSE MODIFIÉ', '✅ CONTRASEÑA CAMBIADA')}</div>
+            <div className='rj' style={{color:'#1a1a1a',fontSize:20,letterSpacing:2,marginBottom:10}}>{L('PASSWORT GEÄNDERT', 'PASSWORD CHANGED', 'MOT DE PASSE MODIFIÉ', 'CONTRASEÑA CAMBIADA')}</div>
             <div style={{color:'#666',fontSize:14,marginBottom:18,lineHeight:1.5}}>{L('Dein neues Passwort wurde gespeichert. Du kannst dich jetzt damit einloggen.', 'Your new password has been saved. You can now log in with it.', 'Ton nouveau mot de passe a été enregistré. Tu peux maintenant te connecter avec.', 'Tu nueva contraseña se ha guardado. Ya puedes iniciar sesión con ella.')}</div>
             <button onClick={()=>{setRecoveryToken(null);window.location.reload();}}
-              style={{width:'100%',padding:'12px',borderRadius:8,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
+              style={{width:'100%',padding:'12px',borderRadius:8,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
               {L('ZUM LOGIN', 'TO LOGIN', 'VERS LA CONNEXION', 'IR AL INICIO DE SESIÓN')}
             </button>
           </>
@@ -3097,7 +3099,7 @@ function MainApp(){
               style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid #e0e0e0',fontSize:15,boxSizing:'border-box'}}/>
             {recoveryErr&&<div style={{color:RED,fontSize:12,marginTop:8,textAlign:'center'}}>{recoveryErr}</div>}
             <button onClick={submitNewPassword} disabled={recoverySaving}
-              style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
+              style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
               {recoverySaving?'Speichern...':L('PASSWORT SPEICHERN', 'SAVE PASSWORD', 'ENREGISTRER LE MOT DE PASSE', 'GUARDAR CONTRASEÑA')}
             </button>
           </>
@@ -3118,7 +3120,7 @@ function MainApp(){
       <div style={{position:'absolute',inset:0,background:'radial-gradient(ellipse at center,#1a0a0a 0%,#0d0d0d 70%)'}}/>
       <div style={{position:'relative',textAlign:'center'}}>
         <div className='rj splash-logo' style={{fontSize:56,color:'#fff',letterSpacing:8,textShadow:'0 0 40px rgba(192,57,43,0.6)'}}>FIGHTER</div>
-        <div className='splash-sub' style={{color:'#c0392b',fontSize:11,letterSpacing:5,fontFamily:'DM Sans,sans-serif',fontWeight:700,marginTop:4}}>{L('FINDE DEINEN GEGNER', 'FIND YOUR OPPONENT', 'TROUVE TON ADVERSAIRE', 'ENCUENTRA A TU RIVAL')}</div>
+        <div className='splash-sub' style={{color:'#c0392b',fontSize:11,letterSpacing:5,fontFamily:'Inter,sans-serif',fontWeight:700,marginTop:4}}>{L('FINDE DEINEN GEGNER', 'FIND YOUR OPPONENT', 'TROUVE TON ADVERSAIRE', 'ENCUENTRA A TU RIVAL')}</div>
         <div style={{marginTop:24,display:'flex',gap:8,justifyContent:'center'}}>
           <div className='splash-dot1' style={{width:7,height:7,borderRadius:'50%',background:'#c0392b'}}/>
           <div className='splash-dot2' style={{width:7,height:7,borderRadius:'50%',background:'#c0392b'}}/>
@@ -3130,7 +3132,7 @@ function MainApp(){
   // ONBOARDING
   const onboardSlides=[
     {icon:'',title:t.ob1title,sub:t.ob1sub,bg:'linear-gradient(160deg,#1a0505 0%,#0d0d0d 100%)',accent:'#c0392b'},
-    {icon:'💬',title:t.ob2title,sub:t.ob2sub,bg:'linear-gradient(160deg,#05101a 0%,#0d0d0d 100%)',accent:'#2980b9'},
+    {icon:'💬',title:t.ob2title,sub:t.ob2sub,bg:'linear-gradient(160deg,#05101a 0%,#0d0d0d 100%)',accent:'#c0392b'},
     {icon:'🏆',title:t.ob3title,sub:t.ob3sub,bg:'linear-gradient(160deg,#0a0a05 0%,#0d0d0d 100%)',accent:'#d4a017'},
   ];
 
@@ -3142,7 +3144,7 @@ function MainApp(){
       <div className='slide-content' key={onboardSlide} style={{textAlign:'center',maxWidth:340}}>
         <div style={{fontSize:80,marginBottom:24,filter:'drop-shadow(0 0 30px '+onboardSlides[onboardSlide].accent+'66)'}}>{onboardSlides[onboardSlide].icon}</div>
         <div className='rj' style={{fontSize:36,color:'#fff',letterSpacing:3,lineHeight:1.15,marginBottom:16,whiteSpace:'pre-line'}}>{onboardSlides[onboardSlide].title}</div>
-        <div style={{color:'rgba(255,255,255,0.65)',fontSize:15,lineHeight:1.7,fontFamily:'DM Sans,sans-serif'}}>{onboardSlides[onboardSlide].sub}</div>
+        <div style={{color:'rgba(255,255,255,0.65)',fontSize:15,lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>{onboardSlides[onboardSlide].sub}</div>
       </div>
       <div style={{width:'100%',maxWidth:340}}>
         <div style={{display:'flex',justifyContent:'center',gap:8,marginBottom:28}}>
@@ -3151,7 +3153,7 @@ function MainApp(){
         <button onClick={()=>{
           if(onboardSlide<onboardSlides.length-1){setOnboardSlide(s=>s+1);}
           else{try{localStorage.setItem('fighter_onboarding_done','1');}catch{}setShowOnboarding(false);}
-        }} style={{width:'100%',padding:'16px',borderRadius:14,background:onboardSlides[onboardSlide].accent,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:20,letterSpacing:3,cursor:'pointer',boxShadow:'0 4px 20px '+onboardSlides[onboardSlide].accent+'55'}}>
+        }} style={{width:'100%',padding:'16px',borderRadius:14,background:onboardSlides[onboardSlide].accent,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:20,letterSpacing:3,cursor:'pointer',boxShadow:'0 4px 20px '+onboardSlides[onboardSlide].accent+'55'}}>
           {onboardSlide<onboardSlides.length-1?t.continueBtn:t.startNow}
         </button>
         {onboardSlide===0&&<button onClick={()=>{try{localStorage.setItem('fighter_onboarding_done','1');}catch{}setShowOnboarding(false);}} style={{width:'100%',marginTop:10,padding:'10px',background:'none',border:'none',color:'rgba(255,255,255,0.3)',fontSize:12,cursor:'pointer'}}>{t.skip}</button>}
@@ -3166,12 +3168,12 @@ function MainApp(){
   if(profile.isBrand&&!myProfile)return(
     <div style={{height:'100dvh',overflowY:'auto',background:'#f5f5f7',display:'flex',flexDirection:'column',alignItems:'center',padding:'calc(40px + env(safe-area-inset-top)) 20px 40px'}}>
       <div className='rj' style={{fontSize:48,color:'#1a1a1a',letterSpacing:5}}>FIGHTER</div>
-      <div style={{color:'#2980b9',fontSize:11,letterSpacing:3,marginTop:5,fontWeight:700,marginBottom:30}}>{L('MARKEN-PARTNER', 'BRAND PARTNER', 'PARTENAIRE DE MARQUE', 'SOCIO DE MARCA')}</div>
+      <div style={{color:'#c0392b',fontSize:11,letterSpacing:3,marginTop:5,fontWeight:700,marginBottom:30}}>{L('MARKEN-PARTNER', 'BRAND PARTNER', 'PARTENAIRE DE MARQUE', 'SOCIO DE MARCA')}</div>
       <div style={{width:'100%',maxWidth:340}}>
         <Lbl>{L('Firmenname *', 'Company name *', 'Nom de l\'entreprise *', 'Nombre de la empresa *')}</Lbl>
         <Inp placeholder={L('z.B. Winnas Nutrition', 'e.g. Winnas Nutrition', 'ex. Winnas Nutrition', 'p. ej. Winnas Nutrition')} value={profile.companyName||''} onChange={v=>setProfile(p=>({...p,companyName:v}))}/>
         <button onClick={saveProfile} disabled={!profile.companyName||saving}
-          style={{width:'100%',marginTop:14,padding:'13px',borderRadius:8,background:profile.companyName?'linear-gradient(135deg,#2980b9,#5dade2)':'#ddd',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
+          style={{width:'100%',marginTop:14,padding:'13px',borderRadius:8,background:profile.companyName?'#c0392b':'#ddd',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
           {saving?'...':L('ALS MARKE FORTFAHREN', 'CONTINUE AS BRAND', 'CONTINUER EN TANT QUE MARQUE', 'CONTINUAR COMO MARCA')}
         </button>
       </div>
@@ -3197,15 +3199,15 @@ function MainApp(){
       <div style={{width:'100%',maxWidth:380,padding:'22px 20px 0'}}>
         {step===1&&(
           <div style={{display:'flex',flexDirection:'column',gap:13}}>
-            <div style={{background:'#f8f4ff',border:'1px solid #e0d4f7',borderRadius:12,padding:'12px 14px'}}>
+            <div style={{background:'#f5f5f7',border:'1px solid #f5f5f7',borderRadius:12,padding:'12px 14px'}}>
               <div style={{color:'#1a1a1a',fontSize:12,fontWeight:700,marginBottom:8}}>{L('Was trifft auf dich zu?', 'What applies to you?', 'Qu\'est-ce qui te correspond ?', '¿Qué te describe?')}</div>
               <div style={{display:'flex',gap:8}}>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isFighter:!p.isFighter,isBrand:false}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isFighter!==false&&!profile.isBrand?RED:'#ddd'),background:profile.isFighter!==false&&!profile.isBrand?'#fdf0ef':'#fff',color:profile.isFighter!==false&&!profile.isBrand?RED:'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('🥊 Kämpfer', '🥊 Fighter', '🥊 Combattant', '🥊 Luchador')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isFighter!==false&&!profile.isBrand?RED:'#ddd'),background:profile.isFighter!==false&&!profile.isBrand?'#ffffff':'#fff',color:profile.isFighter!==false&&!profile.isBrand?RED:'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Kämpfer', 'Fighter', 'Combattant', 'Luchador')}</button>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isCoach:!p.isCoach,isBrand:false}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isCoach&&!profile.isBrand?'#8e44ad':'#ddd'),background:profile.isCoach&&!profile.isBrand?'#f5edfc':'#fff',color:profile.isCoach&&!profile.isBrand?'#8e44ad':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('🎓 Trainer', '🎓 Coach', '🎓 Coach', '🎓 Entrenador')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isCoach&&!profile.isBrand?'#c0392b':'#ddd'),background:profile.isCoach&&!profile.isBrand?'#f5f5f7':'#fff',color:profile.isCoach&&!profile.isBrand?'#c0392b':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Trainer', 'Coach', 'Coach', 'Entrenador')}</button>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isBrand:!p.isBrand}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isBrand?'#2980b9':'#ddd'),background:profile.isBrand?'#eaf2fa':'#fff',color:profile.isBrand?'#2980b9':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('🏢 Marke', '🏢 Brand', '🏢 Marque', '🏢 Marca')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isBrand?'#c0392b':'#ddd'),background:profile.isBrand?'#ffffff':'#fff',color:profile.isBrand?'#c0392b':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Marke', 'Brand', 'Marque', 'Marca')}</button>
               </div>
               <div style={{color:'#999',fontSize:10,marginTop:6}}>{profile.isBrand?L('Als Marken-Partner siehst du die App, kannst aber nicht als Kämpfer teilnehmen.', 'As a brand partner you can see the app but cannot take part as a fighter.', 'En tant que partenaire de marque, tu vois l\'app mais tu ne peux pas participer comme combattant.', 'Como socio de marca ves la app, pero no puedes participar como luchador.'):L('Beides ist möglich — als Trainer kommen am Ende noch ein paar zusätzliche Fragen.', 'Both are possible — as a coach there are a few extra questions at the end.', 'Les deux sont possibles — en tant que coach, quelques questions supplémentaires suivent à la fin.', 'Ambas son posibles: como entrenador hay unas preguntas adicionales al final.')}</div>
             </div>
@@ -3216,7 +3218,7 @@ function MainApp(){
                   <Inp placeholder={L('z.B. Winnas Nutrition', 'e.g. Winnas Nutrition', 'ex. Winnas Nutrition', 'p. ej. Winnas Nutrition')} value={profile.companyName||''} onChange={v=>setProfile(p=>({...p,companyName:v}))}/>
                 </div>
                 <button onClick={saveProfile} disabled={!profile.companyName||saving}
-                  style={{width:'100%',padding:'13px',borderRadius:8,background:profile.companyName?`linear-gradient(135deg,#2980b9,#5dade2)`:'#ddd',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
+                  style={{width:'100%',padding:'13px',borderRadius:8,background:profile.companyName?`#c0392b`:'#ddd',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
                   {saving?'...':L('ALS MARKE FORTFAHREN', 'CONTINUE AS BRAND', 'CONTINUER EN TANT QUE MARQUE', 'CONTINUAR COMO MARCA')}
                 </button>
               </div>
@@ -3228,9 +3230,9 @@ function MainApp(){
                   <label style={{cursor:'pointer'}}>
                     <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
                     <div style={{position:'relative',display:'inline-block'}}>
-                      <div style={{width:110,height:110,borderRadius:'50%',background:'#fdf0ef',border:'3px solid #e74c3c',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',margin:'0 auto',animation:'pulse 1.8s infinite',boxShadow:'0 0 0 6px rgba(231,76,60,0.15)'}}>
-                        {uploading?<div style={{fontSize:28}} className='spin'>⏳</div>
-                          :<div style={{textAlign:'center'}}><div style={{fontSize:36}}>📸</div><div style={{color:RED,fontSize:10,marginTop:4,fontWeight:700}}>{L('FOTO', 'PHOTO', 'PHOTO', 'FOTO')}</div></div>}
+                      <div style={{width:110,height:110,borderRadius:'50%',background:'#ffffff',border:'3px solid #e74c3c',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',margin:'0 auto',animation:'pulse 1.8s infinite',boxShadow:'0 0 0 6px rgba(231,76,60,0.15)'}}>
+                        {uploading?<div style={{fontSize:28}} className='spin'><Icon name='hourglass' size={28}/></div>
+                          :<div style={{textAlign:'center'}}><div style={{fontSize:36}}><Icon name='camera' size={36}/></div><div style={{color:RED,fontSize:10,marginTop:4,fontWeight:700}}>{L('FOTO', 'PHOTO', 'PHOTO', 'FOTO')}</div></div>}
                       </div>
                     </div>
                   </label>
@@ -3280,9 +3282,9 @@ function MainApp(){
             <div style={{display:'flex',gap:10,marginTop:2,marginBottom:4}}>
               {[[L('Mann', 'Male', 'Homme', 'Hombre'),'♂️','male'],[L('Frau', 'Female', 'Femme', 'Mujer'),'♀️','female']].map(([label,icon,val])=>(
                 <button key={val} onClick={()=>setProfile(p=>({...p,gender:val}))}
-                  style={{flex:1,padding:'12px 6px',borderRadius:10,border:'2px solid '+(profile.gender===val?RED:'#e0e0e0'),background:profile.gender===val?'#fdf0ef':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
+                  style={{flex:1,padding:'12px 6px',borderRadius:10,border:'2px solid '+(profile.gender===val?RED:'#e0e0e0'),background:profile.gender===val?'#ffffff':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
                   <div style={{fontSize:22,marginBottom:3}}>{icon}</div>
-                  <div style={{color:profile.gender===val?RED:'#555',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1}}>{label}</div>
+                  <div style={{color:profile.gender===val?RED:'#555',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1}}>{label}</div>
                 </button>
               ))}
             </div>
@@ -3290,9 +3292,9 @@ function MainApp(){
             <div style={{display:'flex',gap:10,marginTop:2}}>
               {[['Amateur','🥋',false],['Profi','⭐',true]].map(([label,icon,val])=>(
                 <button key={label} onClick={()=>setProfile(p=>({...p,isPro:val}))}
-                  style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'#e0e0e0'),background:profile.isPro===val?'#fdf0ef':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
+                  style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'#e0e0e0'),background:profile.isPro===val?'#ffffff':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
                   <div style={{fontSize:26,marginBottom:4}}>{icon}</div>
-                  <div style={{color:profile.isPro===val?RED:'#555',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
+                  <div style={{color:profile.isPro===val?RED:'#555',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
                   <div style={{color:'#aaa',fontSize:10,marginTop:2}}>{val?L('Profi-Vertrag oder Geld verdient', 'Pro contract or paid fights', 'Contrat pro ou combats rémunérés', 'Contrato profesional o combates pagados'):L('Alles andere – auch mit Wettkämpfen', 'Everything else – even with competitions', 'Tout le reste – même avec des compétitions', 'Todo lo demás – también con competiciones')}</div>
                 </button>
               ))}
@@ -3302,7 +3304,7 @@ function MainApp(){
             <div style={{display:'flex',flexWrap:'wrap',gap:7,marginTop:2}}>
               {[['🇩🇪','DE','Deutschland'],['🇦🇹','AT','Österreich'],['🇨🇭','CH','Schweiz'],['🇫🇷','FR','Frankreich'],['🇬🇧','GB','UK'],['🇺🇸','US','USA'],['🇳🇱','NL','Niederlande'],['🇧🇪','BE','Belgien'],['🇮🇹','IT','Italien'],['🇪🇸','ES','Spanien'],['🇧🇬','BG','Bulgarien'],['🇭🇷','HR','Kroatien'],['🇨🇾','CY','Zypern'],['🇨🇿','CZ','Tschechien'],['🇩🇰','DK','Dänemark'],['🇪🇪','EE','Estland'],['🇫🇮','FI','Finnland'],['🇬🇷','GR','Griechenland'],['🇭🇺','HU','Ungarn'],['🇮🇪','IE','Irland'],['🇱🇻','LV','Lettland'],['🇱🇹','LT','Litauen'],['🇱🇺','LU','Luxemburg'],['🇲🇹','MT','Malta'],['🇵🇱','PL','Polen'],['🇵🇹','PT','Portugal'],['🇷🇴','RO','Rumänien'],['🇸🇰','SK','Slowakei'],['🇸🇮','SI','Slowenien'],['🇸🇪','SE','Schweden'],['🌍','OTHER','Andere']].map(([flag,code,name])=>(
                 <button key={code} onClick={()=>setProfile(p=>({...p,country:code}))}
-                  style={{padding:'8px 12px',borderRadius:10,border:'2px solid '+(profile.country===code?RED:'#e0e0e0'),background:profile.country===code?'#fdf0ef':'#fff',cursor:'pointer',display:'flex',alignItems:'center',gap:5,transition:'all 0.2s'}}>
+                  style={{padding:'8px 12px',borderRadius:10,border:'2px solid '+(profile.country===code?RED:'#e0e0e0'),background:profile.country===code?'#ffffff':'#fff',cursor:'pointer',display:'flex',alignItems:'center',gap:5,transition:'all 0.2s'}}>
                   <span style={{fontSize:18}}>{flag}</span>
                   <span style={{color:profile.country===code?RED:'#555',fontWeight:700,fontSize:12}}>{countryName(code,name,appLang)}</span>
                 </button>
@@ -3312,7 +3314,7 @@ function MainApp(){
             )}
             <Lbl>{L('Einladungscode (optional)', 'Invite code (optional)', 'Code d\'invitation (facultatif)', 'Código de invitación (opcional)')}</Lbl>
             <Inp placeholder={L('z.B. 3F9A1C2E', 'e.g. 3F9A1C2E', 'ex. 3F9A1C2E', 'p. ej. 3F9A1C2E')} value={inviteCodeInput} onChange={v=>setInviteCodeInput(cleanInviteCode(v))} autoComplete='off'/>
-            {inviteCodeInput.length!==8&&<button type='button' onClick={async()=>{try{const t=await navigator.clipboard.readText();const c=cleanInviteCode(t);if(c.length===8)setInviteCodeInput(c);else showMsg(L('Kein Einladungscode in der Zwischenablage', 'No invite code on the clipboard', 'Aucun code d\'invitation dans le presse-papiers', 'No hay código de invitación en el portapapeles'));}catch(e){showMsg(L('Einfügen nicht möglich – Code bitte eintippen', 'Paste not possible – please type the code', 'Collage impossible – saisis le code', 'No se puede pegar: escribe el código'));}}} style={{alignSelf:'flex-start',marginTop:-2,background:'transparent',border:'1px solid #555',color:'#bbb',borderRadius:8,padding:'5px 12px',fontSize:12,cursor:'pointer'}}>{L('📋 Code einfügen', '📋 Paste code', '📋 Coller le code', '📋 Pegar código')}</button>}
+            {inviteCodeInput.length!==8&&<button type='button' onClick={async()=>{try{const t=await navigator.clipboard.readText();const c=cleanInviteCode(t);if(c.length===8)setInviteCodeInput(c);else showMsg(L('Kein Einladungscode in der Zwischenablage', 'No invite code on the clipboard', 'Aucun code d\'invitation dans le presse-papiers', 'No hay código de invitación en el portapapeles'));}catch(e){showMsg(L('Einfügen nicht möglich – Code bitte eintippen', 'Paste not possible – please type the code', 'Collage impossible – saisis le code', 'No se puede pegar: escribe el código'));}}} style={{alignSelf:'flex-start',marginTop:-2,background:'transparent',border:'1px solid #555',color:'#bbb',borderRadius:8,padding:'5px 12px',fontSize:12,cursor:'pointer'}}>{L('Code einfügen', 'Paste code', 'Coller le code', 'Pegar código')}</button>}
             <div style={{color:'#999',fontSize:10,marginTop:-4,lineHeight:1.4}}>{L('Hat dich ein Freund eingeladen? Gib seinen Code ein – er bekommt dafür einen Rabatt.', 'Did a friend invite you? Enter their code – they get a discount for it.', 'Un ami t\'a invité ? Saisis son code – il obtient une remise.', '¿Te invitó un amigo? Introduce su código – recibirá un descuento.')}</div>
           </div>
         )}
@@ -3334,7 +3336,7 @@ function MainApp(){
               {showGymSuggestions&&gymSuggestions.length>0&&(
                 <div style={{position:'absolute',top:'100%',left:0,right:0,background:'#fff',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid #eee',zIndex:100,overflow:'hidden',marginTop:4}}>
                   {gymSuggestions.map((g,i)=>(
-                    <div key={i} onClick={()=>{setProfile(p=>({...p,gym:g.name}));setShowGymSuggestions(false);}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',borderBottom:i<gymSuggestions.length-1?'1px solid #f5f5f5':'none'}} onMouseEnter={e=>e.currentTarget.style.background='#fdf0ef'} onMouseLeave={e=>e.currentTarget.style.background='#fff'}>
+                    <div key={i} onClick={()=>{setProfile(p=>({...p,gym:g.name}));setShowGymSuggestions(false);}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',borderBottom:i<gymSuggestions.length-1?'1px solid #f5f5f5':'none'}} onMouseEnter={e=>e.currentTarget.style.background='#ffffff'} onMouseLeave={e=>e.currentTarget.style.background='#fff'}>
                       <div style={{width:36,height:36,borderRadius:8,flexShrink:0,overflow:'hidden',background:'#f5f5f7',display:'flex',alignItems:'center',justifyContent:'center'}}>
                         {(gymLogos[g.code]?.logo_url||g.logo_url)
                           ?<img loading="lazy" src={gymLogos[g.code]?.logo_url||g.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>
@@ -3343,23 +3345,23 @@ function MainApp(){
                       </div>
                       <div style={{flex:1}}>
                         <div style={{color:'#1a1a1a',fontWeight:700,fontSize:13}}>{g.name}</div>
-                        <div style={{color:'#aaa',fontSize:11}}>📍 {g.ct} · {g.styles?.join(', ')}</div>
+                        <div style={{color:'#aaa',fontSize:11}}>{g.ct} · {g.styles?.join(', ')}</div>
                       </div>
-                      {g.code&&<div style={{color:'#27ae60',fontSize:10,fontWeight:700}}>{L('✅ Verifizierbar', '✅ Verifiable', '✅ Vérifiable', '✅ Verificable')}</div>}
+                      {g.code&&<div style={{color:'#27ae60',fontSize:10,fontWeight:700}}>{L('Verifizierbar', 'Verifiable', 'Vérifiable', 'Verificable')}</div>}
                     </div>
                   ))}
-                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#fdf8ff',borderTop:'1px solid #f0e8ff'}} onMouseEnter={e=>e.currentTarget.style.background='#f0e8ff'} onMouseLeave={e=>e.currentTarget.style.background='#fdf8ff'}>
-                    <div style={{fontSize:20}}>➕</div>
-                    <div style={{color:'#8e44ad',fontWeight:700,fontSize:13}}>{t.myGymNotListed}</div>
+                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#f5f5f7',borderTop:'1px solid #f5f5f7'}} onMouseEnter={e=>e.currentTarget.style.background='#f5f5f7'} onMouseLeave={e=>e.currentTarget.style.background='#f5f5f7'}>
+                    <div style={{fontSize:20}}><Icon name='plus' size={20}/></div>
+                    <div style={{color:'#c0392b',fontWeight:700,fontSize:13}}>{t.myGymNotListed}</div>
                   </div>
                 </div>
               )}
               {showGymSuggestions&&gymSuggestions.length===0&&profile.gym.length>=2&&(
                 <div style={{position:'absolute',top:'100%',left:0,right:0,background:'#fff',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid #eee',zIndex:100,marginTop:4}}>
                   <div style={{padding:'12px 14px',color:'#aaa',fontSize:13,textAlign:'center'}}>{t.gymNotFound}</div>
-                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#fdf8ff',borderTop:'1px solid #f0e8ff'}}>
-                    <div style={{fontSize:20}}>➕</div>
-                    <div style={{color:'#8e44ad',fontWeight:700,fontSize:13}}>"{profile.gym}" zur App anmelden</div>
+                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#f5f5f7',borderTop:'1px solid #f5f5f7'}}>
+                    <div style={{fontSize:20}}><Icon name='plus' size={20}/></div>
+                    <div style={{color:'#c0392b',fontWeight:700,fontSize:13}}>"{profile.gym}" zur App anmelden</div>
                   </div>
                 </div>
               )}
@@ -3369,17 +3371,17 @@ function MainApp(){
             {showRegisterGym&&(
               <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:500,display:'flex',alignItems:'center',justifyContent:'center',padding:'20px'}}>
                 <div style={{background:'#fff',borderRadius:20,width:'100%',maxWidth:360,overflow:'hidden',boxShadow:'0 20px 60px rgba(0,0,0,0.25)'}}>
-                  <div style={{background:'linear-gradient(135deg,#6c3483,#8e44ad)',padding:'18px 20px'}}>
+                  <div style={{background:'#6c3483',padding:'18px 20px'}}>
                     <div className='rj' style={{color:'#fff',fontSize:20,letterSpacing:2}}>{L('GYM ANMELDEN', 'REGISTER GYM', 'ENREGISTRER LA SALLE', 'REGISTRAR GIMNASIO')}</div>
                     <div style={{color:'rgba(255,255,255,0.65)',fontSize:11,marginTop:2}}>{t.gymBeingAdded}</div>
                   </div>
                   <div style={{padding:'18px 20px',display:'flex',flexDirection:'column',gap:10}}>
                     {gymRegSent?(
                       <div style={{textAlign:'center',padding:'20px 0'}}>
-                        <div style={{fontSize:48,marginBottom:10}}>✅</div>
-                        <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18}}>{L('ANMELDUNG GESENDET!', 'SUBMISSION SENT!', 'DEMANDE ENVOYÉE !', '¡SOLICITUD ENVIADA!')}</div>
+                        <div style={{fontSize:48,marginBottom:10}}><Icon name='check-circle' size={40}/></div>
+                        <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18}}>{L('ANMELDUNG GESENDET!', 'SUBMISSION SENT!', 'DEMANDE ENVOYÉE !', '¡SOLICITUD ENVIADA!')}</div>
                         <div style={{color:'#888',fontSize:12,marginTop:6,lineHeight:1.6}}>{L('Wir prüfen dein Gym und fügen es innerhalb von 48h hinzu. Du bekommst eine E-Mail sobald es live ist.', 'We will review your gym and add it within 48h. You will get an email as soon as it is live.', 'Nous vérifions ta salle et l\'ajoutons sous 48 h. Tu recevras un e-mail dès qu\'elle est en ligne.', 'Revisaremos tu gimnasio y lo añadiremos en 48 h. Recibirás un correo cuando esté activo.')}</div>
-                        <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{marginTop:16,padding:'11px 28px',borderRadius:10,background:'linear-gradient(135deg,#8e44ad,#9b59b6)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>{L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}</button>
+                        <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{marginTop:16,padding:'11px 28px',borderRadius:10,background:'#c0392b',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>{L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}</button>
                       </div>
                     ):(
                       <>
@@ -3392,14 +3394,14 @@ function MainApp(){
                           <div key={key}>
                             <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>{label}</div>
                             <input value={val} onChange={e=>setNewGymData(d=>({...d,[key]:e.target.value}))} placeholder={ph}
-                              style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid #e0e0e0',background:'#f5f5f7',color:'#1a1a1a',fontSize:13,fontFamily:'DM Sans,sans-serif'}}/>
+                              style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid #e0e0e0',background:'#f5f5f7',color:'#1a1a1a',fontSize:13,fontFamily:'Inter,sans-serif'}}/>
                           </div>
                         ))}
-                        <div style={{background:'#fdf8ff',borderRadius:8,padding:'10px',border:'1px solid #e8d5f5',marginTop:2}}>
-                          <div style={{color:'#8e44ad',fontSize:11,lineHeight:1.6}}>{L('💡 Nach der Prüfung erscheint dein Gym in der App und du kannst dich als Mitglied verifizieren.', '💡 After review your gym appears in the app and you can verify your membership.', '💡 Après vérification, ta salle apparaît dans l\'app et tu peux vérifier ton adhésion.', '💡 Tras la revisión tu gimnasio aparecerá en la app y podrás verificar tu membresía.')}</div>
+                        <div style={{background:'#f5f5f7',borderRadius:8,padding:'10px',border:'1px solid #e8d5f5',marginTop:2}}>
+                          <div style={{color:'#c0392b',fontSize:11,lineHeight:1.6}}>{L('Nach der Prüfung erscheint dein Gym in der App und du kannst dich als Mitglied verifizieren.', 'After review your gym appears in the app and you can verify your membership.', 'Après vérification, ta salle apparaît dans l\'app et tu peux vérifier ton adhésion.', 'Tras la revisión tu gimnasio aparecerá en la app y podrás verificar tu membresía.')}</div>
                         </div>
                         <div style={{display:'flex',gap:8,marginTop:4}}>
-                          <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{flex:1,padding:'11px',borderRadius:10,background:'transparent',border:'1px solid #eee',color:'#aaa',fontFamily:'DM Sans,sans-serif',fontSize:13,cursor:'pointer'}}>{t.cancel}</button>
+                          <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{flex:1,padding:'11px',borderRadius:10,background:'transparent',border:'1px solid #eee',color:'#aaa',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>{t.cancel}</button>
                           <button onClick={async()=>{
                             if(!newGymData.name||!newGymData.city)return;
                             // Gym in DB speichern - taucht danach automatisch im
@@ -3419,13 +3421,13 @@ function MainApp(){
                                 })
                               });
                               await loadDbGyms(session);
-                              showMsg(L('✅ Gym gespeichert!', '✅ Gym saved!', '✅ Salle enregistrée!', '✅ ¡Gimnasio guardado!'));
+                              showMsg(L('Gym gespeichert!', 'Gym saved!', 'Salle enregistrée!', '¡Gimnasio guardado!'));
                             }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
                             setProfile(p=>({...p,gym:newGymData.name}));
                             setGymRegSent(true);
                           }} disabled={!newGymData.name||!newGymData.city}
-                            style={{flex:2,padding:'11px',borderRadius:10,background:newGymData.name&&newGymData.city?'linear-gradient(135deg,#8e44ad,#9b59b6)':'#eee',border:'none',color:newGymData.name&&newGymData.city?'#fff':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:newGymData.name&&newGymData.city?'pointer':'not-allowed'}}>
-                            {L('➕ ANMELDEN', '➕ REGISTER', '➕ ENREGISTRER', '➕ REGISTRAR')}
+                            style={{flex:2,padding:'11px',borderRadius:10,background:newGymData.name&&newGymData.city?'#c0392b':'#eee',border:'none',color:newGymData.name&&newGymData.city?'#fff':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:newGymData.name&&newGymData.city?'pointer':'not-allowed'}}>
+                            {L('ANMELDEN', 'REGISTER', 'ENREGISTRER', 'REGISTRAR')}
                           </button>
                         </div>
                       </>
@@ -3444,7 +3446,7 @@ function MainApp(){
                   const cur=(profile.style||'').split(',').map(x=>x.trim()).filter(Boolean);
                   const next=isSelected?cur.filter(x=>x!==s):[...cur,s];
                   setProfile(p=>({...p,style:next.join(', ')}));
-                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?RED:'#ddd'),background:isSelected?'#fdf0ef':'#fff',color:isSelected?RED:'#666',fontFamily:'DM Sans,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer',transition:'all 0.2s'}}>{s}</button>);
+                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?RED:'#ddd'),background:isSelected?'#ffffff':'#fff',color:isSelected?RED:'#666',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer',transition:'all 0.2s'}}>{s}</button>);
               })}
             </div>
             {(profile.style||'').split(',').map(x=>x.trim()).some(s=>BELT_STYLES.includes(s))&&(
@@ -3453,7 +3455,7 @@ function MainApp(){
                 <div style={{display:'flex',flexWrap:'wrap',gap:7}}>
                   {BELT_RANKS.map(b=>(
                     <button key={b} onClick={()=>setProfile(p=>({...p,belt:b}))}
-                      style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(profile.belt===b?RED:'#ddd'),background:profile.belt===b?'#fdf0ef':'#fff',color:profile.belt===b?RED:'#666',fontFamily:'DM Sans,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>
+                      style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(profile.belt===b?RED:'#ddd'),background:profile.belt===b?'#ffffff':'#fff',color:profile.belt===b?RED:'#666',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>
                   ))}
                 </div>
               </>
@@ -3476,7 +3478,7 @@ function MainApp(){
               {[['wins',L('SIEGE', 'WINS', 'VICTOIRES', 'VICTORIAS'),'#27ae60'],['losses',L('NIEDER', 'LOSSES', 'DÉFAITES', 'DERROTAS'),RED],['draws',L('UNENTSCH', 'DRAWS', 'NULS', 'EMPATES'),'#d4a017'],['ko','KOs',RED]].map(([key,label,color])=>(
                 <div key={key} style={{flex:1,textAlign:'center'}}>
                   <div style={{color:color,fontSize:10,letterSpacing:1,marginBottom:3}}>{label}</div>
-                  <input type='number' min='0' value={stats[key]} onChange={e=>setStats(s=>({...s,[key]:parseInt(e.target.value)||0}))} style={{width:'100%',background:'#fff',border:'1px solid #ddd',borderRadius:6,padding:'9px 3px',color:'#1a1a1a',fontSize:20,textAlign:'center',fontFamily:'Rajdhani,sans-serif'}}/>
+                  <input type='number' min='0' value={stats[key]} onChange={e=>setStats(s=>({...s,[key]:parseInt(e.target.value)||0}))} style={{width:'100%',background:'#fff',border:'1px solid #ddd',borderRadius:6,padding:'9px 3px',color:'#1a1a1a',fontSize:20,textAlign:'center',fontFamily:'Barlow Condensed,sans-serif'}}/>
                 </div>
               ))}
             </div>
@@ -3484,7 +3486,7 @@ function MainApp(){
         )}
         {step===4&&(
           <div style={{display:'flex',flexDirection:'column',gap:13}}>
-            <div style={{color:'#8e44ad',fontSize:13,fontWeight:700,marginBottom:2}}>{L('🎓 Noch ein paar Fragen als Trainer', '🎓 A few more questions as a coach', '🎓 Quelques questions de plus en tant que coach', '🎓 Unas preguntas más como entrenador')}</div>
+            <div style={{color:'#c0392b',fontSize:13,fontWeight:700,marginBottom:2}}>{L('Noch ein paar Fragen als Trainer', 'A few more questions as a coach', 'Quelques questions de plus en tant que coach', 'Unas preguntas más como entrenador')}</div>
             <Lbl>{L('Gym / Verein, wo du unterrichtest', 'Gym / club where you teach', 'Salle / club où tu enseignes', 'Gimnasio / club donde enseñas')}</Lbl>
             <Inp placeholder={L('z.B. Tiger Gym Berlin', 'e.g. Tiger Gym Berlin', 'ex. Tiger Gym Berlin', 'p. ej. Tiger Gym Berlín')} value={profile.coachGym||''} onChange={v=>setProfile(p=>({...p,coachGym:v}))}/>
             <Lbl>{L('Jahre Erfahrung als Trainer', 'Years of experience as a coach', 'Années d\'expérience comme coach', 'Años de experiencia como entrenador')}</Lbl>
@@ -3498,7 +3500,7 @@ function MainApp(){
                   const cur=(profile.coachStyles||'').split(',').map(x=>x.trim()).filter(Boolean);
                   const next=isSelected?cur.filter(x=>x!==s):[...cur,s];
                   setProfile(p=>({...p,coachStyles:next.join(', ')}));
-                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?'#8e44ad':'#ddd'),background:isSelected?'#f5edfc':'#fff',color:isSelected?'#8e44ad':'#666',fontFamily:'DM Sans,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{s}</button>);
+                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?'#c0392b':'#ddd'),background:isSelected?'#f5f5f7':'#fff',color:isSelected?'#c0392b':'#666',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{s}</button>);
               })}
             </div>
             <Lbl>{L('Trainer-Bio (Erfolge, dein Ansatz)', 'Coach bio (achievements, your approach)', 'Bio du coach (succès, ton approche)', 'Bio de entrenador (logros, tu enfoque)')}</Lbl>
@@ -3506,12 +3508,12 @@ function MainApp(){
             <Lbl>{L('Trainer-Profilbild (optional)', 'Coach profile photo (optional)', 'Photo de profil du coach (facultatif)', 'Foto de perfil de entrenador (opcional)')}</Lbl>
             <div style={{color:'#888',fontSize:11,marginBottom:8,lineHeight:1.5}}>{L('Wird in der Trainer-Rangliste und deinem Trainer-Profil gezeigt — kann sich von deinem normalen Profilbild unterscheiden.', 'Shown in the coach ranking and your coach profile — can differ from your normal profile photo.', 'Affichée dans le classement des coachs et ton profil de coach — peut différer de ta photo de profil habituelle.', 'Se muestra en el ranking de entrenadores y en tu perfil de entrenador — puede ser distinta de tu foto de perfil normal.')}</div>
             <div style={{display:'flex',alignItems:'center',gap:14}}>
-              <div style={{width:70,height:70,borderRadius:14,background:coachAvatarPreview?'#000':'#f5edfc',border:'2px solid '+(coachAvatarPreview?'#8e44ad':'#ddd'),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+              <div style={{width:70,height:70,borderRadius:14,background:coachAvatarPreview?'#000':'#f5f5f7',border:'2px solid '+(coachAvatarPreview?'#c0392b':'#ddd'),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                 {coachAvatarPreview
                   ?<img loading="lazy" src={coachAvatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt={L('Trainer-Profilbild', 'Coach profile photo', 'Photo de profil du coach', 'Foto de perfil de entrenador')}/>
-                  :<div style={{fontSize:24}}>🎓</div>}
+                  :<div style={{fontSize:24}}><Icon name='cap' size={24}/></div>}
               </div>
-              <label style={{padding:'10px 16px',borderRadius:8,background:'#8e44ad',color:'#fff',fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+              <label style={{padding:'10px 16px',borderRadius:8,background:'#c0392b',color:'#fff',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                 {uploadingCoachAvatar?L('Lädt...', 'Loading...', 'Chargement...', 'Cargando...'):coachAvatarPreview?L('Foto ändern', 'Change photo', 'Changer la photo', 'Cambiar foto'):L('Foto auswählen', 'Choose photo', 'Choisir une photo', 'Elegir foto')}
                 <input type='file' accept='image/*' onChange={handleCoachAvatarUpload} disabled={uploadingCoachAvatar} style={{display:'none'}}/>
               </label>
@@ -3519,28 +3521,28 @@ function MainApp(){
           </div>
         )}
         <div style={{display:'flex',gap:9,marginTop:22}}>
-          {step>1&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:'13px',borderRadius:8,background:'#fff',border:'1px solid #ddd',color:'#666',fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('Zurueck', 'Back', 'Retour', 'Volver')}</button>}
+          {step>1&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:'13px',borderRadius:8,background:'#fff',border:'1px solid #ddd',color:'#666',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('Zurueck', 'Back', 'Retour', 'Volver')}</button>}
           <div style={{flex:2,display:'flex',flexDirection:'column',gap:4}}>
             <button onClick={async()=>{
               if(!canGo())return;
               const maxStep=profile.isCoach?4:3;
               if(step<maxStep)setStep(s=>s+1);
               else await saveProfile();
-            }} style={{width:'100%',padding:'13px',borderRadius:8,background:canGo()?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#eee',border:'none',color:canGo()?'#fff':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:canGo()?'pointer':'not-allowed',transition:'all 0.2s'}}>
+            }} style={{width:'100%',padding:'13px',borderRadius:8,background:canGo()?`${RED}`:'#eee',border:'none',color:canGo()?'#fff':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:canGo()?'pointer':'not-allowed',transition:'all 0.2s'}}>
               {saving?t.saving:(step===3&&!profile.isCoach)||step===4?t.letsGo:t.next}
             </button>
-            {step===1&&!(avatarPreview||avatarUrl)&&<div style={{color:RED,fontSize:10,textAlign:'center',fontWeight:600}}>{L('⬆ Profilbild hochladen um fortzufahren', '⬆ Upload profile photo to continue', '⬆ Télécharger une photo pour continuer', '⬆ Sube una foto de perfil para continuar')}</div>}
+            {step===1&&!(avatarPreview||avatarUrl)&&<div style={{color:RED,fontSize:10,textAlign:'center',fontWeight:600}}>{L('Profilbild hochladen um fortzufahren', 'Upload profile photo to continue', 'Télécharger une photo pour continuer', 'Sube una foto de perfil para continuar')}</div>}
           </div>
         </div>
       </div>
     </div>
   );
 
-  const tabs=[['swipe','🥊',t.fight],['chat','unread',t.chat],['ranking','🏆',t.rang],['gyms','🏋️',t.gyms],['stats','👤',t.profil]];
+  const tabs=[['swipe','swords',t.fight],['chat','unread',t.chat],['ranking','trophy',t.rang],['gyms','dumbbell',t.gyms],['stats','user',t.profil]];
 
   return(
     <ErrorBoundary>
-    <div style={{height:'100dvh',background:darkMode?'#1a1a1a':'#f5f5f7',fontFamily:'DM Sans,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd}>
+    <div style={{height:'100dvh',background:darkMode?'#1a1a1a':'#f5f5f7',fontFamily:'Inter,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd}>
       <style>{css}</style>
       {msg&&<div style={{position:'fixed',top:60,left:'50%',transform:'translateX(-50%)',background:'#fff',border:'1px solid '+RED,borderRadius:14,padding:'10px 18px',color:'#1a1a1a',fontSize:13,zIndex:9999,fontWeight:600,boxShadow:'0 4px 20px rgba(0,0,0,0.1)',whiteSpace:'pre-wrap',wordBreak:'break-word',maxWidth:'92vw',lineHeight:1.4}}>{msg}</div>}
 
@@ -3560,7 +3562,7 @@ function MainApp(){
             <div style={{padding:'calc(22px + env(safe-area-inset-top)) 18px 14px',display:'flex',alignItems:'center',gap:11}}>
               {avatarPreview
                 ?<img loading="lazy" src={avatarPreview} style={{width:42,height:42,borderRadius:'50%',objectFit:'cover',border:'2px solid '+RED}} alt=''/>
-                :<div style={{width:42,height:42,borderRadius:'50%',background:RED+'18',border:'2px solid '+RED+'33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>🥊</div>}
+                :<div style={{width:42,height:42,borderRadius:'50%',background:RED+'18',border:'2px solid '+RED+'33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}><Icon name='swords' size={18}/></div>}
               <div style={{flex:1,minWidth:0}}>
                 <div style={{color:darkMode?'#fff':'#111',fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{profile.name||'Fighter'}</div>
                 <div style={{color:RED,fontSize:10,marginTop:1}}>{profile.style||''}</div>
@@ -3595,9 +3597,9 @@ function MainApp(){
               {/* BENACHRICHTIGUNGEN */}
               <div onClick={async()=>{
                 if(!('Notification' in window)){showMsg(L('Nicht unterstützt', 'Not supported', 'Non pris en charge', 'No compatible'));return;}
-                if(Notification.permission==='granted'){showMsg('Benachrichtigungen aktiv 🔔');}
+                if(Notification.permission==='granted'){showMsg('Benachrichtigungen aktiv');}
                 else if(Notification.permission==='denied'){showMsg('In Browser-Einstellungen erlauben');}
-                else{const p=await Notification.requestPermission();showMsg(p==='granted'?'Aktiviert! 🔔':'Abgelehnt');}
+                else{const p=await Notification.requestPermission();showMsg(p==='granted'?'Aktiviert!':'Abgelehnt');}
               }} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
                 onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#222':'#f0f0f0'}
                 onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
@@ -3630,7 +3632,7 @@ function MainApp(){
                 <div onClick={()=>{setShowAdmin(true);setShowMenu(false);}} style={{display:'flex',alignItems:'center',gap:12,padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
                   onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#222':'#f0f0f0'}
                   onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-                  <div style={{fontSize:17,width:24,textAlign:'center'}}>⚙️</div>
+                  <div style={{fontSize:17,width:24,textAlign:'center'}}><Icon name='settings' size={17}/></div>
                   <div style={{color:RED,fontSize:13,fontWeight:700}}>Admin Panel</div>
                 </div>
               )}
@@ -3706,7 +3708,7 @@ function MainApp(){
             <div onClick={()=>{setShowFeedback(true);setShowMenu(false);}} style={{display:'flex',alignItems:'center',gap:14,padding:'14px 20px',cursor:'pointer',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}
               onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#2a2a2a':'#f9f9f9'}
               onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-              <div style={{fontSize:20,width:28,textAlign:'center'}}>📩</div>
+              <div style={{fontSize:20,width:28,textAlign:'center'}}><Icon name='mail' size={20}/></div>
               <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,fontWeight:600}}>{L('Feedback senden', 'Send Feedback', 'Envoyer un retour', 'Enviar comentarios')}</div>
             </div>
 
@@ -3737,7 +3739,7 @@ function MainApp(){
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:2,marginBottom:6}}>{L('DANKE!', 'THANK YOU!', 'MERCI !', '¡GRACIAS!')}</div>
                 <div style={{color:'#aaa',fontSize:13}}>{L('Dein Feedback hilft uns die App zu verbessern.', 'Your feedback helps us improve.', 'Ton retour nous aide à améliorer l\'app.', 'Tus comentarios nos ayudan a mejorar la app.')}</div>
                 <button onClick={()=>{setShowFeedback(false);setFeedbackSent(false);setFeedbackText('');}}
-                  style={{marginTop:20,padding:'12px 32px',borderRadius:10,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
+                  style={{marginTop:20,padding:'12px 32px',borderRadius:10,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
                   {L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}
                 </button>
               </div>
@@ -3748,7 +3750,7 @@ function MainApp(){
                   onChange={e=>setFeedbackText(e.target.value)}
                   placeholder={L('Was gefällt dir? Was sollen wir verbessern? Ideen für neue Features...', 'What do you like? What should we improve? Ideas for new features...', 'Qu\'est-ce qui te plaît ? Que devrions-nous améliorer ? Des idées de nouvelles fonctionnalités...', '¿Qué te gusta? ¿Qué deberíamos mejorar? Ideas para nuevas funciones...')}
                   rows={5}
-                  style={{width:'100%',padding:'12px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'DM Sans,sans-serif',resize:'none',boxSizing:'border-box',marginBottom:12}}
+                  style={{width:'100%',padding:'12px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'Inter,sans-serif',resize:'none',boxSizing:'border-box',marginBottom:12}}
                 />
                 <button onClick={async()=>{
                   if(!feedbackText.trim()){showMsg(L('Bitte Feedback eingeben', 'Please enter feedback', 'Merci de saisir ton retour', 'Escribe tus comentarios'));return;}
@@ -3761,8 +3763,8 @@ function MainApp(){
                   }catch{}
                   setFeedbackSent(true);
                 }} disabled={!feedbackText.trim()}
-                  style={{width:'100%',padding:'14px',borderRadius:10,background:feedbackText.trim()?`linear-gradient(135deg,${RED},#e74c3c)`:'#eee',border:'none',color:feedbackText.trim()?'#fff':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:feedbackText.trim()?'pointer':'not-allowed'}}>
-                  {L('SENDEN 📩', 'SEND 📩', 'ENVOYER 📩', 'ENVIAR 📩')}
+                  style={{width:'100%',padding:'14px',borderRadius:10,background:feedbackText.trim()?`${RED}`:'#eee',border:'none',color:feedbackText.trim()?'#fff':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:feedbackText.trim()?'pointer':'not-allowed'}}>
+                  {L('SENDEN', 'SEND', 'ENVOYER', 'ENVIAR')}
                 </button>
               </>
             )}
@@ -3787,7 +3789,7 @@ function MainApp(){
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:2,marginBottom:6}}>DANKE!</div>
                 <div style={{color:'#aaa',fontSize:13,lineHeight:1.7}}>Dein {feedbackType==='wunsch'?'Wunsch':'Feedback'} wurde gesendet. Wir lesen alles!</div>
                 <button onClick={()=>{setShowFeedbackModal(false);setFeedbackSent(false);setFeedbackText('');}}
-                  style={{marginTop:20,padding:'12px 32px',borderRadius:10,background:`linear-gradient(135deg,#c0392b,#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
+                  style={{marginTop:20,padding:'12px 32px',borderRadius:10,background:`#c0392b`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
                   {L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}
                 </button>
               </div>
@@ -3795,9 +3797,9 @@ function MainApp(){
               <div>
                 {/* Type Toggle */}
                 <div style={{display:'flex',gap:8,marginBottom:16,background:darkMode?'#2a2a2a':'#f0f0f0',borderRadius:12,padding:4}}>
-                  {[['feedback','💬 Feedback'],['wunsch','⭐ Wunsch / Idee']].map(([type,label])=>(
+                  {[['feedback','Feedback'],['wunsch','Wunsch / Idee']].map(([type,label])=>(
                     <button key={type} onClick={()=>setFeedbackType(type)}
-                      style={{flex:1,padding:'10px',borderRadius:10,background:feedbackType===type?(darkMode?'#1a1a1a':'#fff'):'transparent',border:'none',color:feedbackType===type?(darkMode?'#fff':'#1a1a1a'):(darkMode?'#666':'#aaa'),fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',transition:'all 0.2s',boxShadow:feedbackType===type?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>
+                      style={{flex:1,padding:'10px',borderRadius:10,background:feedbackType===type?(darkMode?'#1a1a1a':'#fff'):'transparent',border:'none',color:feedbackType===type?(darkMode?'#fff':'#1a1a1a'):(darkMode?'#666':'#aaa'),fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',transition:'all 0.2s',boxShadow:feedbackType===type?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>
                       {label}
                     </button>
                   ))}
@@ -3807,7 +3809,7 @@ function MainApp(){
                 </div>
                 <textarea value={feedbackText} onChange={e=>setFeedbackText(e.target.value)}
                   placeholder={feedbackType==='wunsch'?L('z.B. Ich wünsche mir eine Funktion für...', 'e.g. I would like a feature for...', 'p. ex. J\'aimerais une fonction pour...', 'p. ej. Me gustaría una función para...'):L('z.B. Das Matching könnte...', 'e.g. The matching could...', 'p. ex. Le matching pourrait...', 'p. ej. El matching podría...')}
-                  rows={5} style={{width:'100%',padding:'12px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'DM Sans,sans-serif',resize:'none',boxSizing:'border-box',marginBottom:12}}/>
+                  rows={5} style={{width:'100%',padding:'12px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'Inter,sans-serif',resize:'none',boxSizing:'border-box',marginBottom:12}}/>
                 <button onClick={async()=>{
                   if(!feedbackText.trim()){showMsg(L('Bitte Text eingeben', 'Please enter some text', 'Saisis un texte', 'Escribe un texto'));return;}
                   try{
@@ -3819,8 +3821,8 @@ function MainApp(){
                   }catch(e){console.error('feedback',e);}
                   setFeedbackSent(true);
                 }} disabled={!feedbackText.trim()}
-                  style={{width:'100%',padding:'14px',borderRadius:10,background:feedbackText.trim()?`linear-gradient(135deg,#c0392b,#e74c3c)`:'#eee',border:'none',color:feedbackText.trim()?'#fff':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:feedbackText.trim()?'pointer':'not-allowed'}}>
-                  {feedbackType==='wunsch'?'⭐ WUNSCH SENDEN':'💬 FEEDBACK SENDEN'}
+                  style={{width:'100%',padding:'14px',borderRadius:10,background:feedbackText.trim()?`#c0392b`:'#eee',border:'none',color:feedbackText.trim()?'#fff':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:feedbackText.trim()?'pointer':'not-allowed'}}>
+                  {feedbackType==='wunsch'?'WUNSCH SENDEN':'FEEDBACK SENDEN'}
                 </button>
               </div>
             )}
@@ -3832,7 +3834,7 @@ function MainApp(){
       {showEquipment&&(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0d0d0d':'#f5f5f7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',background:darkMode?'#1a1a1a':'#fff',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#eee'),position:'sticky',top:0,zIndex:10}}>
-            <button onClick={()=>setShowEquipment(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>←</button>
+            <button onClick={()=>setShowEquipment(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
             <div>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:3}}>{L('EQUIPMENT', 'EQUIPMENT', 'ÉQUIPEMENT', 'EQUIPAMIENTO')}</div>
               <div style={{color:'#aaa',fontSize:11}}>{L('Top Kampfsport-Ausrüstung', 'Top Combat Sports Equipment', 'Équipement arts martiaux', 'Equipamiento top de deportes de combate')}</div>
@@ -3849,7 +3851,7 @@ function MainApp(){
       {showSupplements&&(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0d0d0d':'#f5f5f7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',background:darkMode?'#1a1a1a':'#fff',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#eee'),position:'sticky',top:0,zIndex:10}}>
-            <button onClick={()=>setShowSupplements(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>←</button>
+            <button onClick={()=>setShowSupplements(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
             <div>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:3}}>{L('SUPPLEMENTS', 'SUPPLEMENTS', 'COMPLÉMENTS', 'SUPLEMENTOS')}</div>
               <div style={{color:'#aaa',fontSize:11}}>{L('Supplements für Kampfsportler', 'Supplements for Combat Athletes', 'Compléments pour sportifs de combat', 'Suplementos para deportistas de combate')}</div>
@@ -3866,7 +3868,7 @@ function MainApp(){
       {showNews&&(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0d0d0d':'#f5f5f7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',background:darkMode?'#1a1a1a':'#fff',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#eee'),position:'sticky',top:0,zIndex:10}}>
-            <button onClick={()=>setShowNews(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>←</button>
+            <button onClick={()=>setShowNews(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
             <div>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:3}}>{L('NEWS', 'NEWS', 'ACTUALITÉS', 'NOTICIAS')}</div>
               <div style={{color:'#aaa',fontSize:11}}>{L('Aktuelle Kampfsport-News von Sherdog &amp; BoxingScene', 'Latest combat sports news from Sherdog & BoxingScene', 'Actualités des sports de combat de Sherdog & BoxingScene', 'Últimas noticias de deportes de combate de Sherdog y BoxingScene')}</div>
@@ -3878,7 +3880,7 @@ function MainApp(){
             {adminMessages.filter(am=>!hiddenAdminMsgs.includes(am.id)&&(!am.created_at||Date.now()-new Date(am.created_at).getTime()<30*86400000)).slice(0,5).map(am=>(
               <div key={am.id} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',marginBottom:10,border:'1.5px solid '+RED+'66'}}>
                 <div style={{display:'flex',gap:6,alignItems:'center',marginBottom:6}}>
-                  <span style={{background:RED,borderRadius:20,padding:'1px 8px',color:'#fff',fontSize:10,fontWeight:700}}>📢 FIGHTER TEAM</span>
+                  <span style={{background:RED,borderRadius:20,padding:'1px 8px',color:'#fff',fontSize:10,fontWeight:700}}>FIGHTER TEAM</span>
                   {am.created_at&&<span style={{color:'#999',fontSize:10}}>{new Date(am.created_at).toLocaleDateString('de-DE')}</span>}
                   {!am.read&&<span style={{background:'#27ae60',borderRadius:20,padding:'1px 8px',color:'#fff',fontSize:10,fontWeight:700}}>{L('NEU', 'NEW', 'NOUVEAU', 'NUEVO')}</span>}
                   <span onClick={()=>hideAdminMsg(am.id)} aria-label={L('Ausblenden', 'Hide', 'Masquer', 'Ocultar')} style={{marginLeft:'auto',color:'#999',fontSize:16,cursor:'pointer',padding:'0 4px',lineHeight:1}}>✕</span>
@@ -3916,15 +3918,15 @@ function MainApp(){
       {showRating&&(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:1500,display:'flex',alignItems:'center',justifyContent:'center',padding:24}} onClick={snoozeRating}>
           <div onClick={e=>e.stopPropagation()} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:20,padding:'28px 24px',maxWidth:340,width:'100%',textAlign:'center',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),boxShadow:'0 20px 60px rgba(0,0,0,0.4)'}}>
-            <div style={{fontSize:44,marginBottom:8}}>⭐</div>
+            <div style={{fontSize:44,marginBottom:8}}><Icon name='star' size={40}/></div>
             <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:24,letterSpacing:1,marginBottom:8}}>
               {L('Gefällt dir die Fighter App?', 'Do you like Fighter?', 'Tu aimes Fighter ?', '¿Te gusta Fighter?')}
             </div>
             <div style={{color:darkMode?'#aaa':'#888',fontSize:14,lineHeight:1.6,marginBottom:22}}>
               {L('Deine Bewertung hilft uns riesig weiter. Vergib ein paar Sterne im App Store!', 'Your rating helps us a lot. Rate us on the App Store!', 'Ton avis nous aide énormément. Note-nous sur l\'App Store !', 'Tu valoración nos ayuda muchísimo. ¡Puntúanos en la App Store!')}
             </div>
-            <button onClick={openAppStoreReview} style={{width:'100%',padding:'14px',borderRadius:12,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:1,cursor:'pointer',marginBottom:10,boxShadow:'0 4px 16px rgba(192,57,43,0.3)'}}>
-              {L('⭐ JA, BEWERTEN', '⭐ YES, RATE', '⭐ OUI, NOTER', '⭐ SÍ, VALORAR')}
+            <button onClick={openAppStoreReview} style={{width:'100%',padding:'14px',borderRadius:12,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:1,cursor:'pointer',marginBottom:10,boxShadow:'0 4px 16px rgba(192,57,43,0.3)'}}>
+              {L('JA, BEWERTEN', 'YES, RATE', 'OUI, NOTER', 'SÍ, VALORAR')}
             </button>
             <button onClick={snoozeRating} style={{width:'100%',padding:'10px',borderRadius:12,background:'none',border:'none',color:darkMode?'#888':'#aaa',fontSize:13,fontWeight:600,cursor:'pointer'}}>
               {L('Vielleicht später', 'Maybe later', 'Plus tard', 'Quizás más tarde')}
@@ -3945,7 +3947,7 @@ function MainApp(){
       </div>
 
       {updateAvailable&&(
-        <div style={{background:'linear-gradient(135deg,#16a085,#27ae60)',padding:'10px 16px',display:'flex',alignItems:'center',gap:10}}>
+        <div style={{background:'#16a085',padding:'10px 16px',display:'flex',alignItems:'center',gap:10}}>
           <span style={{fontSize:18}}>⬆️</span>
           <div style={{flex:1}}>
             <div style={{color:'#fff',fontSize:12,fontWeight:700}}>Neue Version verfügbar ({latestVersion})</div>
@@ -3956,8 +3958,8 @@ function MainApp(){
         </div>
       )}
       {showPushReminder&&(
-        <div style={{background:'linear-gradient(135deg,#c0392b,#e74c3c)',padding:'10px 16px',display:'flex',alignItems:'center',gap:10}}>
-          <span style={{fontSize:18}}>🔔</span>
+        <div style={{background:'#c0392b',padding:'10px 16px',display:'flex',alignItems:'center',gap:10}}>
+          <span style={{fontSize:18}}><Icon name='bell' size={18}/></span>
           <div style={{flex:1}}>
             <div style={{color:'#fff',fontSize:12,fontWeight:700}}>{L('Verpasse keine Matches & Nachrichten!', 'Don\'t miss any matches & messages!', 'Ne rate aucun match ni message !', '¡No te pierdas ningún match ni mensaje!')}</div>
             <div style={{color:'rgba(255,255,255,0.85)',fontSize:10,marginTop:2,lineHeight:1.4}}>{L('iPhone-Einstellungen → Fighter → Mitteilungen → Erlauben', 'iPhone Settings → Fighter → Notifications → Allow', 'Réglages iPhone → Fighter → Notifications → Autoriser', 'Ajustes del iPhone → Fighter → Notificaciones → Permitir')}</div>
@@ -3969,15 +3971,15 @@ function MainApp(){
 
         {myProfile&&!myProfile.avatar_url&&(
           <div style={{position:'fixed',inset:0,zIndex:9999,background:'rgba(13,13,13,0.97)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'32px 24px',textAlign:'center'}}>
-            <div style={{fontSize:54,marginBottom:18}}>📸</div>
+            <div style={{fontSize:54,marginBottom:18}}><Icon name='camera' size={40}/></div>
             <div className='rj' style={{fontSize:28,color:'#fff',letterSpacing:2,marginBottom:14}}>{photoNotice==='removed'?L('FOTO ENTFERNT', 'PHOTO REMOVED', 'PHOTO SUPPRIMÉE', 'FOTO ELIMINADA'):photoNotice==='hold'?L('FOTO WIRD GEPRÜFT', 'PHOTO UNDER REVIEW', 'PHOTO EN VÉRIFICATION', 'FOTO EN REVISIÓN'):L('PROFILBILD FEHLT', 'PHOTO REQUIRED', 'PHOTO REQUISE', 'FALTA LA FOTO')}</div>
-            <div style={{color:'rgba(255,255,255,0.7)',fontSize:15,lineHeight:1.6,maxWidth:320,marginBottom:24,fontFamily:'DM Sans,sans-serif'}}>{photoNotice==='removed'?L('Dein Foto wurde entfernt, weil es gegen die Regeln verstößt. Bitte lade ein anderes Profilbild hoch.', 'Your photo was removed because it breaks the rules. Please upload a different profile photo.', 'Ta photo a été retirée car elle ne respecte pas les règles. Charge une autre photo de profil.', 'Tu foto se eliminó porque incumple las normas. Sube otra foto de perfil.'):photoNotice==='hold'?L('Wir prüfen dein Foto kurz. Du kannst jederzeit ein anderes hochladen. Bis dahin wirst du in den Swipe-Karten nicht angezeigt.', 'We are checking your photo. You can upload a different one at any time. Until then you will not appear in the swipe cards.', 'Nous vérifions ta photo. Tu peux en charger une autre à tout moment. Jusque-là, tu n’apparais pas dans les cartes de swipe.', 'Estamos revisando tu foto. Puedes subir otra en cualquier momento. Hasta entonces no aparecerás en las tarjetas de swipe.'):L('Lade ein Profilbild hoch. Ohne Foto wirst du NICHT in den Swipe-Karten angezeigt.', 'Add a profile photo. Without one you will NOT appear in the swipe cards.', 'Ajoute une photo de profil. Sans photo, tu n\'apparais PAS dans les cartes de swipe.', 'Sube una foto de perfil. Sin foto NO aparecerás en las tarjetas de swipe.')}</div>
+            <div style={{color:'rgba(255,255,255,0.7)',fontSize:15,lineHeight:1.6,maxWidth:320,marginBottom:24,fontFamily:'Inter,sans-serif'}}>{photoNotice==='removed'?L('Dein Foto wurde entfernt, weil es gegen die Regeln verstößt. Bitte lade ein anderes Profilbild hoch.', 'Your photo was removed because it breaks the rules. Please upload a different profile photo.', 'Ta photo a été retirée car elle ne respecte pas les règles. Charge une autre photo de profil.', 'Tu foto se eliminó porque incumple las normas. Sube otra foto de perfil.'):photoNotice==='hold'?L('Wir prüfen dein Foto kurz. Du kannst jederzeit ein anderes hochladen. Bis dahin wirst du in den Swipe-Karten nicht angezeigt.', 'We are checking your photo. You can upload a different one at any time. Until then you will not appear in the swipe cards.', 'Nous vérifions ta photo. Tu peux en charger une autre à tout moment. Jusque-là, tu n’apparais pas dans les cartes de swipe.', 'Estamos revisando tu foto. Puedes subir otra en cualquier momento. Hasta entonces no aparecerás en las tarjetas de swipe.'):L('Lade ein Profilbild hoch. Ohne Foto wirst du NICHT in den Swipe-Karten angezeigt.', 'Add a profile photo. Without one you will NOT appear in the swipe cards.', 'Ajoute une photo de profil. Sans photo, tu n\'apparais PAS dans les cartes de swipe.', 'Sube una foto de perfil. Sin foto NO aparecerás en las tarjetas de swipe.')}</div>
             {avatarPreview&&<img loading="lazy" src={avatarPreview} alt='' style={{width:120,height:120,borderRadius:'50%',objectFit:'cover',border:'3px solid '+RED,marginBottom:20}}/>}
-            <label style={{display:'inline-block',padding:'14px 28px',borderRadius:12,background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.25)',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1,cursor:'pointer',marginBottom:14}}>
+            <label style={{display:'inline-block',padding:'14px 28px',borderRadius:12,background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.25)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1,cursor:'pointer',marginBottom:14}}>
               {uploading?(L('Lädt...', 'Uploading...', 'Chargement...', 'Subiendo...')):avatarPreview?(L('Foto ändern', 'Change photo', 'Changer la photo', 'Cambiar foto')):(L('Foto auswählen', 'Choose photo', 'Choisir une photo', 'Elegir foto'))}
               <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
             </label>
-            {avatarUrl&&<button onClick={saveProfile} disabled={saving} style={{display:'block',width:'100%',maxWidth:280,padding:'14px',borderRadius:12,background:saving?'#444':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer'}}>{saving?(L('Speichert...', 'Saving...', 'Enregistrement...', 'Guardando...')):(L('SPEICHERN', 'SAVE', 'ENREGISTRER', 'GUARDAR'))}</button>}
+            {avatarUrl&&<button onClick={saveProfile} disabled={saving} style={{display:'block',width:'100%',maxWidth:280,padding:'14px',borderRadius:12,background:saving?'#444':`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer'}}>{saving?(L('Speichert...', 'Saving...', 'Enregistrement...', 'Guardando...')):(L('SPEICHERN', 'SAVE', 'ENREGISTRER', 'GUARDAR'))}</button>}
           </div>
         )}
         {tab==='swipe'&&(
@@ -4001,7 +4003,7 @@ function MainApp(){
                   setLikesBannerSeen(now);
                   try{localStorage.setItem('fighter_likes_check',now);setLastLikesCheck(now);localStorage.setItem('fighter_banner_seen',now);}catch{}
                 }} style={{display:'flex',alignItems:'center',gap:6,border:'1px solid '+RED+'88',background:RED+'1f',color:darkMode?'#fff':'#1a1a1a',fontFamily:'inherit',fontSize:12,fontWeight:700,padding:'6px 12px',borderRadius:20,cursor:'pointer',flexShrink:0}}>
-                  <span style={{fontSize:13}}>❤️</span>
+                  <span style={{fontSize:13}}><Icon name='heart' size={14}/></span>
                   <span>{whoLikedMe.length} Likes</span>
                   {newLikesCount>0&&<span style={{background:RED,color:'#fff',borderRadius:'50%',minWidth:18,height:18,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700}}>{newLikesCount}</span>}
                 </button>
@@ -4009,8 +4011,8 @@ function MainApp(){
             </div>
             {/* FILTER LEISTE - leer, kein Stil-Filter in Swipe Tab */}
             {matchTierRef.current==='minimal'&&visibleCards.length>0&&(
-              <div style={{width:'calc(100% - 24px)',maxWidth:380,margin:'0 0 8px',background:'#8e44ad15',border:'1px solid #8e44ad33',borderRadius:10,padding:'8px 12px',display:'flex',alignItems:'center',gap:8}}>
-                <span style={{fontSize:16}}>💡</span>
+              <div style={{width:'calc(100% - 24px)',maxWidth:380,margin:'0 0 8px',background:'#c0392b15',border:'1px solid #c0392b33',borderRadius:10,padding:'8px 12px',display:'flex',alignItems:'center',gap:8}}>
+                <span style={{fontSize:16}}><Icon name='info' size={16}/></span>
                 <div style={{color:darkMode?'#ccc':'#666',fontSize:11,lineHeight:1.4}}>{L('Noch wenige Kämpfer in deiner Nähe — wir zeigen dir daher einen größeren Umkreis. Lad Freunde ein, um die Auswahl zu vergrößern!', 'Still few fighters near you — so we show a wider area. Invite friends to grow the selection!', 'Encore peu de combattants près de toi — nous élargissons donc le périmètre. Invite des amis pour agrandir le choix !', 'Aún hay pocos luchadores cerca de ti, por eso mostramos un área mayor. ¡Invita a amigos para ampliar la selección!')}</div>
               </div>
             )}
@@ -4019,20 +4021,20 @@ function MainApp(){
                 <SkeletonCard/>
               ):visibleCards.length===0?(
                 <div style={{width:'100%',height:'100%',borderRadius:20,background:'linear-gradient(160deg,#1a1a1a 0%,#2d1a1a 100%)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,padding:'30px 24px',textAlign:'center'}}>
-                  <div style={{fontSize:64,marginBottom:4}}>🏆</div>
+                  <div style={{fontSize:64,marginBottom:4}}><Icon name='trophy' size={40}/></div>
                   <div className='rj' style={{color:'#fff',fontSize:26,letterSpacing:3,lineHeight:1}}>{t.allFightersSeen}</div>
                   <div className='rj' style={{color:RED,fontSize:26,letterSpacing:3,lineHeight:1}}>{t.allFightersSeen2}</div>
                   <div style={{color:'rgba(255,255,255,0.5)',fontSize:13,marginTop:6,lineHeight:1.6}}>{filterWeightClass&&myWeightClass?`Keine Fighter in deiner Nähe gefunden. Lade Trainingspartner ein, damit es hier voller wird.`:`Alle Fighter wurden gesehen! Neue kommen täglich dazu. Je mehr Kämpfer aus deiner Stadt dabei sind, desto mehr Matches – lade Trainingspartner ein.`}</div>
                   <div style={{display:'flex',gap:12,marginTop:8,width:'100%'}}>
-                    <button onClick={async()=>{setSwStats({ch:0,de:0});if(session&&myProfile){await loadRealFighters(session,myProfile);}}} style={{flex:1,padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,color:'#fff',border:'none',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
-                      {L('🔄 NEUE FIGHTER', '🔄 NEW FIGHTERS', '🔄 NOUVEAUX COMBATTANTS', '🔄 NUEVOS LUCHADORES')}
+                    <button onClick={async()=>{setSwStats({ch:0,de:0});if(session&&myProfile){await loadRealFighters(session,myProfile);}}} style={{flex:1,padding:'12px',borderRadius:10,background:`${RED}`,color:'#fff',border:'none',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
+                      {L('NEUE FIGHTER', 'NEW FIGHTERS', 'NOUVEAUX COMBATTANTS', 'NUEVOS LUCHADORES')}
                     </button>
-                    <button onClick={()=>setTab('chat')} style={{flex:1,padding:'12px',borderRadius:10,background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.2)',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
-                      💬 CHATS
+                    <button onClick={()=>setTab('chat')} style={{flex:1,padding:'12px',borderRadius:10,background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.2)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
+                      CHATS
                     </button>
                   </div>
-                  <button onClick={inviteFriends} style={{marginTop:2,width:'100%',padding:'12px',borderRadius:10,background:'transparent',color:'#fff',border:'1px dashed rgba(255,255,255,0.35)',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer'}}>
-                    {L('👥 TRAININGSPARTNER EINLADEN', '👥 INVITE TRAINING PARTNERS', '👥 INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', '👥 INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
+                  <button onClick={inviteFriends} style={{marginTop:2,width:'100%',padding:'12px',borderRadius:10,background:'transparent',color:'#fff',border:'1px dashed rgba(255,255,255,0.35)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer'}}>
+                    {L('TRAININGSPARTNER EINLADEN', 'INVITE TRAINING PARTNERS', 'INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', 'INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
                   </button>
                   <div style={{color:'rgba(255,255,255,0.3)',fontSize:11,marginTop:4}}>{L('Tipp: Doppel-Tap auf eine Karte = Profil ansehen', 'Tip: Double-tap a card = view profile', 'Conseil: Double-tap sur une carte = voir le profil', 'Consejo: toca dos veces una tarjeta = ver perfil')}</div>
                 </div>
@@ -4073,10 +4075,10 @@ function MainApp(){
                     }
                     <div style={{position:'absolute',inset:0,background:'linear-gradient(to bottom,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 42%,rgba(0,0,0,0.96) 100%)'}}/>
                     {isTop&&(<>
-                      <div style={{position:'absolute',top:22,left:18,border:'3px solid #27ae60',borderRadius:6,padding:'3px 12px',color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(-18deg)',opacity:fop,transition:drag?'none':'opacity 0.12s'}}>FIGHT</div>
-                      <div style={{position:'absolute',top:22,right:18,border:'3px solid '+RED,borderRadius:6,padding:'3px 12px',color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(18deg)',opacity:pop,transition:drag?'none':'opacity 0.12s'}}>PASS</div>
+                      <div style={{position:'absolute',top:22,left:18,border:'3px solid #27ae60',borderRadius:6,padding:'3px 12px',color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(-18deg)',opacity:fop,transition:drag?'none':'opacity 0.12s'}}>FIGHT</div>
+                      <div style={{position:'absolute',top:22,right:18,border:'3px solid '+RED,borderRadius:6,padding:'3px 12px',color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(18deg)',opacity:pop,transition:drag?'none':'opacity 0.12s'}}>PASS</div>
                       <div onClick={e=>{e.stopPropagation();setViewProfile(f);}} style={{position:'absolute',top:14,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,0.45)',borderRadius:20,padding:'4px 12px',display:'flex',alignItems:'center',gap:5,cursor:'pointer',backdropFilter:'blur(4px)'}}>
-                        <span style={{fontSize:12}}>👁</span>
+                        <span style={{fontSize:12}}><Icon name='eye' size={14}/></span>
                         <span style={{color:'rgba(255,255,255,0.85)',fontSize:10,fontWeight:600,letterSpacing:0.5}}>{t.profileSeen}</span>
                       </div>
                     </>)}
@@ -4128,10 +4130,10 @@ function MainApp(){
               {/* AKTIONS-BUTTONS: liegen auf dem Foto, bleiben beim Wegwischen der Karte stehen. BUTTONS KLEIN */}
               {cards.length>0&&visibleCards.length>0&&(
                 <div style={{position:'absolute',left:0,right:0,bottom:14,zIndex:30,display:'flex',alignItems:'center',justifyContent:'center',gap:12,pointerEvents:'none'}}>
-                  <button aria-label={L('Passen','Pass','Passer','Pasar')} onClick={()=>doSwipe('de')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid #e74c3c',background:'rgba(0,0,0,0.55)',color:'#ff6b5b',fontSize:18,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>✕</button>
-                  {lastSwiped&&<button aria-label={L('Rückgängig','Undo','Annuler','Deshacer')} onClick={undoSwipe} style={{pointerEvents:'auto',width:34,height:34,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.35)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:14,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>↩️</button>}
-                  <button aria-label="Fight" onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:56,height:56,borderRadius:'50%',border:'none',background:'linear-gradient(135deg,#1e8f4e,#2ecc71)',color:'#fff',fontSize:24,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,boxShadow:'0 6px 20px rgba(46,204,113,0.4)'}}>⚔️</button>
-                  <button aria-label={L('Favorit','Favorite','Favori','Favorito')} onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid #d4a017',background:'rgba(0,0,0,0.55)',color:'#d4a017',fontSize:18,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>⭐</button>
+                  <button aria-label={L('Passen','Pass','Passer','Pasar')} onClick={()=>doSwipe('de')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid rgba(255,255,255,0.75)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:18,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='x' size={20} stroke={2.4}/></button>
+                  {lastSwiped&&<button aria-label={L('Rückgängig','Undo','Annuler','Deshacer')} onClick={undoSwipe} style={{pointerEvents:'auto',width:34,height:34,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.35)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:14,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='undo' size={16}/></button>}
+                  <button aria-label="Fight" onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:56,height:56,borderRadius:'50%',border:'none',background:RED,color:'#fff',fontSize:24,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,boxShadow:'0 6px 20px rgba(192,57,43,0.45)'}}><Icon name='swords' size={26} stroke={2.2}/></button>
+                  <button aria-label={L('Favorit','Favorite','Favori','Favorito')} onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid rgba(255,255,255,0.75)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:18,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='star' size={20}/></button>
                 </div>
               )}
             </div>
@@ -4166,8 +4168,8 @@ function MainApp(){
               const neueste=adminMessages.find(m=>!m.read&&!hiddenAdminMsgs.includes(m.id));
               return(
                 <div onClick={async()=>{setShowNews(true);await markAdminMessagesRead();}}
-                  style={{display:'flex',alignItems:'center',gap:12,background:darkMode?'#2a1414':'#fdecea',borderRadius:14,padding:'13px',marginBottom:8,border:'1px solid '+RED+'44',cursor:'pointer'}}>
-                  <div style={{width:54,height:54,borderRadius:'50%',background:RED,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:24}}>📢</div>
+                  style={{display:'flex',alignItems:'center',gap:12,background:darkMode?'#1a1a1a':'#ffffff',borderRadius:14,padding:'13px',marginBottom:8,border:'1px solid '+RED+'44',cursor:'pointer'}}>
+                  <div style={{width:54,height:54,borderRadius:'50%',background:RED,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:24}}><Icon name='megaphone' size={24}/></div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:6}}>
                       <span style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:15}}>Fighter App Team</span>
@@ -4191,9 +4193,9 @@ function MainApp(){
                   value={chatSearch}
                   onChange={e=>setChatSearch(e.target.value)}
                   placeholder={t.searchFighter}
-                  style={{width:'100%',padding:'9px 12px 9px 36px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#1a1a1a':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontFamily:'DM Sans,sans-serif',boxSizing:'border-box'}}
+                  style={{width:'100%',padding:'9px 12px 9px 36px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#1a1a1a':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontFamily:'Inter,sans-serif',boxSizing:'border-box'}}
                 />
-                <div style={{position:'absolute',left:12,top:'50%',transform:'translateY(-50%)',color:'#aaa',fontSize:14}}>🔍</div>
+                <div style={{position:'absolute',left:12,top:'50%',transform:'translateY(-50%)',color:'#aaa',fontSize:14}}><Icon name='search' size={14}/></div>
                 {chatSearch&&<div onClick={()=>setChatSearch('')} style={{position:'absolute',right:12,top:'50%',transform:'translateY(-50%)',color:'#aaa',cursor:'pointer',fontSize:14}}>✕</div>}
               </div>
             )}
@@ -4211,14 +4213,14 @@ function MainApp(){
               </div>
             ):dbMatches.length===0?(
               <div style={{textAlign:'center',padding:'48px 24px',display:'flex',flexDirection:'column',alignItems:'center',gap:10}}>
-                <div style={{fontSize:70,marginBottom:4}}>🥊</div>
+                <div style={{fontSize:70,marginBottom:4}}><Icon name='swords' size={40}/></div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:24,letterSpacing:2}}>{t.noMatches}</div>
                 <div style={{color:'#aaa',fontSize:13,lineHeight:1.8,maxWidth:260,textAlign:'center'}}>{t.noMatchesSub}</div>
-                <button onClick={()=>setTab('swipe')} style={{marginTop:10,padding:'14px 32px',borderRadius:12,background:`linear-gradient(135deg,${RED},#e74c3c)`,color:'#fff',border:'none',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:'pointer',boxShadow:'0 4px 16px rgba(192,57,43,0.3)'}}>
-                  {L('⚔️ JETZT SWIPEN', '⚔️ SWIPE NOW', '⚔️ SWIPER MAINTENANT', '⚔️ HAZ SWIPE YA')}
+                <button onClick={()=>setTab('swipe')} style={{marginTop:10,padding:'14px 32px',borderRadius:12,background:`${RED}`,color:'#fff',border:'none',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:'pointer',boxShadow:'0 4px 16px rgba(192,57,43,0.3)'}}>
+                  {L('JETZT SWIPEN', 'SWIPE NOW', 'SWIPER MAINTENANT', 'HAZ SWIPE YA')}
                 </button>
-                <button onClick={inviteFriends} style={{padding:'12px 28px',borderRadius:12,background:'transparent',color:darkMode?'#ddd':'#555',border:'1px dashed '+(darkMode?'#555':'#bbb'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1.5,cursor:'pointer'}}>
-                  {L('👥 TRAININGSPARTNER EINLADEN', '👥 INVITE TRAINING PARTNERS', '👥 INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', '👥 INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
+                <button onClick={inviteFriends} style={{padding:'12px 28px',borderRadius:12,background:'transparent',color:darkMode?'#ddd':'#555',border:'1px dashed '+(darkMode?'#555':'#bbb'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1.5,cursor:'pointer'}}>
+                  {L('TRAININGSPARTNER EINLADEN', 'INVITE TRAINING PARTNERS', 'INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', 'INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
                 </button>
                 <div style={{color:'#ddd',fontSize:11,marginTop:2}}>{t.newFightersDaily}</div>
               </div>
@@ -4246,7 +4248,7 @@ function MainApp(){
                   if(!other)return null;
                   const ageMs=other?.last_seen?(Date.now()-new Date(other.last_seen).getTime()):Infinity;
                   // gruen = online, blau = vor kurzem, orange = laenger nicht da
-                  const statusColor=ageMs<300000?'#27ae60':ageMs<86400000?'#2980b9':'#e67e22';
+                  const statusColor=ageMs<300000?'#27ae60':ageMs<86400000?'#c0392b':'#e67e22';
                   const isOnline=ageMs<300000;
                   const ac=statusColor;
                   if(!m.id)return null;
@@ -4257,7 +4259,7 @@ function MainApp(){
                       <div style={{padding:'13px',display:'flex',alignItems:'center',gap:10,minHeight:84,boxSizing:'border-box'}}>
                         <div onClick={()=>setViewProfile(other)} style={{cursor:'pointer',flexShrink:0,position:'relative'}}>
                           {other.avatar_url?<img loading="lazy" src={other.avatar_url} style={{width:54,height:54,borderRadius:'50%',objectFit:'cover',border:'2px solid '+ac+'44'}} alt={other.name}/>
-                          :<div style={{width:54,height:54,borderRadius:'50%',background:ac+'18',border:'2px solid '+ac+'44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>🥊</div>}
+                          :<div style={{width:54,height:54,borderRadius:'50%',background:ac+'18',border:'2px solid '+ac+'44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}><Icon name='swords' size={22}/></div>}
                           {/* grüner Punkt am Avatar: online = in den letzten 5 Minuten aktiv
                               (gleiche Schwelle wie der Status im offenen Chat-Fenster) */}
                         </div>
@@ -4278,7 +4280,7 @@ function MainApp(){
                           <div style={{color:'#ccc',fontSize:10}}>{m.last_message_at?new Date(m.last_message_at).toLocaleDateString('de',{day:'2-digit',month:'2-digit'}):''}</div>
                           {other.last_seen&&<div style={{color:ac,fontSize:10,marginTop:3,lineHeight:1.25,whiteSpace:'normal',wordBreak:'break-word',overflowWrap:'anywhere'}}>{getLastSeen(other.last_seen)}</div>}
                         </div>
-                        <div onClick={()=>setActiveChat(m)} style={{padding:'9px 12px',borderRadius:8,background:'linear-gradient(135deg,#c0392b,#e74c3c)',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',flexShrink:0,whiteSpace:'nowrap'}}>CHAT →</div>
+                        <div onClick={()=>setActiveChat(m)} style={{padding:'9px 12px',borderRadius:8,background:'#c0392b',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',flexShrink:0,whiteSpace:'nowrap'}}>CHAT →</div>
                       </div>
                     </div>
                     </SwipeableChatRow>
@@ -4331,9 +4333,9 @@ function MainApp(){
                           });
                         }}/>
                         <div style={{width:80,height:80,borderRadius:'50%',overflow:'hidden',border:'3px solid '+RED,background:'#f0f0f0',margin:'0 auto',position:'relative'}}>
-                          {avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:28}}>👤</div>}
+                          {avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:28}}><Icon name='user' size={28}/></div>}
                           <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,0.35)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                            <span style={{fontSize:18}}>📷</span>
+                            <span style={{fontSize:18}}><Icon name='camera' size={18}/></span>
                           </div>
                         </div>
                         <div style={{color:RED,fontSize:11,marginTop:5,fontWeight:700}}>{L('Foto ändern', 'Change photo', 'Changer la photo', 'Cambiar foto')}</div>
@@ -4343,7 +4345,7 @@ function MainApp(){
                       <div key={key}>
                         <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:5}}>{label}</div>
                         <input type={type} defaultValue={current||''} onChange={e=>setEditProfile(p=>({...p,[key]:e.target.value}))}
-                          style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'DM Sans,sans-serif',boxSizing:'border-box'}}/>
+                          style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'Inter,sans-serif',boxSizing:'border-box'}}/>
                       </div>
                     ))}
                     <div>
@@ -4366,7 +4368,7 @@ function MainApp(){
                     <div>
                       <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:5}}>{L('GEWICHTSKLASSE', 'WEIGHT CLASS', 'CATÉGORIE DE POIDS', 'CATEGORÍA DE PESO')}</div>
                       <select defaultValue={normalizeWeightClass(profile.weightClass)||''} onChange={e=>setEditProfile(p=>({...p,weightClass:e.target.value}))}
-                        style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'DM Sans,sans-serif'}}>
+                        style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'Inter,sans-serif'}}>
                         <option value=''>{L('Bitte wählen', 'Please select', 'Choisir', 'Selecciona')}</option>
                         {WEIGHT_CLASSES.map(w=><option key={w} value={w}>{w}</option>)}
                       </select>
@@ -4376,9 +4378,9 @@ function MainApp(){
                       <div style={{display:'flex',gap:8,marginBottom:12}}>
                         {[[L('Mann', 'Male', 'Homme', 'Hombre'),'♂️','male'],[L('Frau', 'Female', 'Femme', 'Mujer'),'♀️','female']].map(([label,icon,val])=>(
                           <button key={val} onClick={()=>setEditProfile(p=>({...p,gender:val}))}
-                            style={{flex:1,padding:'8px 4px',borderRadius:10,border:'2px solid '+((editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#333':'#e0e0e0')),background:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?'#fdf0ef':'transparent',cursor:'pointer',textAlign:'center'}}>
+                            style={{flex:1,padding:'8px 4px',borderRadius:10,border:'2px solid '+((editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#333':'#e0e0e0')),background:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?'#ffffff':'transparent',cursor:'pointer',textAlign:'center'}}>
                             <div style={{fontSize:18}}>{icon}</div>
-                            <div style={{color:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#aaa':'#555'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12}}>{label}</div>
+                            <div style={{color:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#aaa':'#555'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12}}>{label}</div>
                           </button>
                         ))}
                       </div>
@@ -4388,9 +4390,9 @@ function MainApp(){
                       <div style={{display:'flex',gap:8}}>
                         {[['Amateur','🥋',false],['Profi','⭐',true]].map(([label,icon,val])=>(
                           <button key={label} onClick={()=>setEditProfile(p=>({...p,isPro:val}))}
-                            style={{flex:1,padding:'10px',borderRadius:10,border:'2px solid '+((editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#333':'#e0e0e0')),background:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?'#fdf0ef':'transparent',cursor:'pointer'}}>
+                            style={{flex:1,padding:'10px',borderRadius:10,border:'2px solid '+((editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#333':'#e0e0e0')),background:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?'#ffffff':'transparent',cursor:'pointer'}}>
                             <div style={{fontSize:18}}>{icon}</div>
-                            <div style={{color:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#aaa':'#555'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13}}>{label}</div>
+                            <div style={{color:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#aaa':'#555'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13}}>{label}</div>
                           </button>
                         ))}
                       </div>
@@ -4399,8 +4401,8 @@ function MainApp(){
                     <div>
                       <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:8}}>{L('LAND', 'COUNTRY', 'PAYS', 'PAÍS')}</div>
                       <select defaultValue={profile.country||'DE'} onChange={e=>setEditProfile(p=>({...p,country:e.target.value}))}
-                        style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'DM Sans,sans-serif'}}>
-                        {[['DE','🇩🇪 Deutschland'],['AT','🇦🇹 Österreich'],['CH','🇨🇭 Schweiz'],['FR','🇫🇷 Frankreich'],['GB','🇬🇧 UK'],['US','🇺🇸 USA'],['NL','🇳🇱 Niederlande'],['BE','🇧🇪 Belgien'],['IT','🇮🇹 Italien'],['ES','🇪🇸 Spanien'],['BG','🇧🇬 Bulgarien'],['HR','🇭🇷 Kroatien'],['CY','🇨🇾 Zypern'],['CZ','🇨🇿 Tschechien'],['DK','🇩🇰 Dänemark'],['EE','🇪🇪 Estland'],['FI','🇫🇮 Finnland'],['GR','🇬🇷 Griechenland'],['HU','🇭🇺 Ungarn'],['IE','🇮🇪 Irland'],['LV','🇱🇻 Lettland'],['LT','🇱🇹 Litauen'],['LU','🇱🇺 Luxemburg'],['MT','🇲🇹 Malta'],['PL','🇵🇱 Polen'],['PT','🇵🇹 Portugal'],['RO','🇷🇴 Rumänien'],['SK','🇸🇰 Slowakei'],['SI','🇸🇮 Slowenien'],['SE','🇸🇪 Schweden'],['OTHER','🌍 Andere']].map(([code,label])=>(
+                        style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontFamily:'Inter,sans-serif'}}>
+                        {[['DE','🇩🇪 Deutschland'],['AT','🇦🇹 Österreich'],['CH','🇨🇭 Schweiz'],['FR','🇫🇷 Frankreich'],['GB','🇬🇧 UK'],['US','🇺🇸 USA'],['NL','🇳🇱 Niederlande'],['BE','🇧🇪 Belgien'],['IT','🇮🇹 Italien'],['ES','🇪🇸 Spanien'],['BG','🇧🇬 Bulgarien'],['HR','🇭🇷 Kroatien'],['CY','🇨🇾 Zypern'],['CZ','🇨🇿 Tschechien'],['DK','🇩🇰 Dänemark'],['EE','🇪🇪 Estland'],['FI','🇫🇮 Finnland'],['GR','🇬🇷 Griechenland'],['HU','🇭🇺 Ungarn'],['IE','🇮🇪 Irland'],['LV','🇱🇻 Lettland'],['LT','🇱🇹 Litauen'],['LU','🇱🇺 Luxemburg'],['MT','🇲🇹 Malta'],['PL','🇵🇱 Polen'],['PT','🇵🇹 Portugal'],['RO','🇷🇴 Rumänien'],['SK','🇸🇰 Slowakei'],['SI','🇸🇮 Slowenien'],['SE','🇸🇪 Schweden'],['OTHER','Andere']].map(([code,label])=>(
                           <option key={code} value={code}>{label.slice(0,label.indexOf(' ')+1)+countryName(code,label.slice(label.indexOf(' ')+1),appLang)}</option>
                         ))}
                       </select>
@@ -4413,16 +4415,16 @@ function MainApp(){
                           {BELT_RANKS.map(b=>{
                             const currentBelt=editProfile.belt!==undefined?editProfile.belt:profile.belt;
                             return(<button key={b} onClick={()=>setEditProfile(p=>({...p,belt:b}))}
-                              style={{padding:'7px 13px',borderRadius:8,border:'1px solid '+(currentBelt===b?RED:(darkMode?'#333':'#ddd')),background:currentBelt===b?'#fdf0ef':'transparent',color:currentBelt===b?RED:(darkMode?'#aaa':'#666'),fontFamily:'DM Sans,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>);
+                              style={{padding:'7px 13px',borderRadius:8,border:'1px solid '+(currentBelt===b?RED:(darkMode?'#333':'#ddd')),background:currentBelt===b?'#ffffff':'transparent',color:currentBelt===b?RED:(darkMode?'#aaa':'#666'),fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>);
                           })}
                         </div>
                       </div>
                     )}
-                    <div style={{background:'#f8f4ff',border:'1px solid #e0d4f7',borderRadius:12,padding:'12px 14px'}}>
+                    <div style={{background:'#f5f5f7',border:'1px solid #f5f5f7',borderRadius:12,padding:'12px 14px'}}>
                       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                        <div style={{color:'#1a1a1a',fontSize:12,fontWeight:700}}>{L('🎓 Bist du auch Trainer?', '🎓 Are you also a coach?', '🎓 Es-tu aussi coach ?', '🎓 ¿Eres también entrenador?')}</div>
+                        <div style={{color:'#1a1a1a',fontSize:12,fontWeight:700}}>{L('Bist du auch Trainer?', 'Are you also a coach?', 'Es-tu aussi coach ?', '¿Eres también entrenador?')}</div>
                         <button onClick={()=>setEditProfile(p=>({...p,isCoach:!(p.isCoach!==undefined?p.isCoach:profile.isCoach)}))}
-                          style={{padding:'6px 14px',borderRadius:8,border:'2px solid '+((editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#8e44ad':'#ddd'),background:(editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#8e44ad':'#fff',color:(editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#fff':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                          style={{padding:'6px 14px',borderRadius:8,border:'2px solid '+((editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#c0392b':'#ddd'),background:(editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#c0392b':'#fff',color:(editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'#fff':'#888',fontWeight:700,fontSize:12,cursor:'pointer'}}>
                           {(editProfile.isCoach!==undefined?editProfile.isCoach:profile.isCoach)?'Ja ✓':'Nein'}
                         </button>
                       </div>
@@ -4455,7 +4457,7 @@ function MainApp(){
                                     </div>
                                     <div style={{flex:1}}>
                                       <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>{g.name}</div>
-                                      <div style={{color:'#aaa',fontSize:11}}>📍 {g.ct}</div>
+                                      <div style={{color:'#aaa',fontSize:11}}>{g.ct}</div>
                                     </div>
                                   </div>
                                 ))}
@@ -4477,7 +4479,7 @@ function MainApp(){
                                 return(<button key={s} onClick={()=>{
                                   const next=isSelected?selected.filter(x=>x!==s):[...selected,s];
                                   setEditProfile(p=>({...p,coachStyles:next.join(', ')}));
-                                }} style={{padding:'6px 11px',borderRadius:4,border:'1px solid '+(isSelected?'#8e44ad':'#ddd'),background:isSelected?'#f5edfc':'transparent',color:isSelected?'#8e44ad':(darkMode?'#aaa':'#666'),fontSize:12,fontWeight:700,cursor:'pointer'}}>{s}</button>);
+                                }} style={{padding:'6px 11px',borderRadius:4,border:'1px solid '+(isSelected?'#c0392b':'#ddd'),background:isSelected?'#f5f5f7':'transparent',color:isSelected?'#c0392b':(darkMode?'#aaa':'#666'),fontSize:12,fontWeight:700,cursor:'pointer'}}>{s}</button>);
                               })}
                             </div>
                           </div>
@@ -4490,12 +4492,12 @@ function MainApp(){
                             <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:5}}>{L('TRAINER-PROFILBILD', 'COACH PROFILE PHOTO', 'PHOTO DE PROFIL DU COACH', 'FOTO DE PERFIL DE ENTRENADOR')}</div>
                             <div style={{color:'#888',fontSize:11,marginBottom:8,lineHeight:1.5}}>{L('Wird in der Trainer-Rangliste gezeigt — kann sich von deinem normalen Profilbild unterscheiden.', 'Shown in the coach ranking — can differ from your normal profile photo.', 'Affichée dans le classement des coachs — peut différer de ta photo de profil habituelle.', 'Se muestra en el ranking de entrenadores — puede ser distinta de tu foto de perfil normal.')}</div>
                             <div style={{display:'flex',alignItems:'center',gap:14}}>
-                              <div style={{width:60,height:60,borderRadius:12,background:coachAvatarPreview?'#000':(darkMode?'#111':'#f5edfc'),border:'2px solid '+(coachAvatarPreview?'#8e44ad':(darkMode?'#333':'#ddd')),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                              <div style={{width:60,height:60,borderRadius:12,background:coachAvatarPreview?'#000':(darkMode?'#111':'#f5f5f7'),border:'2px solid '+(coachAvatarPreview?'#c0392b':(darkMode?'#333':'#ddd')),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                                 {coachAvatarPreview
                                   ?<img loading="lazy" src={coachAvatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt={L('Trainer-Profilbild', 'Coach profile photo', 'Photo de profil du coach', 'Foto de perfil de entrenador')}/>
-                                  :<div style={{fontSize:20}}>🎓</div>}
+                                  :<div style={{fontSize:20}}><Icon name='cap' size={20}/></div>}
                               </div>
-                              <label style={{padding:'9px 14px',borderRadius:8,background:'#8e44ad',color:'#fff',fontFamily:'DM Sans,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                              <label style={{padding:'9px 14px',borderRadius:8,background:'#c0392b',color:'#fff',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
                                 {uploadingCoachAvatar?L('Lädt...', 'Loading...', 'Chargement...', 'Cargando...'):coachAvatarPreview?L('Foto ändern', 'Change photo', 'Changer la photo', 'Cambiar foto'):L('Foto auswählen', 'Choose photo', 'Choisir une photo', 'Elegir foto')}
                                 <input type='file' accept='image/*' onChange={handleCoachAvatarUpload} disabled={uploadingCoachAvatar} style={{display:'none'}}/>
                               </label>
@@ -4507,7 +4509,7 @@ function MainApp(){
                     {/* Der Button klebt am unteren Rand des Dialogs: immer sichtbar, auch auf dem iPhone mit Home-Balken. */}
                     <div style={{position:'sticky',bottom:0,background:darkMode?'#1a1a1a':'#fff',padding:'10px 0 calc(16px + env(safe-area-inset-bottom))',marginTop:6}}>
                       <button onClick={saveEditProfile} disabled={savingEdit}
-                        style={{width:'100%',padding:'14px',borderRadius:12,background:savingEdit?'#eee':`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:savingEdit?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:savingEdit?'not-allowed':'pointer'}}>
+                        style={{width:'100%',padding:'14px',borderRadius:12,background:savingEdit?'#eee':`${RED}`,border:'none',color:savingEdit?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:savingEdit?'not-allowed':'pointer'}}>
                         {savingEdit?'Speichern...':'SPEICHERN'}
                       </button>
                     </div>
@@ -4530,7 +4532,7 @@ function MainApp(){
                     if(nk==='record')setTab('ranking');
                     else if(nk==='gymver')setShowGymVerify(true);
                     else{setEditProfile({});setEditMode(true);}
-                  }} style={{width:'100%',padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer'}}>{L('JETZT ERLEDIGEN', 'DO IT NOW', 'FAIS-LE MAINTENANT', 'HAZLO AHORA')}</button>
+                  }} style={{width:'100%',padding:'11px',borderRadius:10,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer'}}>{L('JETZT ERLEDIGEN', 'DO IT NOW', 'FAIS-LE MAINTENANT', 'HAZLO AHORA')}</button>
                 </div>
               );
             })()}
@@ -4550,21 +4552,21 @@ function MainApp(){
                 <label style={{cursor:'pointer'}}>
                   <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
                   <div style={{width:160,height:160,borderRadius:16,background:'#f0f0f0',border:'3px solid '+(avatarPreview?RED:'#ddd'),overflow:'hidden',margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                    {uploading?<div style={{fontSize:24}} className='spin'>⏳</div>:avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt='avatar'/>:<div style={{fontSize:32}}>👤</div>}
+                    {uploading?<div style={{fontSize:24}} className='spin'><Icon name='hourglass' size={24}/></div>:avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt='avatar'/>:<div style={{fontSize:32}}><Icon name='user' size={32}/></div>}
                   </div>
-                  <div style={{position:'absolute',bottom:0,right:0,background:RED,borderRadius:'50%',width:24,height:24,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12}}>📷</div>
+                  <div style={{position:'absolute',bottom:0,right:0,background:RED,borderRadius:'50%',width:24,height:24,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12}}><Icon name='camera' size={14}/></div>
                 </label>
               </div>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:24,letterSpacing:2}}>{profile.name}</div>
-              <div style={{display:'flex',alignItems:'center',gap:6,marginTop:2,justifyContent:'center',flexWrap:'wrap'}}><span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.style}</span>{profile.style&&profile.weightClass&&<span style={{color:'#aaa',fontSize:13}}>·</span>}<span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.weightClass?profile.weightClass.split(' (')[0]:''}</span>{profile.gender&&profile.gender!=='male'&&<span style={{background:profile.gender==='female'?'#e8197818':'#8e44ad18',borderRadius:20,padding:'2px 8px',color:profile.gender==='female'?'#e81978':'#8e44ad',fontSize:11,fontWeight:700}}>{profile.gender==='female'?'♀️ Frau':'⚧️ Divers'}</span>}</div>
-              <div style={{color:darkMode?'#666':'#999',fontSize:11,marginTop:3}}>📍 {profile.city} - 🏋️ {profile.gym} · {({'DE':'🇩🇪','AT':'🇦🇹','CH':'🇨🇭','FR':'🇫🇷','GB':'🇬🇧','US':'🇺🇸','NL':'🇳🇱','BE':'🇧🇪','IT':'🇮🇹','ES':'🇪🇸'}[profile.country||'DE']||'🌍')}</div>
-              <div style={{display:'inline-flex',alignItems:'center',gap:5,background:profile.isPro?'#d4a01718':'#2980b918',border:'1px solid '+(profile.isPro?'#d4a01744':'#2980b944'),borderRadius:20,padding:'3px 10px',marginTop:6,marginRight:4}}>
-                <span style={{color:profile.isPro?'#d4a017':'#2980b9',fontSize:11,fontWeight:700}}>{profile.isPro?'⭐ PROFI':'🥋 AMATEUR'}</span>
+              <div style={{display:'flex',alignItems:'center',gap:6,marginTop:2,justifyContent:'center',flexWrap:'wrap'}}><span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.style}</span>{profile.style&&profile.weightClass&&<span style={{color:'#aaa',fontSize:13}}>·</span>}<span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.weightClass?profile.weightClass.split(' (')[0]:''}</span>{profile.gender&&profile.gender!=='male'&&<span style={{background:profile.gender==='female'?'#e8197818':'#c0392b18',borderRadius:20,padding:'2px 8px',color:profile.gender==='female'?'#e81978':'#c0392b',fontSize:11,fontWeight:700}}>{profile.gender==='female'?'Frau':'Divers'}</span>}</div>
+              <div style={{color:darkMode?'#666':'#999',fontSize:11,marginTop:3}}>{profile.city} - {profile.gym} · {({'DE':'🇩🇪','AT':'🇦🇹','CH':'🇨🇭','FR':'🇫🇷','GB':'🇬🇧','US':'🇺🇸','NL':'🇳🇱','BE':'🇧🇪','IT':'🇮🇹','ES':'🇪🇸'}[profile.country||'DE']||'🌍')}</div>
+              <div style={{display:'inline-flex',alignItems:'center',gap:5,background:profile.isPro?'#d4a01718':'#c0392b18',border:'1px solid '+(profile.isPro?'#e6e6e6':'#c0392b44'),borderRadius:20,padding:'3px 10px',marginTop:6,marginRight:4}}>
+                <span style={{color:profile.isPro?'#d4a017':'#c0392b',fontSize:11,fontWeight:700}}>{profile.isPro?'PROFI':'AMATEUR'}</span>
               </div>
               {gymVerified&&(
                 <div style={{display:'inline-flex',alignItems:'center',gap:5,background:'#27ae6018',border:'1px solid #27ae6044',borderRadius:20,padding:'3px 10px',marginTop:6}}>
                   <span style={{fontSize:13}}>{gymVerified.gymEmoji}</span>
-                  <span style={{color:'#27ae60',fontSize:11,fontWeight:700}}>✅ Verifiziertes Mitglied · {gymVerified.gymName}</span>
+                  <span style={{color:'#27ae60',fontSize:11,fontWeight:700}}>Verifiziertes Mitglied · {gymVerified.gymName}</span>
                 </div>
               )}
               {profile.bio&&<div style={{color:'#aaa',fontSize:12,marginTop:6,fontStyle:'italic'}}>'{profile.bio}'</div>}
@@ -4572,7 +4574,7 @@ function MainApp(){
 
             {/* GALERIE */}
             <div style={{marginBottom:9}}>
-              <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>📸 FOTOS ({myGallery.length}/3)</div>
+              <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>FOTOS ({myGallery.length}/3)</div>
               <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:7}}>
                 {[0,1,2].map(i=>{
                   const g=myGallery[i];
@@ -4626,20 +4628,20 @@ function MainApp(){
                 ))}
               </div>
             </div>
-            <button onClick={saveProfile} disabled={saving} style={{width:'100%',padding:'14px',borderRadius:10,background:saving?'#eee':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:saving?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer',transition:'all 0.2s'}}>
+            <button onClick={saveProfile} disabled={saving} style={{width:'100%',padding:'14px',borderRadius:10,background:saving?'#eee':`${RED}`,border:'none',color:saving?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer',transition:'all 0.2s'}}>
               {saving?t.saving:t.saveProfil}
             </button>
             {/* FREUNDE EINLADEN / REWARD-SYSTEM */}
             <div style={{marginTop:11,background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.06)'}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('🎁 FREUNDE EINLADEN', '🎁 INVITE FRIENDS', '🎁 INVITER DES AMIS', '🎁 INVITA A AMIGOS')}</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('FREUNDE EINLADEN', 'INVITE FRIENDS', 'INVITER DES AMIS', 'INVITA A AMIGOS')}</div>
                 <div style={{color:RED,fontSize:13,fontWeight:700}}>{myProfile?.referral_count||0} {(myProfile?.referral_count||0)===1?'Freund':'Freunde'}</div>
               </div>
               <div style={{color:darkMode?'#999':'#666',fontSize:12,marginBottom:12,lineHeight:1.4}}>
                 {L('Lade Freunde mit deinem Link ein. Jeder, der sich registriert und sein Profil fertig anlegt, schaltet dir den nächsten Marken-Rabattcode bei Equipment und Supplements frei.','Invite friends with your link. Everyone who signs up and completes their profile unlocks your next brand discount code in Equipment and Supplements.',"Invite des amis avec ton lien. Chaque personne qui s'inscrit et termine son profil débloque pour toi le prochain code de remise de marque dans Équipement et Compléments.",'Invita a amigos con tu enlace. Cada persona que se registre y complete su perfil te desbloquea el siguiente código de descuento de marca en Equipamiento y Suplementos.')}
               </div>
               {myProfile?.id&&(
-                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert! 📋', 'Code copied! 📋', 'Code copié ! 📋', '¡Código copiado! 📋'));}}
+                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert!', 'Code copied!', 'Code copié !', '¡Código copiado!'));}}
                   style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px dashed '+RED+'88',marginBottom:10,cursor:'pointer'}}>
                   <div>
                     <div style={{color:darkMode?'#999':'#777',fontSize:10,letterSpacing:1}}>{L('DEIN EINLADUNGSCODE', 'YOUR INVITE CODE', 'TON CODE D\'INVITATION', 'TU CÓDIGO DE INVITACIÓN')}</div>
@@ -4652,12 +4654,12 @@ function MainApp(){
                 const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
                 const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
                 if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
-                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'));}
-              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
-                {L('🔗 EINLADUNGSLINK TEILEN', '🔗 SHARE INVITE LINK', '🔗 PARTAGER LE LIEN D\'INVITATION', '🔗 COMPARTIR ENLACE DE INVITACIÓN')}
+                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert!', 'Invite link copied!', 'Lien d\'invitation copié !', '¡Enlace de invitación copiado!'));}
+              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
+                {L('EINLADUNGSLINK TEILEN', 'SHARE INVITE LINK', 'PARTAGER LE LIEN D\'INVITATION', 'COMPARTIR ENLACE DE INVITACIÓN')}
               </button>
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
-                {[['🛒 Equipment','equipment',()=>{setShowEquipment(true);}],['💊 Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
+                {[['Equipment','equipment',()=>{setShowEquipment(true);}],['Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
                   const refCount=myProfile?.referral_count||0;
                   const cat=rewardBrands[key]||{order:[],labelByKey:{}};
                   const total=cat.order.length;
@@ -4671,8 +4673,8 @@ function MainApp(){
                         <span style={{color:total>0&&unlockedN===total?'#27ae60':RED,fontSize:12,fontWeight:700}}>{unlockedN}/{total} Marken</span>
                       </div>
                       {total===0&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>{L('Noch keine Marken-Rabatte hier', 'No brand discounts here yet', 'Pas encore de remises de marques ici', 'Aún no hay descuentos de marcas aquí')}</div>}
-                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>🔒 Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
-                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('✅ Alle Marken-Codes freigeschaltet!', '✅ All brand codes unlocked!', '✅ Tous les codes de marque sont débloqués !', '✅ ¡Todos los códigos de marca desbloqueados!')}</div>}
+                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
+                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('Alle Marken-Codes freigeschaltet!', 'All brand codes unlocked!', 'Tous les codes de marque sont débloqués !', '¡Todos los códigos de marca desbloqueados!')}</div>}
                     </div>
                   );
                 })}
@@ -4680,8 +4682,8 @@ function MainApp(){
             </div>
             {/* VERIFIZIERTER KAMPFREKORD */}
             <div id='record-verify-box' style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginTop:8,marginBottom:8}}>
-              <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:10}}>{L('🏅 KAMPFREKORD VERIFIZIEREN', '🏅 VERIFY FIGHT RECORD', '🏅 VÉRIFIER LE PALMARÈS', '🏅 VERIFICAR RÉCORD DE COMBATE')}</div>
-              <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>{L('Lade ein Foto deiner Urkunde, Medaille oder eines offiziellen Kampfergebnisses hoch. Dein Rekord bekommt dann ein ✅ Verifiziert-Badge.', 'Upload a photo of your certificate, medal or an official fight result. Your record then gets a ✅ Verified badge.', 'Charge une photo de ton diplôme, de ta médaille ou d\'un résultat officiel. Ton palmarès reçoit alors un badge ✅ Vérifié.', 'Sube una foto de tu diploma, medalla o un resultado oficial. Tu récord recibirá entonces una insignia ✅ Verificado.')}</div>
+              <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:10}}>{L('KAMPFREKORD VERIFIZIEREN', 'VERIFY FIGHT RECORD', 'VÉRIFIER LE PALMARÈS', 'VERIFICAR RÉCORD DE COMBATE')}</div>
+              <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>{L('Lade ein Foto deiner Urkunde, Medaille oder eines offiziellen Kampfergebnisses hoch. Dein Rekord bekommt dann ein Verifiziert-Badge.', 'Upload a photo of your certificate, medal or an official fight result. Your record then gets a Verified badge.', 'Charge une photo de ton diplôme, de ta médaille ou d\'un résultat officiel. Ton palmarès reçoit alors un badge Vérifié.', 'Sube una foto de tu diploma, medalla o un resultado oficial. Tu récord recibirá entonces una insignia Verificado.')}</div>
               <label style={{cursor:'pointer',display:'block'}}>
                 <input type='file' accept='image/*' style={{display:'none'}} onChange={async(e)=>{
                   const file=e.target.files[0];if(!file||!session)return;
@@ -4695,31 +4697,31 @@ function MainApp(){
                       headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},
                       body:JSON.stringify({record_proof_url:url,record_verified:'pending'})
                     });
-                    showMsg(L('✅ Nachweis hochgeladen! Wird innerhalb 48h geprüft.', '✅ Proof uploaded! It will be reviewed within 48h.', '✅ Justificatif chargé ! Vérification sous 48 h.', '✅ ¡Comprobante subido! Se revisará en 48 h.'));
+                    showMsg(L('Nachweis hochgeladen! Wird innerhalb 48h geprüft.', 'Proof uploaded! It will be reviewed within 48h.', 'Justificatif chargé ! Vérification sous 48 h.', '¡Comprobante subido! Se revisará en 48 h.'));
                   }else showMsg('Upload fehlgeschlagen');
                 }}/>
                 <div style={{background:darkMode?'#111':'#f5f5f5',border:'1.5px dashed '+(myProfile?.record_verified==='verified'?'#27ae60':myProfile?.record_verified==='pending'?'#d4a017':'#ccc'),borderRadius:10,padding:'14px',textAlign:'center'}}>
                   {myProfile?.record_verified==='verified'?(
-                    <div><div style={{fontSize:24}}>✅</div><div style={{color:'#27ae60',fontWeight:700,fontSize:12,marginTop:4}}>{L('REKORD VERIFIZIERT', 'RECORD VERIFIED', 'PALMARÈS VÉRIFIÉ', 'RÉCORD VERIFICADO')}</div></div>
+                    <div><div style={{fontSize:24}}><Icon name='check-circle' size={24}/></div><div style={{color:'#27ae60',fontWeight:700,fontSize:12,marginTop:4}}>{L('REKORD VERIFIZIERT', 'RECORD VERIFIED', 'PALMARÈS VÉRIFIÉ', 'RÉCORD VERIFICADO')}</div></div>
                   ):myProfile?.record_verified==='pending'?(
-                    <div><div style={{fontSize:24}}>⏳</div><div style={{color:'#d4a017',fontWeight:700,fontSize:12,marginTop:4}}>{L('WIRD GEPRÜFT', 'UNDER REVIEW', 'EN COURS DE VÉRIFICATION', 'EN REVISIÓN')}</div><div style={{color:'#aaa',fontSize:10,marginTop:2}}>{L('Bis zu 48 Stunden', 'Up to 48 hours', 'Jusqu\'à 48 heures', 'Hasta 48 horas')}</div></div>
+                    <div><div style={{fontSize:24}}><Icon name='hourglass' size={24}/></div><div style={{color:'#d4a017',fontWeight:700,fontSize:12,marginTop:4}}>{L('WIRD GEPRÜFT', 'UNDER REVIEW', 'EN COURS DE VÉRIFICATION', 'EN REVISIÓN')}</div><div style={{color:'#aaa',fontSize:10,marginTop:2}}>{L('Bis zu 48 Stunden', 'Up to 48 hours', 'Jusqu\'à 48 heures', 'Hasta 48 horas')}</div></div>
                   ):(
-                    <div><div style={{fontSize:24}}>📄</div><div style={{color:darkMode?'#aaa':'#888',fontSize:12,marginTop:4}}>{L('Urkunde / Medaille hochladen', 'Upload certificate / medal', 'Charger un diplôme / une médaille', 'Subir diploma / medalla')}</div><div style={{color:'#ccc',fontSize:10,marginTop:2}}>JPG, PNG · max 5MB</div></div>
+                    <div><div style={{fontSize:24}}><Icon name='file' size={24}/></div><div style={{color:darkMode?'#aaa':'#888',fontSize:12,marginTop:4}}>{L('Urkunde / Medaille hochladen', 'Upload certificate / medal', 'Charger un diplôme / une médaille', 'Subir diploma / medalla')}</div><div style={{color:'#ccc',fontSize:10,marginTop:2}}>JPG, PNG · max 5MB</div></div>
                   )}
                 </div>
               </label>
             </div>
             {/* STANDORT */}
-            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':(darkMode?'#2a2a2a':'#eee')),marginTop:10}}>
+            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#c0392b44':(darkMode?'#2a2a2a':'#eee')),marginTop:10}}>
               <div style={{display:'flex',alignItems:'center',gap:12}}>
-                <div style={{width:40,height:40,borderRadius:10,background:locationSource==='gps'?'#27ae6018':locationSource==='ip'?'#2980b918':'#f5f5f5',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':'#eee'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>
+                <div style={{width:40,height:40,borderRadius:10,background:locationSource==='gps'?'#27ae6018':locationSource==='ip'?'#c0392b18':'#f5f5f5',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#c0392b44':'#eee'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>
                   📍
                 </div>
                 <div style={{flex:1}}>
                   <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>
-                    {locationSource==='gps'?'GPS Standort aktiv ✅':locationSource==='ip'?'Standort via IP 🌐':'Kein Standort'}
+                    {locationSource==='gps'?'GPS Standort aktiv':locationSource==='ip'?'Standort via IP':'Kein Standort'}
                   </div>
-                  <div style={{color:locationSource==='gps'?'#27ae60':locationSource==='ip'?'#2980b9':'#aaa',fontSize:11,marginTop:1}}>
+                  <div style={{color:locationSource==='gps'?'#27ae60':locationSource==='ip'?'#c0392b':'#aaa',fontSize:11,marginTop:1}}>
                     {locationSource==='gps'?'Genauer Standort — beste Matching-Ergebnisse':locationSource==='ip'?L('Ungefährer Standort — GPS für bessere Ergebnisse aktivieren', 'Approximate location — enable GPS for better results', 'Position approximative — active le GPS pour de meilleurs résultats', 'Ubicación aproximada: activa el GPS para mejores resultados'):L('GPS aktivieren für besseres Matching', 'Enable GPS for better matching', 'Active le GPS pour un meilleur matching', 'Activa el GPS para un mejor matching')}
                   </div>
                   {myLat&&myLon&&<div style={{color:'#ccc',fontSize:10,marginTop:2}}>{myLat.toFixed(4)}, {myLon.toFixed(4)}</div>}
@@ -4731,8 +4733,8 @@ function MainApp(){
               </div>
               {locationSource!=='gps'&&(
                 <button onClick={getGPSLocation} disabled={locationLoading}
-                  style={{width:'100%',marginTop:12,padding:'11px',borderRadius:10,background:locationLoading?'#eee':'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:locationLoading?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:locationLoading?'not-allowed':'pointer'}}>
-                  {locationLoading?L('GPS wird ermittelt...', 'Getting GPS location...', 'Localisation GPS en cours...', 'Obteniendo ubicación GPS...'):L('📍 PRÄZISEN STANDORT AKTIVIEREN', '📍 ENABLE PRECISE LOCATION', '📍 ACTIVER LA POSITION PRÉCISE', '📍 ACTIVAR UBICACIÓN PRECISA')}
+                  style={{width:'100%',marginTop:12,padding:'11px',borderRadius:10,background:locationLoading?'#eee':'#27ae60',border:'none',color:locationLoading?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:locationLoading?'not-allowed':'pointer'}}>
+                  {locationLoading?L('GPS wird ermittelt...', 'Getting GPS location...', 'Localisation GPS en cours...', 'Obteniendo ubicación GPS...'):L('PRÄZISEN STANDORT AKTIVIEREN', 'ENABLE PRECISE LOCATION', 'ACTIVER LA POSITION PRÉCISE', 'ACTIVAR UBICACIÓN PRECISA')}
                 </button>
               )}
               {locationSource==='gps'&&(
@@ -4742,7 +4744,7 @@ function MainApp(){
                     fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{method:'PATCH',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},body:JSON.stringify({lat:null,lon:null,location_source:'city'})});
                   }
                   showMsg('GPS Standort entfernt');
-                }} style={{width:'100%',marginTop:12,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'DM Sans,sans-serif',fontSize:12,cursor:'pointer'}}>
+                }} style={{width:'100%',marginTop:12,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'Inter,sans-serif',fontSize:12,cursor:'pointer'}}>
                   {L('GPS zurücksetzen', 'Reset GPS', 'Réinitialiser le GPS', 'Restablecer GPS')}
                 </button>
               )}
@@ -4782,7 +4784,7 @@ function MainApp(){
                         });
                       }catch(e){console.error('history_public save error',e);}
                     }
-                    showMsg(next?L('Trainings-Historie ist jetzt öffentlich 👁', 'Training history is now public 👁', 'L\'historique d\'entraînement est maintenant public 👁', 'El historial de entrenamiento ahora es público 👁'):L('Trainings-Historie ist jetzt privat 🔒', 'Training history is now private 🔒', 'L\'historique d\'entraînement est maintenant privé 🔒', 'El historial de entrenamiento ahora es privado 🔒'));
+                    showMsg(next?L('Trainings-Historie ist jetzt öffentlich', 'Training history is now public', 'L\'historique d\'entraînement est maintenant public', 'El historial de entrenamiento ahora es público'):L('Trainings-Historie ist jetzt privat', 'Training history is now private', 'L\'historique d\'entraînement est maintenant privé', 'El historial de entrenamiento ahora es privado'));
                   }} style={{width:38,height:22,borderRadius:12,background:historyPublic?'#27ae60':'#ccc',position:'relative',cursor:'pointer',flexShrink:0}}>
                     <div style={{position:'absolute',top:3,left:historyPublic?19:3,width:16,height:16,borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(0,0,0,0.2)'}}/>
                   </div>
@@ -4790,13 +4792,13 @@ function MainApp(){
               </div>
               {!historyPublic&&(
                 <div style={{background:darkMode?'#111':'#f5f5f7',borderRadius:8,padding:'8px 12px',marginBottom:10,display:'flex',alignItems:'center',gap:8}}>
-                  <span style={{fontSize:14}}>🔒</span>
+                  <span style={{fontSize:14}}><Icon name='lock' size={14}/></span>
                   <div style={{color:'#aaa',fontSize:11}}>{L('Nur du siehst deine Trainings-Historie. Aktiviere den Toggle um sie öffentlich zu machen.', 'Only you can see your training history. Turn on the toggle to make it public.', 'Toi seul vois ton historique d\'entraînement. Active l\'interrupteur pour le rendre public.', 'Solo tú ves tu historial de entrenamiento. Activa el interruptor para hacerlo público.')}</div>
                 </div>
               )}
               {fightHistory.length===0?(
                 <div style={{textAlign:'center',padding:'12px 0'}}>
-                  <div style={{fontSize:28,marginBottom:6}}>🤝</div>
+                  <div style={{fontSize:28,marginBottom:6}}><Icon name='users' size={28}/></div>
                   <div style={{color:'#bbb',fontSize:12}}>{t.noHistory}</div>
                   <div style={{color:'#ccc',fontSize:10,marginTop:3}}>{t.historyHint}</div>
                 </div>
@@ -4805,14 +4807,14 @@ function MainApp(){
                   {fightHistory.slice(0,15).map((f,i)=>{
                     const histRow=(
                     <div style={{background:darkMode?'#111':'#f9f9f9',borderRadius:10,padding:'10px 12px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),display:'flex',alignItems:'center',gap:10}}>
-                      <div style={{width:34,height:34,borderRadius:8,background:'#2980b918',border:'1px solid #2980b933',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,flexShrink:0}}>🥊</div>
+                      <div style={{width:34,height:34,borderRadius:8,background:'#c0392b18',border:'1px solid #c0392b33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,flexShrink:0}}><Icon name='swords' size={15}/></div>
                       <div style={{flex:1,minWidth:0}}>
                         <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{f.opponent_name}</div>
                         <div style={{color:'#aaa',fontSize:10,marginTop:1}}>{f.opponent_style||''}{f.opponent_style&&f.fight_type?' · ':''}{f.fight_type||''}</div>
                       </div>
                       <div style={{textAlign:'right',flexShrink:0}}>
                         <div style={{color:'#aaa',fontSize:10}}>{f.fight_date||''}</div>
-                        {f.location&&<div style={{color:'#ccc',fontSize:10,marginTop:1}}>📍 {f.location}</div>}
+                        {f.location&&<div style={{color:'#ccc',fontSize:10,marginTop:1}}>{f.location}</div>}
                       </div>
                     </div>
                     );
@@ -4830,9 +4832,9 @@ function MainApp(){
                   const other=m.profile_a_id===myProfile?.id?m.profile_b:m.profile_a;
                   if(!other)return null;
                   return(<div key={m.id} onClick={()=>setActiveChat(m)} style={{background:'#fff',borderRadius:10,padding:'11px 13px',border:'1px solid #eee',marginBottom:7,display:'flex',alignItems:'center',gap:10,cursor:'pointer'}}>
-                    {other.avatar_url?<img loading="lazy" src={other.avatar_url} style={{width:38,height:38,borderRadius:'50%',objectFit:'cover'}} alt=''/>:<div style={{width:38,height:38,borderRadius:'50%',background:'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>🥊</div>}
+                    {other.avatar_url?<img loading="lazy" src={other.avatar_url} style={{width:38,height:38,borderRadius:'50%',objectFit:'cover'}} alt=''/>:<div style={{width:38,height:38,borderRadius:'50%',background:'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}><Icon name='swords' size={18}/></div>}
                     <div style={{flex:1}}><div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>{other.name}</div><div style={{color:'#aaa',fontSize:11}}>{other.style} · {other.city}</div></div>
-                    <div style={{color:RED,fontSize:11,fontWeight:700}}>💬 Chat →</div>
+                    <div style={{color:RED,fontSize:11,fontWeight:700}}>Chat →</div>
                   </div>);
                 })}
               </div>
@@ -4862,8 +4864,7 @@ function MainApp(){
               });
               const top5=allRanked.slice(0,5);
               const rest=allRanked.slice(5);
-              const medal=['🥇','🥈','🥉'];
-              const openGym=(g)=>{
+                            const openGym=(g)=>{
                 savedGymScrollRef.current=mainScrollRef.current?mainScrollRef.current.scrollTop:0;
                 const hard=Object.entries(GYMS).flatMap(([ct,gs])=>gs.map(gx=>({...gx,ct}))).find(gx=>gx.name===g.name);
                 const db=dbGyms.find(dg=>dg.name===g.name);
@@ -4874,20 +4875,20 @@ function MainApp(){
                 {/* TOP 5 */}
                 <div style={{marginBottom:12}}>
                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10}}>
-                    <div className='rj' style={{color:'#d4a017',fontSize:15,letterSpacing:2}}>{L('🏆 GYM RANKING', '🏆 GYM RANKING', '🏆 CLASSEMENT DES SALLES', '🏆 RANKING DE GIMNASIOS')}</div>
+                    <div className='rj' style={{color:RED,fontSize:15,letterSpacing:2}}>{L('GYM RANKING', 'GYM RANKING', 'CLASSEMENT DES SALLES', 'RANKING DE GIMNASIOS')}</div>
                     <div style={{color:'#aaa',fontSize:10}}>{t.sortedByRatings}</div>
                   </div>
                   {top5.map((g,i)=>{
                     const isTop3=i<3;
                     return(
-                      <div key={g.k} onClick={()=>openGym(g)} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:isTop3?(darkMode?'#1f1a10':'#fffbf0'):(darkMode?'#1a1a1a':'#fff'),borderRadius:12,marginBottom:6,border:'1px solid '+(isTop3?'#d4a01744':(darkMode?'#2a2a2a':'#eee')),boxShadow:isTop3?'0 2px 8px rgba(212,160,23,0.12)':'none',cursor:'pointer'}}>
-                        <div style={{fontSize:isTop3?26:18,width:32,textAlign:'center',flexShrink:0}}>{isTop3?medal[i]:<span className='rj' style={{color:'#bbb'}}>#{i+1}</span>}</div>
+                      <div key={g.k} onClick={()=>openGym(g)} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:isTop3?(darkMode?'#1a1a1a':'#ffffff'):(darkMode?'#1a1a1a':'#fff'),borderRadius:12,marginBottom:6,border:'1px solid '+(isTop3?'#e6e6e6':(darkMode?'#2a2a2a':'#eee')),boxShadow:isTop3?'0 2px 8px rgba(0,0,0,0.06)':'none',cursor:'pointer'}}>
+                        <div style={{fontSize:18,width:32,textAlign:'center',flexShrink:0}}><span className='rj' style={{color:isTop3?RED:'#bbb'}}>#{i+1}</span></div>
                         <div style={{width:38,height:38,borderRadius:8,background:darkMode?'#2a2a2a':'#f5f5f5',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
                           {(gymLogos[g.code]?.logo_url||g.logo_url)?<img loading="lazy" src={gymLogos[g.code]?.logo_url||g.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#bbb',fontSize:10,textAlign:'center',fontWeight:700,lineHeight:1.2}}>{(g.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
                         </div>
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{color:isTop3?(darkMode?'#ffd700':'#b8860b'):(darkMode?'#fff':'#1a1a1a'),fontWeight:700,fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{g.name}</div>
-                          <div style={{color:'#888',fontSize:10,marginTop:1}}>📍 {g.city||g.ct} · {g.members||0} Mitglieder</div>
+                          <div style={{color:'#888',fontSize:10,marginTop:1}}>{g.city||g.ct} · {g.members||0} Mitglieder</div>
                           <div style={{display:'flex',gap:1,marginTop:3}}>
                             {[1,2,3,4,5].map(s=>(<button key={s} onClick={e=>{e.stopPropagation();rateGym(g.k,s);}} style={{background:'none',border:'none',cursor:'pointer',padding:'0 1px',fontSize:14,color:s<=Math.round(g.avg)?'#d4a017':'#ddd',lineHeight:1}}>{s<=Math.round(g.avg)?'★':'☆'}</button>))}
                             <span style={{color:'#aaa',fontSize:10,marginLeft:3,alignSelf:'center'}}>{g.cnt>0?g.cnt+' Bew.':'bewerten →'}</span>
@@ -4920,7 +4921,7 @@ function MainApp(){
                         </div>
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{gym.name||''}</div>
-                          <div style={{color:'#888',fontSize:10,marginTop:1}}>📍 {gym.city||gym.ct} · {gym.members||0} Mitglieder</div>
+                          <div style={{color:'#888',fontSize:10,marginTop:1}}>{gym.city||gym.ct} · {gym.members||0} Mitglieder</div>
                           <div style={{display:'flex',gap:1,marginTop:3}}>
                             {[1,2,3,4,5].map(s=>(<button key={s} onClick={e=>{e.stopPropagation();rateGym(gym.k,s);}} style={{background:'none',border:'none',cursor:'pointer',padding:'0 1px',fontSize:14,color:s<=Math.round(gym.avg)?'#d4a017':'#ddd',lineHeight:1}}>{s<=Math.round(gym.avg)?'★':'☆'}</button>))}
                             <span style={{color:'#aaa',fontSize:10,marginLeft:3,alignSelf:'center'}}>{gym.cnt>0?gym.cnt+' Bew.':'bewerten →'}</span>
@@ -4960,7 +4961,7 @@ function MainApp(){
                               const matching=filterCitiesByCountry(allCities.sort((a,b)=>a.localeCompare(b,'de')),code);
                               if(matching.length>0)setCity(matching[0]);
                             }
-                          }} style={{padding:'8px 10px',borderRadius:8,cursor:'pointer',background:gymCountry===code?(darkMode?'#2a1414':'#fdecea'):'transparent',color:gymCountry===code?RED:(darkMode?'#e0e0e0':'#333'),fontSize:13,fontWeight:gymCountry===code?700:500,display:'flex',alignItems:'center',gap:8}}>
+                          }} style={{padding:'8px 10px',borderRadius:8,cursor:'pointer',background:gymCountry===code?(darkMode?'#1a1a1a':'#ffffff'):'transparent',color:gymCountry===code?RED:(darkMode?'#e0e0e0':'#333'),fontSize:13,fontWeight:gymCountry===code?700:500,display:'flex',alignItems:'center',gap:8}}>
                             <span>{flag}</span><span>{label}</span>
                           </div>
                         ))}
@@ -4969,7 +4970,7 @@ function MainApp(){
                   </div>
                   <div style={{position:'relative',flex:1}}>
                     <div onClick={()=>{setCitySearchOpen(o=>!o);setGymCountryOpen(false);}} style={{display:'flex',alignItems:'center',gap:8,padding:'10px 14px',borderRadius:12,background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),cursor:'pointer'}}>
-                      <span style={{fontSize:14}}>📍</span>
+                      <span style={{fontSize:14}}><Icon name='pin' size={14}/></span>
                       <span style={{flex:1,color:darkMode?'#fff':'#1a1a1a',fontSize:14,fontWeight:600}}>{city||L('Stadt wählen', 'Choose city', 'Choisir une ville', 'Elige ciudad')}</span>
                       <span style={{color:'#aaa',fontSize:11,transform:citySearchOpen?'rotate(180deg)':'none',transition:'transform 0.2s'}}>▼</span>
                     </div>
@@ -4989,7 +4990,7 @@ function MainApp(){
                             return filterCitiesByCountry(result.sort((a,b)=>a.localeCompare(b,'de')),gymCountry)
                               .filter(c=>!citySearchQuery||normC(c).includes(normC(citySearchQuery)));
                           })().map(c=>(
-                            <div key={c} onClick={()=>{setCity(c);setCitySearchOpen(false);setCitySearchQuery('');}} style={{padding:'10px 12px',borderRadius:8,cursor:'pointer',background:city===c?(darkMode?'#2a1414':'#fdecea'):'transparent',color:city===c?RED:(darkMode?'#e0e0e0':'#333'),fontSize:14,fontWeight:city===c?700:500}}>{c}</div>
+                            <div key={c} onClick={()=>{setCity(c);setCitySearchOpen(false);setCitySearchQuery('');}} style={{padding:'10px 12px',borderRadius:8,cursor:'pointer',background:city===c?(darkMode?'#1a1a1a':'#ffffff'):'transparent',color:city===c?RED:(darkMode?'#e0e0e0':'#333'),fontSize:14,fontWeight:city===c?700:500}}>{c}</div>
                           ))}
                         </div>
                       </div>
@@ -5010,12 +5011,12 @@ function MainApp(){
                           <div style={{width:46,height:46,borderRadius:10,background:darkMode?'#2a2a2a':'#f0f0f0',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>{(gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#aaa',fontSize:10,fontWeight:700,textAlign:'center',lineHeight:1.2}}>{(gym.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}</div>
                           <div style={{flex:1}}>
                             <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:15}}>{gym.name||''}</div>
-                            <div style={{color:darkMode?'#aaa':'#888',fontSize:11,marginTop:1}}>📍 {gym.address||gym.city||''}</div>
+                            <div style={{color:darkMode?'#aaa':'#888',fontSize:11,marginTop:1}}>{gym.address||gym.city||''}</div>
                             <div style={{display:'flex',gap:4,marginTop:6,flexWrap:'wrap'}}>{(gym.styles||[gym.style||L('Kampfsport', 'Combat sports', 'Sports de combat', 'Deportes de combate')]).filter(Boolean).map(s=><Tag key={s} text={s} accent={RED}/>)}</div>
                           </div>
                         </div>
                         <div style={{marginTop:9,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                          <div style={{color:'#888',fontSize:12}}>👥 {gym.members||0} Mitglieder</div>
+                          <div style={{color:'#888',fontSize:12}}>{gym.members||0} Mitglieder</div>
                           <div style={{display:'flex',alignItems:'center',gap:3}}><span style={{color:'#d4a017'}}>★</span><span style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14}}>{gym.rating||0}</span></div>
                         </div>
                         <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#f0f0f0')}}>
@@ -5052,8 +5053,8 @@ function MainApp(){
               </div>
               {isAdmin&&(
                 <button onClick={()=>{setEditEventId(null);setShowCreateEvent(true);}}
-                  style={{padding:'9px 16px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:'pointer',display:'flex',alignItems:'center',gap:5}}>
-                  ➕ EVENT
+                  style={{padding:'9px 16px',borderRadius:10,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:'pointer',display:'flex',alignItems:'center',gap:5}}>
+                  EVENT
                 </button>
               )}
             </div>
@@ -5065,9 +5066,9 @@ function MainApp(){
               const meine=events.filter(ev=>(eventParticipants[ev.id]||[]).some(p=>p.user_id===myProfile.id));
               if(meine.length===0)return null;
               return(
-                <div style={{background:darkMode?'#12210f':'#f0faf0',border:'1px solid #27ae6044',borderRadius:12,padding:'12px',marginBottom:14}}>
+                <div style={{background:darkMode?'#1a1a1a':'#ffffff',border:'1px solid #27ae6044',borderRadius:12,padding:'12px',marginBottom:14}}>
                   <div style={{color:'#27ae60',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>
-                    🎟️ MEINE BUCHUNGEN ({meine.length})
+                    MEINE BUCHUNGEN ({meine.length})
                   </div>
                   <div style={{display:'flex',flexDirection:'column',gap:7}}>
                     {meine.map(ev=>{
@@ -5080,12 +5081,12 @@ function MainApp(){
                           <div style={{flex:1,minWidth:0}}>
                             <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ev.title}</div>
                             <div style={{color:darkMode?'#888':'#999',fontSize:11,marginTop:1}}>
-                              📅 {datum}{ev.event_time?' · '+ev.event_time:''}{ev.city?' · 📍 '+ev.city:''}
+                              {datum}{ev.event_time?' · '+ev.event_time:''}{ev.city?' · '+ev.city:''}
                             </div>
                           </div>
                           <div style={{textAlign:'right',flexShrink:0}}>
                             {bezahlt
-                              ?<div style={{color:'#27ae60',fontSize:11,fontWeight:700}}>✅ Bezahlt{mein.amount_paid?' · '+Number(mein.amount_paid).toFixed(2)+'€':''}</div>
+                              ?<div style={{color:'#27ae60',fontSize:11,fontWeight:700}}>Bezahlt{mein.amount_paid?' · '+Number(mein.amount_paid).toFixed(2)+'€':''}</div>
                               :<div style={{color:darkMode?'#888':'#999',fontSize:11,fontWeight:700}}>{L(...userStatusTexts(participantStatus(mein,ev)))}</div>}
                             {vorbei&&<div style={{color:'#aaa',fontSize:10,marginTop:1}}>{L('vorbei', 'over', 'terminé', 'terminado')}</div>}
                           </div>
@@ -5108,21 +5109,21 @@ function MainApp(){
               </div>
             ):events.length===0?(
               <div style={{textAlign:'center',padding:'50px 20px'}}>
-                <div style={{fontSize:56,marginBottom:12}}>📅</div>
+                <div style={{fontSize:56,marginBottom:12}}><Icon name='calendar' size={40}/></div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:2,marginBottom:8}}>{L('NOCH KEINE EVENTS', 'NO EVENTS YET', 'PAS ENCORE D\'ÉVÉNEMENTS', 'AÚN NO HAY EVENTOS')}</div>
                 <div style={{color:'#aaa',fontSize:13,lineHeight:1.7,maxWidth:260,margin:'0 auto'}}>
-                  {isAdmin?'Erstelle das erste Community Sparring!':L('Bald gibt es hier Events in deiner Stadt. Schau später nochmal rein 🥊', 'Events in your city are coming soon. Check back later 🥊', 'Bientôt des événements dans ta ville. Reviens plus tard 🥊', 'Pronto habrá eventos en tu ciudad. Vuelve más tarde 🥊')}
+                  {isAdmin?'Erstelle das erste Community Sparring!':L('Bald gibt es hier Events in deiner Stadt. Schau später nochmal rein', 'Events in your city are coming soon. Check back later', 'Bientôt des événements dans ta ville. Reviens plus tard', 'Pronto habrá eventos en tu ciudad. Vuelve más tarde')}
                 </div>
                 {isAdmin&&(
                   <button onClick={()=>{setEditEventId(null);setShowCreateEvent(true);}}
-                    style={{marginTop:16,padding:'13px 28px',borderRadius:12,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
-                    {L('➕ ERSTES EVENT ERSTELLEN', '➕ CREATE FIRST EVENT', '➕ CRÉER LE PREMIER ÉVÉNEMENT', '➕ CREAR EL PRIMER EVENTO')}
+                    style={{marginTop:16,padding:'13px 28px',borderRadius:12,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
+                    {L('ERSTES EVENT ERSTELLEN', 'CREATE FIRST EVENT', 'CRÉER LE PREMIER ÉVÉNEMENT', 'CREAR EL PRIMER EVENTO')}
                   </button>
                 )}
                 {!isAdmin&&(
                   <button onClick={inviteFriends}
-                    style={{marginTop:16,padding:'13px 28px',borderRadius:12,background:'transparent',border:'1px dashed '+(darkMode?'#555':'#bbb'),color:darkMode?'#ddd':'#555',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1.5,cursor:'pointer'}}>
-                    {L('👥 FIGHTER AUS DEINER STADT EINLADEN', '👥 INVITE FIGHTERS FROM YOUR CITY', '👥 INVITER DES COMBATTANTS DE TA VILLE', '👥 INVITA A LUCHADORES DE TU CIUDAD')}
+                    style={{marginTop:16,padding:'13px 28px',borderRadius:12,background:'transparent',border:'1px dashed '+(darkMode?'#555':'#bbb'),color:darkMode?'#ddd':'#555',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1.5,cursor:'pointer'}}>
+                    {L('FIGHTER AUS DEINER STADT EINLADEN', 'INVITE FIGHTERS FROM YOUR CITY', 'INVITER DES COMBATTANTS DE TA VILLE', 'INVITA A LUCHADORES DE TU CIUDAD')}
                   </button>
                 )}
               </div>
@@ -5148,7 +5149,7 @@ function MainApp(){
                   const belegt=capacityCount(parts,ev);
                   const isFull=isFullEvent(parts,ev);
                   const isOwner=ev.creator_id===myProfile?.id;
-                  const typeColors={'Sparring':RED,'Community Training':'#27ae60','Wettkampf':'#d4a017','Open Mat':'#2980b9','Seminar':'#8e44ad'};
+                  const typeColors={'Sparring':RED,'Community Training':'#27ae60','Wettkampf':'#d4a017','Open Mat':'#c0392b','Seminar':'#c0392b'};
                   const color=typeColors[ev.event_type]||RED;
                   const isPast=ev.event_date&&new Date(ev.event_date)<new Date(new Date().toDateString());
                   return(
@@ -5166,7 +5167,7 @@ function MainApp(){
                             <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>
                               {ev.event_date?new Date(ev.event_date+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'}):''}
                             </div>
-                            {ev.event_time&&<div style={{color:'#aaa',fontSize:11,marginTop:1}}>🕐 {ev.event_time} Uhr</div>}
+                            {ev.event_time&&<div style={{color:'#aaa',fontSize:11,marginTop:1}}>{ev.event_time} Uhr</div>}
                           </div>
                         </div>
                         {/* TITLE */}
@@ -5178,7 +5179,7 @@ function MainApp(){
                           const query=encodeURIComponent(ev.address||ev.city||'');
                           if(!query)return;
                           window.open('https://maps.apple.com/?q='+query,'_blank');
-                        }} style={{color:'#aaa',fontSize:12,marginBottom:6,textDecoration:'underline',cursor:'pointer'}}>📍 {ev.address||ev.city}</div>
+                        }} style={{color:'#aaa',fontSize:12,marginBottom:6,textDecoration:'underline',cursor:'pointer'}}>{ev.address||ev.city}</div>
                         {/* STYLES */}
                         {ev.styles&&ev.styles.length>0&&(
                           <div style={{display:'flex',gap:5,flexWrap:'wrap',marginBottom:8}}>
@@ -5189,15 +5190,15 @@ function MainApp(){
                         {ev.description&&<div style={{color:darkMode?'#888':'#666',fontSize:12,lineHeight:1.6,marginBottom:8}}>{ev.description}</div>}
                         {/* TICKET-EINNAHMEN (nur fuer den Ersteller sichtbar) */}
                         {isOwner&&ev.price>0&&(
-                          <div style={{background:darkMode?'#1a2a1a':'#f0f9f0',borderRadius:8,padding:'8px 10px',marginBottom:10,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                            <div style={{color:'#27ae60',fontSize:11,fontWeight:700}}>💰 {paidCount(parts)} {L('Tickets verkauft', 'tickets sold', 'billets vendus', 'entradas vendidas')}</div>
+                          <div style={{background:darkMode?'#1a1a1a':'#ffffff',borderRadius:8,padding:'8px 10px',marginBottom:10,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                            <div style={{color:'#27ae60',fontSize:11,fontWeight:700}}>{paidCount(parts)} {L('Tickets verkauft', 'tickets sold', 'billets vendus', 'entradas vendidas')}</div>
                             <div style={{color:'#27ae60',fontSize:13,fontWeight:700}}>{revenueOf(parts,ev).toFixed(2)}€</div>
                           </div>
                         )}
                         {/* PARTICIPANTS BAR */}
                         <div style={{marginBottom:10}}>
                           <div style={{display:'flex',justifyContent:'space-between',marginBottom:4}}>
-                            <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:600}}>{L('👥 Teilnehmer', '👥 Participants', '👥 Participants', '👥 Participantes')}</div>
+                            <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:600}}>{L('Teilnehmer', 'Participants', 'Participants', 'Participantes')}</div>
                             <div style={{color:isFull?RED:color,fontSize:11,fontWeight:700}}>{belegt}/{ev.max_participants||10}{isFull?L(' · Voll', ' · Full', ' · Complet', ' · Completo'):''}</div>
                           </div>
                           <div style={{height:4,background:darkMode?'#2a2a2a':'#f0f0f0',borderRadius:2}}>
@@ -5220,24 +5221,24 @@ function MainApp(){
                                     await fetch(SUPA_URL+'/rest/v1/event_participants?event_id=eq.'+ev.id,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
                                     await fetch(SUPA_URL+'/rest/v1/events?id=eq.'+ev.id,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
                                   }
-                                  await loadEvents(session);showMsg(L('Event gelöscht ✅', 'Event deleted ✅', 'Événement supprimé ✅', 'Evento eliminado ✅'));
+                                  await loadEvents(session);showMsg(L('Event gelöscht', 'Event deleted', 'Événement supprimé', 'Evento eliminado'));
                                 }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
-                              }} style={{flex:1,padding:'10px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
-                                {L('🗑️ Löschen', '🗑️ Delete', '🗑️ Supprimer', '🗑️ Eliminar')}
+                              }} style={{flex:1,padding:'10px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                                {L('Löschen', 'Delete', 'Supprimer', 'Eliminar')}
                               </button>
                             ):aktiveMitgliedschaft?(
-                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#12210f':'#f0faf0',border:'1px solid #27ae6044',textAlign:'center'}}>
-                                <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13}}>
-                                  {L('📅 Mitgliedschaft aktiv', '📅 Membership active', '📅 Adhésion active', '📅 Membresía activa')}
+                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#1a1a1a':'#ffffff',border:'1px solid #27ae6044',textAlign:'center'}}>
+                                <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13}}>
+                                  {L('Mitgliedschaft aktiv', 'Membership active', 'Adhésion active', 'Membresía activa')}
                                 </div>
                                 <div style={{color:darkMode?'#888':'#999',fontSize:11,marginTop:2}}>
                                   {L('Gültig bis', 'Valid until', 'Valable jusqu’au', 'Válida hasta')} {new Date(aktiveMitgliedschaft.valid_until).toLocaleDateString('de')}
                                 </div>
                               </div>
                             ):wartetAufFreund?(
-                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#2a1f10':'#fff8e8',border:'1px solid #d4a01755',textAlign:'center'}}>
-                                <div style={{color:'#d4a017',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13}}>
-                                  {L('⏳ Warte auf', '⏳ Waiting for', '⏳ En attente de', '⏳ Esperando a')} {mitgebrachterFreundName}
+                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#1a1a1a':'#ffffff',border:'1px solid #d4a01755',textAlign:'center'}}>
+                                <div style={{color:'#d4a017',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13}}>
+                                  {L('Warte auf', 'Waiting for', 'En attente de', 'Esperando a')} {mitgebrachterFreundName}
                                 </div>
                                 <div style={{color:darkMode?'#888':'#999',fontSize:11,marginTop:2}}>
                                   {L('Sobald dein Freund zahlt, bekommst du 10€ Rabatt', 'As soon as your friend pays, you get €10 off', 'Dès que ton ami paie, tu obtiens 10 € de remise', 'En cuanto tu amigo pague, recibirás 10 € de descuento')}
@@ -5245,13 +5246,13 @@ function MainApp(){
                               </div>
                             ):freundHatBezahlt?(
                               <button onClick={()=>joinEvent(ev.id,ev.price)}
-                                style={{flex:1,padding:'10px',borderRadius:10,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:'pointer'}}>
-                                {(pr=>L('✅ Freund hat gezahlt — jetzt für '+pr+'€ zahlen', '✅ Friend has paid — pay just €'+pr+' now', '✅ Ton ami a payé — paie seulement '+pr+' € maintenant', '✅ Tu amigo ha pagado — paga solo '+pr+' € ahora'))(Math.max(0,ev.price-10))}
+                                style={{flex:1,padding:'10px',borderRadius:10,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:'pointer'}}>
+                                {(pr=>L('Freund hat gezahlt — jetzt für '+pr+'€ zahlen', 'Friend has paid — pay just €'+pr+' now', 'Ton ami a payé — paie seulement '+pr+' € maintenant', 'Tu amigo ha pagado — paga solo '+pr+' € ahora'))(Math.max(0,ev.price-10))}
                               </button>
                             ):isJoined&&istBezahlt?(
-                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#12210f':'#f0faf0',border:'1px solid #27ae6044',textAlign:'center'}}>
-                                <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13}}>
-                                  {L('🎟️ Ticket bezahlt', '🎟️ Ticket paid', '🎟️ Billet payé', '🎟️ Entrada pagada')}
+                              <div style={{flex:1,padding:'10px',borderRadius:10,background:darkMode?'#1a1a1a':'#ffffff',border:'1px solid #27ae6044',textAlign:'center'}}>
+                                <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13}}>
+                                  {L('Ticket bezahlt', 'Ticket paid', 'Billet payé', 'Entrada pagada')}
                                 </div>
                                 <div style={{color:darkMode?'#888':'#999',fontSize:11,marginTop:2}}>
                                   {L('Erstattung nur über den Veranstalter', 'Refunds only via the organizer', 'Remboursement uniquement via l\'organisateur', 'Reembolso solo a través del organizador')}
@@ -5259,19 +5260,19 @@ function MainApp(){
                               </div>
                             ):isJoined?(
                               <button onClick={()=>leaveEvent(ev.id)}
-                                style={{flex:1,padding:'10px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#333':'#ddd'),color:darkMode?'#aaa':'#888',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                                style={{flex:1,padding:'10px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#333':'#ddd'),color:darkMode?'#aaa':'#888',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                                 {L('Abmelden', 'Leave', 'Se désinscrire', 'Darse de baja')}
                               </button>
                             ):(
                               <>
                               <button onClick={()=>joinEvent(ev.id,ev.price)} disabled={isFull}
-                                style={{flex:1,padding:'10px',borderRadius:10,background:isFull?'#eee':`linear-gradient(135deg,${color},${color}cc)`,border:'none',color:isFull?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:isFull?'not-allowed':'pointer'}}>
-                                {isFull?L('Ausgebucht', 'Sold out', 'Complet', 'Agotado'):(ev.price>0?L('🎟️ TICKET KAUFEN (', '🎟️ BUY TICKET (', '🎟️ ACHETER (', '🎟️ COMPRAR (')+ev.price+'€)':L('🥊 ANMELDEN', '🥊 JOIN', '🥊 S’INSCRIRE', '🥊 APUNTARSE'))}
+                                style={{flex:1,padding:'10px',borderRadius:10,background:isFull?'#eee':`linear-gradient(135deg,${color},${color}cc)`,border:'none',color:isFull?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:isFull?'not-allowed':'pointer'}}>
+                                {isFull?L('Ausgebucht', 'Sold out', 'Complet', 'Agotado'):(ev.price>0?L('TICKET KAUFEN (', 'BUY TICKET (', 'ACHETER (', 'COMPRAR (')+ev.price+'€)':L('ANMELDEN', 'JOIN', 'S’INSCRIRE', 'APUNTARSE'))}
                               </button>
                               {ev.price>0&&!isFull&&(
                                 <button onClick={()=>{setFriendPickerEventId(ev.id);setFriendSearchQuery('');}}
-                                  style={{padding:'10px 14px',borderRadius:10,background:'transparent',border:'1px solid #d4a017',color:'#d4a017',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer',whiteSpace:'nowrap'}}>
-                                  👫 −10€
+                                  style={{padding:'10px 14px',borderRadius:10,background:'transparent',border:'1px solid #d4a017',color:'#d4a017',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer',whiteSpace:'nowrap'}}>
+                                  −10€
                                 </button>
                               )}
                               </>
@@ -5279,8 +5280,8 @@ function MainApp(){
                           </div>
                           {!isJoined&&!aktiveMitgliedschaft&&hatMonatsbeitrag&&!isFull&&(
                             <button onClick={()=>joinEventMonthly(ev.id)}
-                              style={{width:'100%',marginTop:8,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #2980b955',color:'#2980b9',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
-                              {L('📅 Stattdessen Monatsbeitrag ('+ev.price_monthly+'€ — alle Sessions diesen Monat)', '📅 Monthly pass instead (€'+ev.price_monthly+' — all sessions this month)', '📅 Abonnement mensuel à la place ('+ev.price_monthly+' € — toutes les séances ce mois-ci)', '📅 Cuota mensual en su lugar ('+ev.price_monthly+' € — todas las sesiones este mes)')}
+                              style={{width:'100%',marginTop:8,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #c0392b55',color:'#c0392b',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                              {L('Stattdessen Monatsbeitrag ('+ev.price_monthly+'€ — alle Sessions diesen Monat)', 'Monthly pass instead (€'+ev.price_monthly+' — all sessions this month)', 'Abonnement mensuel à la place ('+ev.price_monthly+' € — toutes les séances ce mois-ci)', 'Cuota mensual en su lugar ('+ev.price_monthly+' € — todas las sesiones este mes)')}
                             </button>
                           )}
                           </>
@@ -5298,23 +5299,23 @@ function MainApp(){
           <div style={{padding:'10px 13px 16px',maxWidth:420,margin:'0 auto'}}>
             <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:3,marginBottom:8}}>{t.worldRanking}</div>
             <div style={{display:'flex',gap:5,marginBottom:11}}>
-              <button onClick={()=>setRankMode('user')} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='user'?'#2980b9':'transparent',border:'1px solid '+(rankMode==='user'?'#2980b9':(darkMode?'#333':'#ddd')),color:rankMode==='user'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('🏅 AMATEURE', '🏅 AMATEURS', '🏅 AMATEURS', '🏅 AMATEURS')}</button>
-              <button onClick={()=>setRankMode('pro')} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='pro'?'#d4a017':'transparent',border:'1px solid '+(rankMode==='pro'?'#d4a017':(darkMode?'#333':'#ddd')),color:rankMode==='pro'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('⭐ PROFIS', '⭐ PROS', '⭐ PROS', '⭐ PROFESIONALES')}</button>
-              <button onClick={()=>{setRankMode('trainer');loadCoaches(session);}} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='trainer'?'#8e44ad':'transparent',border:'1px solid '+(rankMode==='trainer'?'#8e44ad':(darkMode?'#333':'#ddd')),color:rankMode==='trainer'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:11,cursor:'pointer'}}>{t.trainer}</button>
+              <button onClick={()=>setRankMode('user')} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='user'?'#c0392b':'transparent',border:'1px solid '+(rankMode==='user'?'#c0392b':(darkMode?'#333':'#ddd')),color:rankMode==='user'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('AMATEURE', 'AMATEURS', 'AMATEURS', 'AMATEURS')}</button>
+              <button onClick={()=>setRankMode('pro')} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='pro'?'#d4a017':'transparent',border:'1px solid '+(rankMode==='pro'?'#d4a017':(darkMode?'#333':'#ddd')),color:rankMode==='pro'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('PROFIS', 'PROS', 'PROS', 'PROFESIONALES')}</button>
+              <button onClick={()=>{setRankMode('trainer');loadCoaches(session);}} style={{flex:1,padding:'7px 4px',borderRadius:8,background:rankMode==='trainer'?'#c0392b':'transparent',border:'1px solid '+(rankMode==='trainer'?'#c0392b':(darkMode?'#333':'#ddd')),color:rankMode==='trainer'?'#fff':(darkMode?'#aaa':'#666'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:11,cursor:'pointer'}}>{t.trainer}</button>
             </div>
             {rankMode!=='trainer'&&(
               <div style={{display:'flex',gap:6,marginBottom:8}}>
                 <button onClick={()=>setCountryFilter('mine')} style={{flex:1,padding:'6px',borderRadius:20,background:countryFilter==='mine'?RED:'transparent',border:'1px solid '+(countryFilter==='mine'?RED:(darkMode?'#333':'#ddd')),color:countryFilter==='mine'?'#fff':(darkMode?'#aaa':'#666'),fontSize:11,fontWeight:700,cursor:'pointer'}}>
                   {({'DE':'🇩🇪','AT':'🇦🇹','CH':'🇨🇭','FR':'🇫🇷','GB':'🇬🇧','US':'🇺🇸','NL':'🇳🇱','BE':'🇧🇪','IT':'🇮🇹','ES':'🇪🇸'}[profile.country||'DE']||'🌍')} Mein Land
                 </button>
-                <button onClick={()=>setCountryFilter('world')} style={{flex:1,padding:'6px',borderRadius:20,background:countryFilter==='world'?'#2980b9':'transparent',border:'1px solid '+(countryFilter==='world'?'#2980b9':(darkMode?'#333':'#ddd')),color:countryFilter==='world'?'#fff':(darkMode?'#aaa':'#666'),fontSize:11,fontWeight:700,cursor:'pointer'}}>
-                  {L('🌍 Weltweit', '🌍 Worldwide', '🌍 Monde entier', '🌍 En todo el mundo')}
+                <button onClick={()=>setCountryFilter('world')} style={{flex:1,padding:'6px',borderRadius:20,background:countryFilter==='world'?'#c0392b':'transparent',border:'1px solid '+(countryFilter==='world'?'#c0392b':(darkMode?'#333':'#ddd')),color:countryFilter==='world'?'#fff':(darkMode?'#aaa':'#666'),fontSize:11,fontWeight:700,cursor:'pointer'}}>
+                  {L('Weltweit', 'Worldwide', 'Monde entier', 'En todo el mundo')}
                 </button>
               </div>
             )}
             {rankMode!=='trainer'&&(
               <div style={{display:'flex',gap:5,overflowX:'auto',paddingBottom:7,marginBottom:11}}>
-                {['All',...STYLES].map(s=>(<button key={s} onClick={()=>setRankF(s)} style={{flexShrink:0,padding:'5px 11px',borderRadius:16,background:rankF===s?RED:'#fff',border:'1px solid '+(rankF===s?RED:'#e0e0e0'),color:rankF===s?'#fff':'#555',fontFamily:'DM Sans,sans-serif',fontSize:12,fontWeight:600,cursor:'pointer',transition:'all 0.2s'}}>{s==='All'?'Alle':s}</button>))}
+                {['All',...STYLES].map(s=>(<button key={s} onClick={()=>setRankF(s)} style={{flexShrink:0,padding:'5px 11px',borderRadius:16,background:rankF===s?RED:'#fff',border:'1px solid '+(rankF===s?RED:'#e0e0e0'),color:rankF===s?'#fff':'#555',fontFamily:'Inter,sans-serif',fontSize:12,fontWeight:600,cursor:'pointer',transition:'all 0.2s'}}>{s==='All'?'Alle':s}</button>))}
               </div>
             )}
             {rankMode==='trainer'&&(
@@ -5323,29 +5324,28 @@ function MainApp(){
                   <div style={{textAlign:'center',padding:'40px 0',color:'#aaa'}}>{L('Lädt...', 'Loading...', 'Chargement...', 'Cargando...')}</div>
                 ):coaches.length===0?(
                   <div style={{textAlign:'center',padding:'40px 20px',color:'#aaa'}}>
-                    <div style={{fontSize:32,marginBottom:8}}>🎓</div>
+                    <div style={{fontSize:32,marginBottom:8}}><Icon name='cap' size={32}/></div>
                     <div style={{fontSize:13}}>{L('Noch keine registrierten Trainer. Wer sich bei der Registrierung als Trainer einträgt, erscheint hier.', 'No registered coaches yet. Anyone who signs up as a coach appears here.', 'Pas encore de coachs inscrits. Ceux qui s\'inscrivent comme coach apparaissent ici.', 'Aún no hay entrenadores registrados. Quien se registre como entrenador aparecerá aquí.')}</div>
                   </div>
                 ):coaches.map((c,i)=>{
-                  const medal=['🥇','🥈','🥉'];
-                  const isTop3=i<3;
+                                    const isTop3=i<3;
                   const isMe=myProfile&&c.id===myProfile.id;
                   return(
-                    <div key={c.id} style={{background:isTop3?(darkMode?'#1f1a10':'#fffbf0'):(darkMode?'#1a1a1a':'#fff'),borderRadius:14,border:'1px solid '+(isTop3?'#d4a01733':(darkMode?'#2a2a2a':'#eee')),boxShadow:isTop3?'0 2px 8px rgba(212,160,23,0.1)':'none'}}>
+                    <div key={c.id} style={{background:isTop3?(darkMode?'#1a1a1a':'#ffffff'):(darkMode?'#1a1a1a':'#fff'),borderRadius:14,border:'1px solid '+(isTop3?'#e6e6e6':(darkMode?'#2a2a2a':'#eee')),boxShadow:isTop3?'0 2px 8px rgba(0,0,0,0.06)':'none'}}>
                     <div onClick={()=>{
                       if(!isMe)setViewProfile(c);
                     }} style={{padding:'12px 13px',display:'flex',alignItems:'center',gap:11,cursor:isMe?'default':'pointer'}}>
-                      <div style={{fontSize:isTop3?26:18,width:32,textAlign:'center',flexShrink:0}}>
-                        {isTop3?medal[i]:<span className='rj' style={{color:'#bbb'}}>#{i+1}</span>}
+                      <div style={{fontSize:18,width:32,textAlign:'center',flexShrink:0}}>
+                        <span className='rj' style={{color:isTop3?RED:'#bbb'}}>#{i+1}</span>
                       </div>
-                      {(c.coach_avatar_url||c.avatar_url)?<img loading="lazy" src={c.coach_avatar_url||c.avatar_url} style={{width:46,height:46,borderRadius:10,objectFit:'cover',flexShrink:0}} alt=''/>:<div style={{width:46,height:46,borderRadius:10,background:'#8e44ad22',border:'2px solid #8e44ad44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}>🎓</div>}
+                      {(c.coach_avatar_url||c.avatar_url)?<img loading="lazy" src={c.coach_avatar_url||c.avatar_url} style={{width:46,height:46,borderRadius:10,objectFit:'cover',flexShrink:0}} alt=''/>:<div style={{width:46,height:46,borderRadius:10,background:'#c0392b22',border:'2px solid #c0392b44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}><Icon name='cap' size={22}/></div>}
                       <div style={{flex:1,minWidth:0}}>
                         <div style={{display:'flex',alignItems:'center',gap:5}}>
                           <div className='rj' style={{color:isTop3?'#d4a017':(darkMode?'#fff':'#1a1a1a'),fontSize:15,letterSpacing:0.5}}>{c.name}</div>
-                          <div style={{background:'#8e44ad22',border:'1px solid #8e44ad44',borderRadius:10,padding:'1px 6px',color:'#8e44ad',fontSize:10,fontWeight:700,flexShrink:0}}>{L('🎓 TRAINER', '🎓 COACH', '🎓 COACH', '🎓 ENTRENADOR')}</div>
+                          <div style={{background:'#c0392b22',border:'1px solid #c0392b44',borderRadius:10,padding:'1px 6px',color:'#c0392b',fontSize:10,fontWeight:700,flexShrink:0}}>{L('TRAINER', 'COACH', 'COACH', 'ENTRENADOR')}</div>
                         </div>
-                        <div style={{color:'#8e44ad',fontSize:11,fontWeight:700,marginTop:1}}>{c.coach_styles||'-'}</div>
-                        <div style={{color:darkMode?'#555':'#bbb',fontSize:10,marginTop:1}}>🏋️ {c.coach_gym||'-'} · {c.city||'-'}</div>
+                        <div style={{color:'#c0392b',fontSize:11,fontWeight:700,marginTop:1}}>{c.coach_styles||'-'}</div>
+                        <div style={{color:darkMode?'#555':'#bbb',fontSize:10,marginTop:1}}>{c.coach_gym||'-'} · {c.city||'-'}</div>
                       </div>
                       <div style={{textAlign:'right',flexShrink:0}}>
                         <div style={{display:'flex',alignItems:'center',gap:2,justifyContent:'flex-end'}}>
@@ -5380,14 +5380,14 @@ function MainApp(){
                 <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'12px 14px',border:'2px solid '+RED+'44',marginBottom:10,display:'flex',alignItems:'center',gap:10}}>
                   <div className='rj' style={{color:RED,fontSize:22,width:36,textAlign:'center',flexShrink:0}}>#{myRank}</div>
                   <div style={{width:38,height:38,borderRadius:8,overflow:'hidden',flexShrink:0,background:'#f0f0f0'}}>
-                    {avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>🥊</div>}
+                    {avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}><Icon name='swords' size={18}/></div>}
                   </div>
                   <div style={{flex:1}}>
                     <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>Du · {profile.name}</div>
                     <div style={{color:'#aaa',fontSize:10,marginTop:1}}>{profile.style} · {myBundesland||profile.city}</div>
                   </div>
                   <div style={{textAlign:'right',flexShrink:0}}>
-                    <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16}}>{myScore} Pkt</div>
+                    <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16}}>{myScore} Pkt</div>
                     <div style={{color:'#bbb',fontSize:10}}>{myProfile.wins||0}S · {myProfile.losses||0}N</div>
                   </div>
                 </div>
@@ -5398,7 +5398,7 @@ function MainApp(){
                 {[ranked[1],ranked[0],ranked[2]].map((f,i)=>{
                   const heights=[96,118,80];const places=[2,1,3];const colors=['#95a5a6','#d4a017','#cd7f32'];const isFirst=i===1;
                   return(<div key={f.id} onClick={()=>{if(!f.isMe&&f.id)setViewProfile(f);}} style={{flex:1,maxWidth:105,display:'flex',flexDirection:'column',alignItems:'center',cursor:f.isMe?'default':'pointer'}}>
-                    {isFirst&&<div style={{fontSize:26,marginBottom:2}}>🏆</div>}
+                    {isFirst&&<div style={{fontSize:26,marginBottom:2}}><Icon name='trophy' size={26}/></div>}
                     {f.avatar_url?<img loading="lazy" src={f.avatar_url} style={{width:isFirst?44:36,height:isFirst?44:36,borderRadius:'50%',objectFit:'cover',border:'2px solid '+colors[i],marginBottom:3}} alt={f.name}/>:<div style={{fontSize:isFirst?28:22,marginBottom:3}}>{f.emoji||''}</div>}
                     <div style={{color:f.isMe?RED:(darkMode?'#fff':'#1a1a1a'),fontSize:11,fontWeight:700,textAlign:'center'}}>{f.name?.split(' ')[0]}</div>
                     <div style={{color:'#aaa',fontSize:10}}>{f.wins}W-{f.losses}L</div>
@@ -5408,38 +5408,38 @@ function MainApp(){
               </div>
             )}
             {rankMode!=='trainer'&&!(profile.country||myProfile?.country)&&(
-              <div style={{background:darkMode?'#2a1f10':'#fff8e8',borderRadius:12,padding:'16px',border:'1px solid #d4a01755',marginBottom:12,textAlign:'center'}}>
-                <div style={{fontSize:24,marginBottom:6}}>🌍</div>
+              <div style={{background:darkMode?'#1a1a1a':'#ffffff',borderRadius:12,padding:'16px',border:'1px solid #d4a01755',marginBottom:12,textAlign:'center'}}>
+                <div style={{fontSize:24,marginBottom:6}}><Icon name='globe' size={24}/></div>
                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14,marginBottom:4}}>{L('Vervollständige dein Profil', 'Complete your profile', 'Complète ton profil', 'Completa tu perfil')}</div>
                 <div style={{color:'#888',fontSize:12,lineHeight:1.5,marginBottom:12}}>{L('Um in der Rangliste aufzutauchen, musst du dein Land angeben.', 'To appear in the ranking you need to set your country.', 'Pour apparaître dans le classement, tu dois indiquer ton pays.', 'Para aparecer en el ranking debes indicar tu país.')}</div>
-                <button onClick={()=>{setTab('stats');setEditProfile({});setEditMode(true);}} style={{padding:'9px 20px',borderRadius:8,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                <button onClick={()=>{setTab('stats');setEditProfile({});setEditMode(true);}} style={{padding:'9px 20px',borderRadius:8,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                   {L('JETZT VERVOLLSTÄNDIGEN', 'COMPLETE NOW', 'COMPLÈTE MAINTENANT', 'COMPLÉTALO AHORA')}
                 </button>
               </div>
             )}
             {rankMode!=='trainer'&&(profile.record_verified||myProfile?.record_verified)==='verified'&&!(myProfile?.gym_verified===true||gymVerified)&&(
-              <div style={{background:darkMode?'#1a1a10':'#fffbe8',borderRadius:12,padding:'16px',border:'1px solid #d4a01755',marginBottom:12,textAlign:'center'}}>
-                <div style={{fontSize:24,marginBottom:6}}>🏋️</div>
+              <div style={{background:darkMode?'#1a1a1a':'#ffffff',borderRadius:12,padding:'16px',border:'1px solid #d4a01755',marginBottom:12,textAlign:'center'}}>
+                <div style={{fontSize:24,marginBottom:6}}><Icon name='dumbbell' size={24}/></div>
                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14,marginBottom:4}}>{L('Gym-Mitgliedschaft verifizieren', 'Verify gym membership', 'Vérifier l\'adhésion à la salle', 'Verificar membresía del gimnasio')}</div>
                 <div style={{color:'#888',fontSize:12,lineHeight:1.5,marginBottom:12}}>
                   {L('Dein Kampfrekord ist verifiziert. Den grünen Haken bekommst du, wenn du auch mit dem Code deines Gyms bestätigst, dass du dort wirklich trainierst.', 'Your fight record is verified. You get the green check when you also confirm with your gym\'s code that you really train there.', 'Ton palmarès est vérifié. Tu obtiens la coche verte quand tu confirmes aussi avec le code de ta salle que tu t\'y entraînes vraiment.', 'Tu récord está verificado. Recibes la marca verde cuando confirmas también con el código de tu gimnasio que entrenas allí de verdad.')}
                 </div>
-                <button onClick={()=>setShowGymVerify(true)} style={{padding:'9px 20px',borderRadius:8,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                <button onClick={()=>setShowGymVerify(true)} style={{padding:'9px 20px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                   {L('GYM-CODE EINGEBEN', 'ENTER GYM CODE', 'SAISIR LE CODE DE LA SALLE', 'INTRODUCIR CÓDIGO DEL GIMNASIO')}
                 </button>
               </div>
             )}
             {rankMode!=='trainer'&&!((profile.gym||myProfile?.gym)||'').trim()&&(
-              <div style={{background:darkMode?'#1a1a1a':'#fff5f4',borderRadius:12,padding:'16px',border:'1px solid '+RED+'44',marginBottom:12,textAlign:'center'}}>
-                <div style={{fontSize:24,marginBottom:6}}>🥋</div>
+              <div style={{background:darkMode?'#1a1a1a':'#ffffff',borderRadius:12,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#e6e6e6'),marginBottom:12,textAlign:'center'}}>
+                <div style={{fontSize:24,marginBottom:6}}><Icon name='shield' size={24}/></div>
                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14,marginBottom:4}}>{L('Gym eintragen', 'Add your gym', 'Renseigne ta salle', 'Añade tu gimnasio')}</div>
                 <div style={{color:'#888',fontSize:12,lineHeight:1.5,marginBottom:12}}>{L('Ohne Gym kannst du nicht in der Rangliste erscheinen. Trage dein Gym in deinem Profil ein.', 'Without a gym you cannot appear in the ranking. Add your gym in your profile.', 'Sans salle, tu ne peux pas apparaître dans le classement. Renseigne ta salle dans ton profil.', 'Sin gimnasio no puedes aparecer en el ranking. Añade tu gimnasio en tu perfil.')}</div>
-                <button onClick={()=>{setTab('stats');setEditProfile({});setEditMode(true);}} style={{padding:'9px 20px',borderRadius:8,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>{L('GYM EINTRAGEN', 'ADD GYM', 'RENSEIGNER LA SALLE', 'AÑADIR GIMNASIO')}</button>
+                <button onClick={()=>{setTab('stats');setEditProfile({});setEditMode(true);}} style={{padding:'9px 20px',borderRadius:8,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>{L('GYM EINTRAGEN', 'ADD GYM', 'RENSEIGNER LA SALLE', 'AÑADIR GIMNASIO')}</button>
               </div>
             )}
             {rankMode!=='trainer'&&(profile.country||myProfile?.country)&&(profile.record_verified||myProfile?.record_verified)!=='verified'&&(
-              <div style={{background:darkMode?'#1a2510':'#f0f8e8',borderRadius:12,padding:'16px',border:'1px solid #27ae6055',marginBottom:12,textAlign:'center'}}>
-                <div style={{fontSize:24,marginBottom:6}}>🏅</div>
+              <div style={{background:darkMode?'#1a1a1a':'#ffffff',borderRadius:12,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#e6e6e6'),marginBottom:12,textAlign:'center'}}>
+                <div style={{fontSize:24,marginBottom:6}}><Icon name='award' size={24}/></div>
                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14,marginBottom:4}}>{L('Kampfrekord verifizieren', 'Verify fight record', 'Vérifier le palmarès', 'Verificar récord de combate')}</div>
                 <div style={{color:'#888',fontSize:12,lineHeight:1.5,marginBottom:12}}>
                   {(profile.record_verified||myProfile?.record_verified)==='pending'
@@ -5450,7 +5450,7 @@ function MainApp(){
                 </div>
                 {(profile.record_verified||myProfile?.record_verified)!=='pending'&&(
                   <>
-                    <button onClick={()=>{setTab('stats');setTimeout(()=>{const el=document.getElementById('record-verify-box');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},200);}} style={{padding:'9px 20px',borderRadius:8,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                    <button onClick={()=>{setTab('stats');setTimeout(()=>{const el=document.getElementById('record-verify-box');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},200);}} style={{padding:'9px 20px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                       {L('NACHWEIS HOCHLADEN', 'UPLOAD PROOF', 'CHARGER UN JUSTIFICATIF', 'SUBIR COMPROBANTE')}
                     </button>
                     {(myProfile?.wins||0)+(myProfile?.losses||0)+(myProfile?.draws||0)===0&&(
@@ -5466,9 +5466,9 @@ function MainApp(){
                           });
                           setMyProfile(p=>({...p,wins:0,losses:0,draws:0,ko:0,record_verified:'verified'}));
                           setStats({wins:0,losses:0,draws:0,ko:0});
-                          showMsg('✅ Als "keine Kämpfe" markiert - du hast jetzt den Haken in der Rangliste.');
+                          showMsg('Als "keine Kämpfe" markiert - du hast jetzt den Haken in der Rangliste.');
                         }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
-                      }} style={{marginTop:8,padding:'8px 16px',borderRadius:8,background:'none',border:'1px solid #27ae6066',color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                      }} style={{marginTop:8,padding:'8px 16px',borderRadius:8,background:'none',border:'1px solid '+(darkMode?'#333':'#ddd'),color:darkMode?'#ccc':'#555',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
                         {L('ICH HABE NOCH KEINE KÄMPFE', 'I HAVE NO FIGHTS YET', 'JE N\'AI ENCORE AUCUN COMBAT', 'AÚN NO TENGO COMBATES')}
                       </button>
                     )}
@@ -5480,13 +5480,13 @@ function MainApp(){
             <div style={{display:'flex',flexDirection:'column',gap:5}}>
               {(allProfiles.length===0&&!cardsReady?[]:ranked).map((f,i)=>{
                 const score=f.wins*3-f.losses*2+f.draws;const rc=['#d4a017','#95a5a6','#cd7f32'];
-                return(<div key={f.id} onClick={()=>{if(!f.isMe&&f.id&&typeof f.id==='string'){savedRankScrollRef.current=mainScrollRef.current?mainScrollRef.current.scrollTop:0;setViewProfile(f);}}} style={{background:f.isMe?(darkMode?'#2a1510':'#fdf0ef'):(darkMode?'#1a1a1a':'#fff'),borderRadius:10,padding:'10px 12px',border:'1px solid '+(f.isMe?RED+'33':i<3?rc[i]+'33':'#eee'),display:'flex',alignItems:'center',gap:9,boxShadow:'0 1px 4px rgba(0,0,0,0.04)',cursor:f.isMe?'default':'pointer'}}>
+                return(<div key={f.id} onClick={()=>{if(!f.isMe&&f.id&&typeof f.id==='string'){savedRankScrollRef.current=mainScrollRef.current?mainScrollRef.current.scrollTop:0;setViewProfile(f);}}} style={{background:f.isMe?(darkMode?'#1a1a1a':'#ffffff'):(darkMode?'#1a1a1a':'#fff'),borderRadius:10,padding:'10px 12px',border:'1px solid '+(f.isMe?RED+'33':i<3?rc[i]+'33':'#eee'),display:'flex',alignItems:'center',gap:9,boxShadow:'0 1px 4px rgba(0,0,0,0.04)',cursor:f.isMe?'default':'pointer'}}>
                   <div className='rj' style={{color:i<3?rc[i]:'#bbb',fontSize:i>=999?11:i>=99?14:18,width:38,flexShrink:0,textAlign:'center',whiteSpace:'nowrap'}}>#{i+1}</div>
                   {f.avatar_url?<img loading="lazy" src={f.avatar_url} style={{width:32,height:32,borderRadius:'50%',objectFit:'cover',flexShrink:0}} alt={f.name}/>:<div style={{fontSize:22}}>{f.emoji||''}</div>}
                   <div style={{flex:1}}>
                     <div style={{display:'flex',alignItems:'center',gap:4}}>
                       <div style={{color:f.isMe?RED:(darkMode?'#fff':'#1a1a1a'),fontWeight:700,fontSize:13}}>{f.name}</div>
-                      {f.isMe&&<div style={{background:'#fdf0ef',border:'1px solid '+RED+'44',borderRadius:3,padding:'1px 4px',color:RED,fontSize:10,fontWeight:700}}>ICH</div>}
+                      {f.isMe&&<div style={{background:'#ffffff',border:'1px solid '+RED+'44',borderRadius:3,padding:'1px 4px',color:RED,fontSize:10,fontWeight:700}}>ICH</div>}
                       {(()=>{
                         const rec=(f.isMe?(profile.record_verified||myProfile?.record_verified):f.record_verified)==='verified';
                         const gym=f.isMe?(myProfile?.gym_verified===true||!!gymVerified):f.gym_verified===true;
@@ -5512,7 +5512,7 @@ function MainApp(){
             <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:3,marginBottom:4}}>{L('TOP TRAINER', 'TOP COACHES', 'TOP COACHS', 'MEJORES ENTRENADORES')}</div>
             <div style={{color:'#888',fontSize:12,marginBottom:11}}>{L('Die besten Coaches der Welt', 'The best coaches in the world', 'Les meilleurs coachs du monde', 'Los mejores entrenadores del mundo')}</div>
             <div style={{display:'flex',gap:5,overflowX:'auto',paddingBottom:7,marginBottom:11}}>
-              {trStyles.map(s=>(<button key={s} onClick={()=>setTrainerF(s)} style={{flexShrink:0,padding:'5px 11px',borderRadius:16,background:trainerF===s?'#d4a017':'#fff',border:'1px solid '+(trainerF===s?'#d4a017':'#e0e0e0'),color:trainerF===s?'#fff':'#555',fontFamily:'DM Sans,sans-serif',fontSize:12,fontWeight:600,cursor:'pointer',transition:'all 0.2s'}}>{s==='All'?'Alle':s}</button>))}
+              {trStyles.map(s=>(<button key={s} onClick={()=>setTrainerF(s)} style={{flexShrink:0,padding:'5px 11px',borderRadius:16,background:trainerF===s?'#d4a017':'#fff',border:'1px solid '+(trainerF===s?'#d4a017':'#e0e0e0'),color:trainerF===s?'#fff':'#555',fontFamily:'Inter,sans-serif',fontSize:12,fontWeight:600,cursor:'pointer',transition:'all 0.2s'}}>{s==='All'?'Alle':s}</button>))}
             </div>
             <div style={{display:'flex',flexDirection:'column',gap:10}}>
               {filteredT.map((tr,i)=>(
@@ -5556,15 +5556,15 @@ function MainApp(){
                   <div style={{height:2,background:`linear-gradient(90deg,${color},transparent)`}}/>
                   <div style={{padding:'13px'}}>
                     <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}>
-                      <div><div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14}}>{game.title}</div><div style={{color:'#888',fontSize:11}}>📍 {game.location}</div></div>
+                      <div><div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14}}>{game.title}</div><div style={{color:'#888',fontSize:11}}>{game.location}</div></div>
                       <div style={{background:color+'18',border:'1px solid '+color+'33',borderRadius:6,padding:'3px 8px',height:'fit-content'}}><div style={{color:color,fontSize:11,fontWeight:700}}>{game.level}</div></div>
                     </div>
                     <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}>
-                      <div style={{display:'flex',gap:10}}><div style={{color:'#888',fontSize:11}}>🕐 {game.time}</div><div style={{color:'#888',fontSize:11}}>👤 {game.host}</div></div>
+                      <div style={{display:'flex',gap:10}}><div style={{color:'#888',fontSize:11}}>{game.time}</div><div style={{color:'#888',fontSize:11}}>{game.host}</div></div>
                       <div style={{color:full?RED:color,fontSize:11,fontWeight:700}}>{game.cur}/{game.max}</div>
                     </div>
                     <div style={{height:4,background:'#f0f0f0',borderRadius:3,marginBottom:9}}><div style={{height:'100%',width:pct+'%',background:`linear-gradient(90deg,${color},${color}88)`,borderRadius:3}}/></div>
-                    <button onClick={()=>setJoined(j=>({...j,[key]:!j[key]}))} style={{width:'100%',padding:'10px',borderRadius:8,background:isJoined?'#f0faf0':full?'#f5f5f5':`linear-gradient(135deg,${color}cc,${color})`,border:isJoined?'1px solid #27ae60':'none',color:isJoined?'#27ae60':full?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1.5,cursor:'pointer',transition:'all 0.2s'}}>
+                    <button onClick={()=>setJoined(j=>({...j,[key]:!j[key]}))} style={{width:'100%',padding:'10px',borderRadius:8,background:isJoined?'#ffffff':full?'#f5f5f5':`linear-gradient(135deg,${color}cc,${color})`,border:isJoined?'1px solid #27ae60':'none',color:isJoined?'#27ae60':full?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1.5,cursor:'pointer',transition:'all 0.2s'}}>
                       {isJoined?'Beigetreten':full?'Ausgebucht':'Mitmachen'}
                     </button>
                   </div>
@@ -5576,7 +5576,7 @@ function MainApp(){
       </div>
 
       <div style={{position:'fixed',bottom:0,left:0,right:0,background:darkMode?'#1a1a1a':'#fff',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#e8e8e8'),display:editMode?'none':'flex',height:'calc(60px + env(safe-area-inset-bottom))',paddingBottom:'env(safe-area-inset-bottom)',zIndex:50,boxShadow:'0 -2px 12px rgba(0,0,0,0.06)'}}>
-        {tabs.map(([id,iconOrKey,label])=>{const icon=iconOrKey==='unread'?'💬':iconOrKey;const showBadge=iconOrKey==='unread'&&unreadCount>0&&tab!=='chat';return(<button key={id} onClick={()=>{tapLight();setTab(id);if(id==='chat'){dbMatches.forEach(m=>localStorage.setItem('fighter_last_read_'+m.id,new Date().toISOString()));setUnreadCount(0);}}} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'transparent',border:'none',cursor:'pointer',gap:2,borderTop:tab===id?'2px solid '+RED:'2px solid transparent',transition:'all 0.2s',position:'relative'}}><div style={{position:'relative',display:'inline-block'}}><div style={{fontSize:15,opacity:tab===id?1:0.4}}>{icon}</div>{showBadge&&<div style={{position:'absolute',top:-3,right:-5,width:14,height:14,borderRadius:'50%',background:RED,border:'1.5px solid '+(darkMode?'#0d0d0d':'#f5f5f7'),display:'flex',alignItems:'center',justifyContent:'center'}}><span style={{color:'#fff',fontSize:7,fontWeight:700}}>{unreadCount>9?'9+':unreadCount}</span></div>}</div><div style={{color:tab===id?RED:(darkMode?'#666':'#aaa'),fontSize:10,fontFamily:'DM Sans,sans-serif',fontWeight:700,textTransform:'uppercase',letterSpacing:0.5}}>{label}</div></button>);})}
+        {tabs.map(([id,iconOrKey,label])=>{const icon=iconOrKey==='unread'?'chat':iconOrKey;const showBadge=iconOrKey==='unread'&&unreadCount>0&&tab!=='chat';return(<button key={id} onClick={()=>{tapLight();setTab(id);if(id==='chat'){dbMatches.forEach(m=>localStorage.setItem('fighter_last_read_'+m.id,new Date().toISOString()));setUnreadCount(0);}}} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'transparent',border:'none',cursor:'pointer',gap:2,borderTop:tab===id?'2px solid '+RED:'2px solid transparent',transition:'all 0.2s',position:'relative'}}><div style={{position:'relative',display:'inline-block'}}><div style={{display:'flex',color:tab===id?RED:(darkMode?'#6f6f6f':'#9a9a9a')}}><Icon name={icon} size={22} stroke={tab===id?2.2:1.8}/></div>{showBadge&&<div style={{position:'absolute',top:-3,right:-5,width:14,height:14,borderRadius:'50%',background:RED,border:'1.5px solid '+(darkMode?'#0d0d0d':'#f5f5f7'),display:'flex',alignItems:'center',justifyContent:'center'}}><span style={{color:'#fff',fontSize:7,fontWeight:700}}>{unreadCount>9?'9+':unreadCount}</span></div>}</div><div style={{color:tab===id?RED:(darkMode?'#666':'#aaa'),fontSize:10,fontFamily:'Inter,sans-serif',fontWeight:700,textTransform:'uppercase',letterSpacing:0.5}}>{label}</div></button>);})}
       </div>
 
       {/* GYM VERIFY OVERLAY */}
@@ -5584,7 +5584,7 @@ function MainApp(){
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.75)',zIndex:600,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
           <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:16,padding:20,maxWidth:360,width:'100%',boxShadow:'0 20px 60px rgba(0,0,0,0.3)'}}>
             <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:14}}>
-              <div style={{fontSize:28}}>📢</div>
+              <div style={{fontSize:28}}><Icon name='megaphone' size={28}/></div>
               <div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:16,letterSpacing:1}}>{L('NACHRICHT VOM TEAM', 'MESSAGE FROM THE TEAM', 'MESSAGE DE L\'ÉQUIPE', 'MENSAJE DEL EQUIPO')}</div>
                 <div style={{color:'#aaa',fontSize:11}}>Fighter Support</div>
@@ -5599,7 +5599,7 @@ function MainApp(){
             <button onClick={async()=>{
               setShowAdminMsg(false);
               await markAdminMessagesRead();
-            }} style={{width:'100%',padding:'12px',borderRadius:10,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginTop:4}}>
+            }} style={{width:'100%',padding:'12px',borderRadius:10,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginTop:4}}>
               {L('VERSTANDEN ✓', 'GOT IT ✓', 'COMPRIS ✓', 'ENTENDIDO ✓')}
             </button>
           </div>
@@ -5608,7 +5608,7 @@ function MainApp(){
       {showPwChange&&(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:600,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
           <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:16,padding:24,width:'100%',maxWidth:360,boxShadow:'0 20px 60px rgba(0,0,0,0.3)'}}>
-            <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18,color:darkMode?'#fff':'#1a1a1a',letterSpacing:2,marginBottom:4}}>{t.pwChangeTitle}</div>
+            <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,color:darkMode?'#fff':'#1a1a1a',letterSpacing:2,marginBottom:4}}>{t.pwChangeTitle}</div>
             <div style={{color:'#aaa',fontSize:12,marginBottom:16}}>{t.pwChangeSub}</div>
             <input
               type='password'
@@ -5633,7 +5633,7 @@ function MainApp(){
             />
             {pwChangeMsg&&<div style={{color:pwChangeMsg.includes('✅')?'#27ae60':'#e74c3c',fontSize:12,marginBottom:8}}>{pwChangeMsg}</div>}
             <div style={{display:'flex',gap:10,marginTop:8}}>
-              <button onClick={()=>{setShowPwChange(false);setOldPassword('');setNewPassword('');setNewPassword2('');setPwChangeMsg('');}} style={{flex:1,padding:'12px',borderRadius:10,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('ABBRECHEN', 'CANCEL', 'ANNULER', 'CANCELAR')}</button>
+              <button onClick={()=>{setShowPwChange(false);setOldPassword('');setNewPassword('');setNewPassword2('');setPwChangeMsg('');}} style={{flex:1,padding:'12px',borderRadius:10,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('ABBRECHEN', 'CANCEL', 'ANNULER', 'CANCELAR')}</button>
               <button onClick={async()=>{
                 if(!oldPassword){setPwChangeMsg(L('Bitte aktuelles Passwort eingeben', 'Please enter your current password', 'Saisis ton mot de passe actuel', 'Introduce tu contraseña actual'));return;}
                 if(!newPassword||newPassword.length<6){setPwChangeMsg(L('Neues Passwort: mindestens 6 Zeichen!', 'New password: at least 6 characters!', 'Nouveau mot de passe : au moins 6 caractères !', 'Nueva contraseña: ¡al menos 6 caracteres!'));return;}
@@ -5667,7 +5667,7 @@ function MainApp(){
                     setPwChangeMsg('Fehler: '+(data.message||data.msg||'Unbekannt'));
                   }
                 }catch(e){setPwChangeMsg('Fehler: '+e.message);}
-              }} style={{flex:1,padding:'12px',borderRadius:10,background:'#c0392b',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('SPEICHERN', 'SAVE', 'ENREGISTRER', 'GUARDAR')}</button>
+              }} style={{flex:1,padding:'12px',borderRadius:10,background:'#c0392b',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('SPEICHERN', 'SAVE', 'ENREGISTRER', 'GUARDAR')}</button>
             </div>
           </div>
         </div>
@@ -5677,9 +5677,9 @@ function MainApp(){
       {showImpressum&&(
         <div style={{position:'fixed',inset:0,background:'#f5f5f7',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
-            <button onClick={()=>setShowImpressum(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>{t.back}</button>
+            <button onClick={()=>setShowImpressum(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
             <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #eee'}}>
-              <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>IMPRESSUM</div>
+              <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>IMPRESSUM</div>
               <div style={{color:'#c0392b',fontSize:10,letterSpacing:2,marginBottom:20}}>Angaben gemäß § 5 TMG</div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>Betreiber</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen, Deutschland</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>Kontakt</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>E-Mail: mfumulandu@gmail.com</div></div>
@@ -5695,9 +5695,9 @@ function MainApp(){
       {showDatenschutz&&(
         <div style={{position:'fixed',inset:0,background:'#f5f5f7',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
-            <button onClick={()=>setShowDatenschutz(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>{t.back}</button>
+            <button onClick={()=>setShowDatenschutz(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
             <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #eee'}}>
-              <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>DATENSCHUTZ</div>
+              <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>DATENSCHUTZ</div>
               <div style={{color:'#c0392b',fontSize:10,letterSpacing:2,marginBottom:20}}>Datenschutzerklärung gemäß DSGVO</div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>1. Verantwortlicher</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen. E-Mail: mfumulandu@gmail.com</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>2. Erhobene Daten</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>E-Mail, Name, Alter, Stadt, Gym, Kampfstil, Profilbild, Nachrichten, Swipes und Matches.</div></div>
@@ -5714,9 +5714,9 @@ function MainApp(){
       {showAGB&&(
         <div style={{position:'fixed',inset:0,background:'#f5f5f7',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
-            <button onClick={()=>setShowAGB(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>{t.back}</button>
+            <button onClick={()=>setShowAGB(false)} style={{background:'none',border:'none',color:'#c0392b',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
             <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #eee'}}>
-              <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>AGB</div>
+              <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#1a1a1a',letterSpacing:2,marginBottom:4}}>AGB</div>
               <div style={{color:'#c0392b',fontSize:10,letterSpacing:2,marginBottom:20}}>Allgemeine Geschäftsbedingungen</div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>1. Leistungsumfang</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Kampfsport-Profil, Matching, Chat, Gym-Suche und Ranglisten. Kein Anspruch auf dauerhaften Betrieb.</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#1a1a1a',fontSize:13,marginBottom:5,borderLeft:'3px solid #c0392b',paddingLeft:8}}>2. Nutzung</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Ab 18 Jahren. Beleidigungen oder illegale Inhalte führen zur Sperrung.</div></div>
@@ -5731,7 +5731,7 @@ function MainApp(){
       {showRankReminder&&!showFeatureTour&&rankIssuesOf(myProfile).length>0&&(
         <div style={{position:'fixed',inset:0,zIndex:450,background:'rgba(0,0,0,0.6)',display:'flex',alignItems:'center',justifyContent:'center',padding:20}} onClick={()=>setShowRankReminder(false)}>
           <div onClick={e=>e.stopPropagation()} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:16,padding:'22px 20px',maxWidth:360,width:'100%',textAlign:'center',border:'1px solid '+RED+'44'}}>
-            <div style={{fontSize:34,marginBottom:6}}>🏆</div>
+            <div style={{fontSize:34,marginBottom:6}}><Icon name='trophy' size={34}/></div>
             <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:2,marginBottom:8}}>{L('DEIN RANG FEHLT NOCH', 'YOUR RANK IS STILL MISSING', 'TON RANG MANQUE ENCORE', 'AÚN FALTA TU PUESTO')}</div>
             <div style={{color:'#888',fontSize:13,lineHeight:1.5,marginBottom:12}}>{L('Damit du in der Rangliste angezeigt wirst, fehlt noch etwas in deinem Profil:', 'To appear in the ranking, something is still missing in your profile:', 'Pour apparaître dans le classement, il manque encore quelque chose dans ton profil :', 'Para aparecer en el ranking, aún falta algo en tu perfil:')}</div>
             <div style={{textAlign:'left',marginBottom:16}}>
@@ -5744,7 +5744,7 @@ function MainApp(){
               setShowRankReminder(false);
               if(only){setTab('ranking');}
               else{setTab('stats');setEditProfile({});setEditMode(true);}
-            }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',marginBottom:8}}>{L('PROFIL VERVOLLSTÄNDIGEN', 'COMPLETE PROFILE', 'COMPLÉTER LE PROFIL', 'COMPLETAR PERFIL')}</button>
+            }} style={{width:'100%',padding:'12px',borderRadius:10,background:`${RED}`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',marginBottom:8}}>{L('PROFIL VERVOLLSTÄNDIGEN', 'COMPLETE PROFILE', 'COMPLÉTER LE PROFIL', 'COMPLETAR PERFIL')}</button>
             <button onClick={()=>setShowRankReminder(false)} style={{background:'none',border:'none',color:'#999',fontSize:12,cursor:'pointer'}}>{L('Später', 'Later', 'Plus tard', 'Más tarde')}</button>
           </div>
         </div>
@@ -5840,8 +5840,8 @@ function MainApp(){
                   style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid '+(darkMode?'#2a2a2a':'#e0e0e0'),background:darkMode?'#111':'#f5f5f7',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box',resize:'none'}}/>
               </div>
               <button onClick={editEventId?saveEventEdit:createEvent} disabled={creatingEvent}
-                style={{width:'100%',padding:'14px',borderRadius:12,background:creatingEvent?'#eee':`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:creatingEvent?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:creatingEvent?'not-allowed':'pointer',marginTop:4}}>
-                {creatingEvent?(editEventId?'SPEICHERT...':'ERSTELLT...'):(editEventId?L('ÄNDERUNGEN SPEICHERN 💾', 'SAVE CHANGES 💾', 'ENREGISTRER LES MODIFICATIONS 💾', 'GUARDAR CAMBIOS 💾'):'EVENT ERSTELLEN 🥊')}
+                style={{width:'100%',padding:'14px',borderRadius:12,background:creatingEvent?'#eee':`${RED}`,border:'none',color:creatingEvent?'#aaa':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:creatingEvent?'not-allowed':'pointer',marginTop:4}}>
+                {creatingEvent?(editEventId?'SPEICHERT...':'ERSTELLT...'):(editEventId?L('ÄNDERUNGEN SPEICHERN', 'SAVE CHANGES', 'ENREGISTRER LES MODIFICATIONS', 'GUARDAR CAMBIOS'):'EVENT ERSTELLEN')}
               </button>
             </div>
           </div>
@@ -5858,12 +5858,12 @@ function MainApp(){
               {allProfiles.filter(p=>p.id!==myProfile?.id&&!p.is_brand&&(!friendSearchQuery||(p.name||'').toLowerCase().includes(friendSearchQuery.toLowerCase()))).slice(0,30).map(p=>(
                 <div key={p.id} onClick={()=>{bringFriend(friendPickerEventId,p.id);setFriendPickerEventId(null);}}
                   style={{display:'flex',alignItems:'center',gap:10,padding:'9px 6px',cursor:'pointer',borderBottom:'1px solid '+(darkMode?'#1a1a1a':'#f5f5f5')}}>
-                  {p.avatar_url?<img loading="lazy" src={p.avatar_url} style={{width:36,height:36,borderRadius:'50%',objectFit:'cover'}} alt=''/>:<div style={{width:36,height:36,borderRadius:'50%',background:darkMode?'#2a2a2a':'#eee',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14}}>👤</div>}
+                  {p.avatar_url?<img loading="lazy" src={p.avatar_url} style={{width:36,height:36,borderRadius:'50%',objectFit:'cover'}} alt=''/>:<div style={{width:36,height:36,borderRadius:'50%',background:darkMode?'#2a2a2a':'#eee',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14}}><Icon name='user' size={14}/></div>}
                   <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:600}}>{p.name}</div>
                 </div>
               ))}
             </div>
-            <button onClick={()=>setFriendPickerEventId(null)} style={{width:'100%',padding:'12px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#333':'#ddd'),color:darkMode?'#999':'#666',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginTop:10}}>{L('Abbrechen', 'Cancel', 'Annuler', 'Cancelar')}</button>
+            <button onClick={()=>setFriendPickerEventId(null)} style={{width:'100%',padding:'12px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#333':'#ddd'),color:darkMode?'#999':'#666',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginTop:10}}>{L('Abbrechen', 'Cancel', 'Annuler', 'Cancelar')}</button>
           </div>
         </div>
       )}
@@ -5875,15 +5875,15 @@ function MainApp(){
       )}
       {matched&&(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',zIndex:100,gap:12}}>
-          <div className='rj' style={{color:RED,fontSize:12,letterSpacing:8}}>{L('⚡ NEUES MATCH', '⚡ NEW MATCH', '⚡ NOUVEAU MATCH', '⚡ NUEVO MATCH')}</div>
+          <div className='rj' style={{color:RED,fontSize:12,letterSpacing:8}}>{L('NEUES MATCH', 'NEW MATCH', 'NOUVEAU MATCH', 'NUEVO MATCH')}</div>
           <div className='rj' style={{fontSize:46,color:'#fff',letterSpacing:4,textAlign:'center',lineHeight:1,animation:'pulse 1.2s infinite'}}>IT'S A MATCH!</div>
           <div style={{fontSize:14,color:'rgba(255,255,255,0.6)',textAlign:'center'}}>{L('Ihr habt beide geswipt — jetzt chatten!', 'You both swiped — start chatting!', 'Vous avez tous les deux swipé — discutez maintenant !', '¡Los dos habéis hecho swipe — a chatear!')}</div>
           {matched.avatar_url?<img loading="lazy" src={matched.avatar_url} style={{width:140,height:140,borderRadius:'50%',objectFit:'cover',border:'3px solid '+RED}} alt=''/>:<div style={{fontSize:52}}>{matched.emoji||''}</div>}
           <div className='rj' style={{color:'#fff',fontSize:24,letterSpacing:2}}>{matched.name}</div>
           <div style={{color:matched.accent||RED,fontSize:12,fontWeight:700}}>{matched.style} · {matched.city}</div>
           <div style={{display:'flex',gap:10,marginTop:8}}>
-            <button onClick={()=>{setMatched(null);setTab('chat');}} style={{padding:'13px 28px',borderRadius:12,background:`linear-gradient(135deg,${RED},#e74c3c)`,color:'#fff',border:'none',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>{L('💬 JETZT CHATTEN', '💬 CHAT NOW', '💬 DISCUTER MAINTENANT', '💬 CHATEA AHORA')}</button>
-            <button onClick={()=>setMatched(null)} style={{padding:'13px 20px',borderRadius:12,background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.2)',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{t.weiterSwipen}</button>
+            <button onClick={()=>{setMatched(null);setTab('chat');}} style={{padding:'13px 28px',borderRadius:12,background:`${RED}`,color:'#fff',border:'none',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>{L('JETZT CHATTEN', 'CHAT NOW', 'DISCUTER MAINTENANT', 'CHATEA AHORA')}</button>
+            <button onClick={()=>setMatched(null)} style={{padding:'13px 20px',borderRadius:12,background:'rgba(255,255,255,0.1)',border:'1px solid rgba(255,255,255,0.2)',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{t.weiterSwipen}</button>
           </div>
         </div>
       )}

@@ -276,7 +276,7 @@ export default function AdminPanel({
               const StatCard=({icon,label,val})=>(
                 <div style={{background:cardBg,borderRadius:12,padding:'12px 10px',border:cardBorder,textAlign:'center'}}>
                   <div style={{fontSize:18}}>{icon}</div>
-                  <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,lineHeight:1.1}}>{val}</div>
+                  <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,lineHeight:1.1}}>{val}</div>
                   <div style={{color:subCol,fontSize:9,marginTop:2}}>{label}</div>
                 </div>
               );
@@ -302,7 +302,7 @@ export default function AdminPanel({
               return(
                 <div>
                   <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:16,letterSpacing:2,marginBottom:4}}>📈 ANALYTICS DASHBOARD</div>
-                  <button onClick={loadDashboard} disabled={dashLoading} style={{width:'100%',padding:'10px',borderRadius:8,background:dashLoading?'#888':RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:dashLoading?'default':'pointer',marginBottom:4}}>
+                  <button onClick={loadDashboard} disabled={dashLoading} style={{width:'100%',padding:'10px',borderRadius:8,background:dashLoading?'#888':RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:dashLoading?'default':'pointer',marginBottom:4}}>
                     {dashLoading?'⏳ LÄDT…':(dashData?'🔄 AKTUALISIEREN':'📊 DATEN LADEN')}
                   </button>
                   {dashData&&<div style={{color:subCol,fontSize:10,textAlign:'center',marginBottom:4}}>Stand: {new Date(dashData.loadedAt).toLocaleTimeString('de-DE')}</div>}
@@ -338,12 +338,12 @@ export default function AdminPanel({
                         return(
                           <div key={i} style={{padding:'7px 6px',borderBottom:i<Math.min(14,dashStats.equipRanking.length-1)?('1px solid '+(darkMode?'#242424':'#f2f2f2')):'none'}}>
                             <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
-                              <span style={{color:i<3?RED:subCol,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,width:20,flexShrink:0}}>{i+1}</span>
+                              <span style={{color:i<3?RED:subCol,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,width:20,flexShrink:0}}>{i+1}</span>
                               <div style={{flex:1,minWidth:0}}>
                                 <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.brand} {e.product}</div>
                                 {e.category&&<div style={{color:subCol,fontSize:10}}>{e.category}{e.featured?' · ⭐ Featured':''}</div>}
                               </div>
-                              <span style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,flexShrink:0}}>{e.clicks}</span>
+                              <span style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,flexShrink:0}}>{e.clicks}</span>
                             </div>
                             <div style={{height:5,borderRadius:3,background:darkMode?'#242424':'#f0f0f0',overflow:'hidden'}}>
                               <div style={{height:'100%',width:Math.round((e.clicks/max)*100)+'%',background:RED,borderRadius:3}}/>
@@ -365,7 +365,7 @@ export default function AdminPanel({
                         <div key={e.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px',borderBottom:i<9?('1px solid '+(darkMode?'#242424':'#f2f2f2')):'none'}}>
                           <div style={{flex:1,minWidth:0,color:darkMode?'#fff':'#1a1a1a',fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.title||'(ohne Titel)'}</div>
                           <div style={{color:subCol,fontSize:11}}>{e.paidCount}× · {e.price}€</div>
-                          <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15}}>{e.revenue.toFixed(0)}€</div>
+                          <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15}}>{e.revenue.toFixed(0)}€</div>
                         </div>
                       ))}
                     </div>
@@ -396,8 +396,8 @@ export default function AdminPanel({
               <div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:8}}>🏋️ GYM MANAGER</div>
                 <div style={{display:'flex',gap:8,marginBottom:8}}>
-                  <button style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>setAdminTab('addgym')}>➕ NEUES GYM</button>
-                  <button style={{flex:1,padding:'10px',borderRadius:8,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#1a1a1a',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>loadDbGyms(session)}>🔄 NEU LADEN</button>
+                  <button style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>setAdminTab('addgym')}>➕ NEUES GYM</button>
+                  <button style={{flex:1,padding:'10px',borderRadius:8,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#1a1a1a',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>loadDbGyms(session)}>🔄 NEU LADEN</button>
                 </div>
 
                 {/* DUPLIKATE ERKENNEN */}
@@ -436,7 +436,7 @@ export default function AdminPanel({
                             showMsg(fehler.length===0
                               ? '✅ '+ok+' Duplikate geloescht'
                               : '⚠️ '+ok+' geloescht, '+fehler.length+' fehlgeschlagen: '+fehler.slice(0,3).join(', '));
-                          }} style={{width:'100%',marginBottom:10,padding:'9px',borderRadius:8,background:dupeCleanRunning?'#555':'#e74c3c',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:dupeCleanRunning?'default':'pointer'}}>
+                          }} style={{width:'100%',marginBottom:10,padding:'9px',borderRadius:8,background:dupeCleanRunning?'#555':'#e74c3c',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:dupeCleanRunning?'default':'pointer'}}>
                             {dupeCleanRunning?'⏳ LÖSCHE…':'🧹 ALLE '+zuLoeschen.length+' DUPLIKATE LÖSCHEN'}
                           </button>
                         );
@@ -673,7 +673,7 @@ export default function AdminPanel({
                       setAdminTab('gyms');
                     }catch(e){showMsg('Fehler: '+e.message);}
                     setAdminSaving(false);
-                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
+                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
                 </div>
               </div>
             )}
@@ -684,7 +684,7 @@ export default function AdminPanel({
               <div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:4}}>🔑 GYM-VERIFIZIERUNGSCODES</div>
                 <div style={{color:darkMode?'#aaa':'#888',fontSize:12,marginBottom:12,lineHeight:1.5}}>Diese Codes gibst du persönlich an die Gyms weiter (z.B. an der Rezeption). Nutzer geben den Code in der App ein, um sich als Mitglied zu verifizieren.</div>
-                <button style={{width:'100%',marginBottom:14,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}} onClick={async()=>{
+                <button style={{width:'100%',marginBottom:14,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}} onClick={async()=>{
                   setGymCodesLoading(true);
                   try{
                     const r=await fetch(SUPA_URL+'/rest/v1/rpc/admin_list_gym_codes',{
@@ -743,7 +743,7 @@ export default function AdminPanel({
                           <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>{g.gym_name}</div>
                           <div style={{color:darkMode?'#888':'#999',fontSize:11}}>{g.gym_city}</div>
                         </div>
-                        <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,color:RED,background:darkMode?'#2a1515':'#fdf0ef',padding:'6px 10px',borderRadius:6}}>{g.gym_code}</div>
+                        <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,color:RED,background:darkMode?'#2a1515':'#fdf0ef',padding:'6px 10px',borderRadius:6}}>{g.gym_code}</div>
                       </div>
                     ))}
                   </div>
@@ -782,7 +782,7 @@ export default function AdminPanel({
                       showMsg('Fehler: '+err);
                     }
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
               </div>
             )}
 
@@ -804,22 +804,22 @@ export default function AdminPanel({
                     <>
                     <div style={{display:'flex',gap:8,marginBottom:12}}>
                       <div style={{flex:1,background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
-                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{gesamtAngemeldet}</div>
+                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{gesamtAngemeldet}</div>
                         <div style={{color:'#888',fontSize:9}}>ANMELDUNGEN GESAMT</div>
                       </div>
                       <div style={{flex:1,background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
-                        <div style={{color:'#27ae60',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{gesamtUmsatz.toFixed(2)}€</div>
+                        <div style={{color:'#27ae60',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{gesamtUmsatz.toFixed(2)}€</div>
                         <div style={{color:'#888',fontSize:9}}>EINGENOMMEN</div>
                       </div>
                       {offeneZahlungen>0&&(
                         <div onClick={()=>setPayListView(payListView==='offen'?null:'offen')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1515':'#fdf0ef',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='offen'?'#e74c3c':'#e74c3c33'),textAlign:'center'}}>
-                          <div style={{color:'#e74c3c',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{offeneZahlungen}</div>
+                          <div style={{color:'#e74c3c',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{offeneZahlungen}</div>
                           <div style={{color:'#888',fontSize:9}}>OFFEN {payListView==='offen'?'▲':'▼'}</div>
                         </div>
                       )}
                       {wartendAufFreund>0&&(
                         <div onClick={()=>setPayListView(payListView==='warten'?null:'warten')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1f10':'#fff8e8',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='warten'?'#d4a017':'#d4a01733'),textAlign:'center'}}>
-                          <div style={{color:'#d4a017',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{wartendAufFreund}</div>
+                          <div style={{color:'#d4a017',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{wartendAufFreund}</div>
                           <div style={{color:'#888',fontSize:9}}>WARTEN AUF FREUND {payListView==='warten'?'▲':'▼'}</div>
                         </div>
                       )}
@@ -851,7 +851,7 @@ export default function AdminPanel({
                     </>
                   );
                 })()}
-                <button onClick={()=>loadEvents(session)} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>🔄 EVENTS LADEN</button>
+                <button onClick={()=>loadEvents(session)} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>🔄 EVENTS LADEN</button>
                 {events.length===0?(
                   <div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noEvents}</div>
                 ):(
@@ -964,7 +964,7 @@ export default function AdminPanel({
                   // sich gegenseitig ueberschreiben wuerden, bevor man sie
                   // lesen kann) und laenger stehen lassen.
                   showMsg('🔧 '+log.join(' → '));
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>{adminUsersLoaded?'🔄 AKTUALISIEREN':'USER LADEN'}</button>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>{adminUsersLoaded?'🔄 AKTUALISIEREN':'USER LADEN'}</button>
                 {adminUsersLoaded&&(
                   <input
                     type='text'
@@ -1088,7 +1088,7 @@ export default function AdminPanel({
                     if(Array.isArray(data)){setAdminReports(data);showMsg('✅ '+data.length+' Meldung(en) geladen');}
                     else{setAdminReports([]);showMsg('❌ Fehler: '+((data&&data.error)||'unerwartete Antwort'));}
                   }catch(e){setAdminReports([]);showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>MELDUNGEN LADEN</button>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>MELDUNGEN LADEN</button>
                 {adminReports.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noReports}</div>}
                 {adminReports.map((r,i)=>(
                   <div key={r.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',border:'1px solid #e74c3c44',marginBottom:8}}>
@@ -1127,7 +1127,7 @@ export default function AdminPanel({
                       if(r.ok&&r.data&&Array.isArray(r.data.items)){setPhotoItems(r.data.items);setPhotoInfo(r.data.items.length+' offene Fälle'+(r.data.moderation?'':' · Inhaltsprüfung noch nicht eingerichtet (nur Duplikate)')+(r.data.enforce?'':' · Probephase: es wird nur markiert, nichts ausgeblendet'));}
                       else{setPhotoItems([]);setPhotoInfo('❌ '+((r.data&&r.data.error)||('Fehler '+r.status)));}
                     }catch(e){setPhotoItems([]);setPhotoInfo('❌ '+e.message);}
-                  }} style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>FÄLLE LADEN</button>
+                  }} style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>FÄLLE LADEN</button>
                   <button disabled={photoBusy} onClick={async()=>{
                     if(photoBusy)return;
                     setPhotoBusy(true);setPhotoInfo('Prüfung läuft …');
@@ -1142,7 +1142,7 @@ export default function AdminPanel({
                       }
                     }catch(e){setPhotoInfo('❌ '+e.message);}
                     setPhotoBusy(false);
-                  }} style={{flex:1,padding:'10px',borderRadius:8,background:photoBusy?'#888':(darkMode?'#2a2a2a':'#333'),border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:photoBusy?'not-allowed':'pointer'}}>{photoBusy?'PRÜFT …':'BESTAND PRÜFEN'}</button>
+                  }} style={{flex:1,padding:'10px',borderRadius:8,background:photoBusy?'#888':(darkMode?'#2a2a2a':'#333'),border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:photoBusy?'not-allowed':'pointer'}}>{photoBusy?'PRÜFT …':'BESTAND PRÜFEN'}</button>
                 </div>
                 {photoInfo&&<div style={{color:darkMode?'#ccc':'#555',fontSize:12,marginBottom:12}}>{photoInfo}</div>}
                 {photoItems.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>Keine offenen Fälle</div>}
@@ -1197,7 +1197,7 @@ export default function AdminPanel({
                     if(Array.isArray(data)){setAdminRecords(data);showMsg('✅ '+data.length+' Antrag/Anträge geladen');}
                     else{setAdminRecords([]);showMsg('❌ Fehler: '+((data&&data.error)||'unerwartete Antwort'));}
                   }catch(e){setAdminRecords([]);showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>ANTRÄGE LADEN</button>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>ANTRÄGE LADEN</button>
                 {adminRecords.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noRequests}</div>}
                 {adminRecords.map((u,i)=>(
                   <div key={u.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',border:'1px solid #d4a01744',marginBottom:8}}>
@@ -1237,7 +1237,7 @@ export default function AdminPanel({
                     if(Array.isArray(data))setAdminFeedback(data);
                     else setAdminFeedback([]);
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>
                   🔄 FEEDBACK LADEN
                 </button>
                 {/* Filter Tabs */}
@@ -1361,7 +1361,7 @@ export default function AdminPanel({
                         showMsg('Fehler: '+JSON.stringify(data).slice(0,100));
                       }
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>
+                  }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>
                     ➕ PRODUKT SPEICHERN
                   </button>
                 </div>
@@ -1547,7 +1547,7 @@ export default function AdminPanel({
                       else showMsg('Antwort: '+JSON.stringify(pd).slice(0,120));
                     }catch(e){showMsg('Fehler: '+e.message);}
                     setAdminSaving(false);
-                  }} disabled={adminSaving} style={{width:'100%',padding:'11px',borderRadius:8,background:adminSaving?'#888':RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:adminSaving?'default':'pointer'}}>⭐ BEWERTUNGS-PUSH SENDEN</button>
+                  }} disabled={adminSaving} style={{width:'100%',padding:'11px',borderRadius:8,background:adminSaving?'#888':RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:adminSaving?'default':'pointer'}}>⭐ BEWERTUNGS-PUSH SENDEN</button>
                 </div>
                 <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>📢 NACHRICHT AN ALLE</div>
                 <div style={{color:'#aaa',fontSize:11,marginBottom:12,lineHeight:1.6}}>Sende eine Systemnachricht die alle User beim nächsten Öffnen der App sehen.</div>
@@ -1623,7 +1623,7 @@ export default function AdminPanel({
                     setAdminBroadcast('');
                   }catch(e){showMsg('Fehler: '+e.message);}
                   setAdminSaving(false);
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#aaa':`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#aaa':`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
 
                 <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
                   <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:6}}>✉️ BESTÄTIGUNGS-MAILS ERNEUT SENDEN</div>
@@ -1674,7 +1674,7 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+unconfirmed.length+' gesendet.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#2980b9',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>✉️ BESTÄTIGUNGSLINK ERNEUT SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#2980b9',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>✉️ BESTÄTIGUNGSLINK ERNEUT SENDEN</button>
                 </div>
 
                 <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
@@ -1732,7 +1732,7 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+incomplete.length+' Erinnerungs-Mails.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#8e44ad',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>📋 ERINNERUNG SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#8e44ad',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>📋 ERINNERUNG SENDEN</button>
                 </div>
 
                 <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
@@ -1786,7 +1786,7 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+confirmedUsers.length+' Equipment-Mails versendet.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'linear-gradient(135deg,#c0392b,#e74c3c)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🛍️ EQUIPMENT-MAIL AN ALLE SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'linear-gradient(135deg,#c0392b,#e74c3c)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🛍️ EQUIPMENT-MAIL AN ALLE SENDEN</button>
                 </div>
 
                 <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
@@ -1814,7 +1814,7 @@ export default function AdminPanel({
                       }
                       showMsg('✅ Fertig! '+totalProcessed+' Fotos komprimiert'+(totalFailed>0?', '+totalFailed+' übersprungen (fehlerhaft)':''));
                     }catch(e){showMsg('❌ Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#16a085',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🖼️ FOTOS JETZT KOMPRIMIEREN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#16a085',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🖼️ FOTOS JETZT KOMPRIMIEREN</button>
                 </div>
               </div>
             )}
@@ -1852,7 +1852,7 @@ export default function AdminPanel({
                     setScanResult({cities:Object.entries(newCities).sort((a,b)=>b[1]-a[1]),gyms:Object.entries(newGyms).sort((a,b)=>b[1].count-a[1].count)});
                     showMsg('Scan abgeschlossen!');
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:16}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:16}}>
                   🔍 JETZT SCANNEN
                 </button>
                 {scanResult&&(
@@ -1951,7 +1951,7 @@ export default function AdminPanel({
                     if(Array.isArray(msgData))setAdminChatMsgs(msgData);
                     setAdminMatchStatsLoaded(true);
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
                   🔄 STATS AKTUALISIEREN
                 </button>
                 {adminMatchStatsLoaded&&(()=>{
@@ -1981,7 +1981,7 @@ export default function AdminPanel({
                         ].map(([icon,label,val])=>(
                           <div key={label} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'12px 10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
                             <div style={{fontSize:18}}>{icon}</div>
-                            <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,lineHeight:1}}>{val}</div>
+                            <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,lineHeight:1}}>{val}</div>
                             <div style={{color:darkMode?'#aaa':'#888',fontSize:9,marginTop:2}}>{label}</div>
                           </div>
                         ))}
@@ -2004,7 +2004,7 @@ export default function AdminPanel({
                       ].map(([icon,label,val])=>(
                         <div key={label} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px 12px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
                           <div style={{fontSize:22}}>{icon}</div>
-                          <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:28,lineHeight:1}}>{val}</div>
+                          <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:28,lineHeight:1}}>{val}</div>
                           <div style={{color:darkMode?'#aaa':'#888',fontSize:10,marginTop:2}}>{label}</div>
                         </div>
                       ))}

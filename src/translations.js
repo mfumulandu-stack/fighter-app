@@ -74,7 +74,7 @@
       points:'Pkt', winRate:'SIEGRATE', fights:'Kämpfe gesamt',
       rankFormula:'SIEG +3 · UNENTSCH +1 · NIEDERLAGE -2',
       // Gyms
-      findGyms:'GYMS FINDEN', cities:'🏙️ Städte', topGyms:'🏆 TOP GYMS',
+      findGyms:'GYMS FINDEN', cities:'Städte', topGyms:'TOP GYMS',
       gymRanking:'🏆 GYM RANKING', sortedByRatings:'Nach Bewertungen sortiert',
       rateThisGym:'BEWERTE DIESES GYM', notRatedYet:'Noch nicht bewertet · ',
       firstToRate:'Sei der Erste!', myRating:'Deine Bewertung:', star:'Stern', stars:'Sterne',
@@ -188,7 +188,7 @@
       points:'Pts', winRate:'WIN RATE', fights:'fights total',
       rankFormula:'WIN +3 · DRAW +1 · LOSS -2',
       // Gyms
-      findGyms:'FIND GYMS', cities:'🏙️ Cities', topGyms:'🏆 TOP GYMS',
+      findGyms:'FIND GYMS', cities:'Cities', topGyms:'TOP GYMS',
       gymRanking:'🏆 GYM RANKING', sortedByRatings:'Sorted by ratings',
       rateThisGym:'RATE THIS GYM', notRatedYet:'Not rated yet · ',
       firstToRate:'Be the first!', myRating:'Your rating:', star:'star', stars:'stars',
@@ -303,7 +303,7 @@
       points:'Pts', winRate:'TAUX VICTOIRE', fights:'combats au total',
       rankFormula:'VICTOIRE +3 · NUL +1 · DÉFAITE -2',
       // Gyms
-      findGyms:'TROUVER DES SALLES', cities:'🏙️ Villes', topGyms:'🏆 TOP SALLES',
+      findGyms:'TROUVER DES SALLES', cities:'Villes', topGyms:'TOP SALLES',
       gymRanking:'🏆 CLASSEMENT SALLES', sortedByRatings:'Trié par notes',
       rateThisGym:'NOTER CETTE SALLE', notRatedYet:'Pas encore noté · ',
       firstToRate:'Soyez le premier!', myRating:'Votre note:', star:'étoile', stars:'étoiles',
@@ -413,7 +413,7 @@
       points:'Pts', winRate:'% VICTORIAS', fights:'Combates totales',
       rankFormula:'VICTORIA +3 · EMPATE +1 · DERROTA -2',
       // Gyms
-      findGyms:'BUSCAR GIMNASIOS', cities:'🏙️ Ciudades', topGyms:'🏆 MEJORES GIMNASIOS',
+      findGyms:'BUSCAR GIMNASIOS', cities:'Ciudades', topGyms:'MEJORES GIMNASIOS',
       gymRanking:'🏆 RANKING DE GIMNASIOS', sortedByRatings:'Ordenado por valoraciones',
       rateThisGym:'VALORA ESTE GIMNASIO', notRatedYet:'Aun sin valorar · ',
       firstToRate:'Se el primero!', myRating:'Tu valoracion:', star:'Estrella', stars:'Estrellas',

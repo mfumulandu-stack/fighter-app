@@ -235,7 +235,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
               :<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:90}}>🥊</div>}
             <div style={{position:'absolute',inset:0,background:'linear-gradient(to bottom,rgba(0,0,0,0.15) 0%,rgba(0,0,0,0.8) 100%)'}}/>
             <button onClick={()=>setShowProfilePanel(false)}
-              style={{position:'absolute',top:'calc(14px + env(safe-area-inset-top))',left:14,background:'rgba(0,0,0,0.5)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'5px 12px',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>
+              style={{position:'absolute',top:'calc(14px + env(safe-area-inset-top))',left:14,background:'rgba(0,0,0,0.5)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'5px 12px',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>
               ← Chat
             </button>
             <div style={{position:'absolute',bottom:16,left:16,right:16}}>
@@ -285,7 +285,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
             <div style={{background:'#fff',borderRadius:11,padding:'13px',border:'1px solid #eee',marginBottom:10,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
               <div style={{display:'flex',justifyContent:'space-between',marginBottom:7}}>
                 <div style={{color:'#888',fontSize:11,fontWeight:600}}>SIEGRATE</div>
-                <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15}}>{winRate}%</div>
+                <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15}}>{winRate}%</div>
               </div>
               <div style={{height:6,background:'#f0f0f0',borderRadius:3}}>
                 <div style={{height:'100%',width:winRate+'%',background:'linear-gradient(90deg,#27ae60,#2ecc71)',borderRadius:3,transition:'width 0.6s ease'}}/>
@@ -318,7 +318,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
 
             {/* Zurück zum Chat Button */}
             <button onClick={()=>setShowProfilePanel(false)}
-              style={{width:'100%',padding:'13px',borderRadius:10,background:`linear-gradient(135deg,${accent},${accent}cc)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:'pointer'}}>
+              style={{width:'100%',padding:'13px',borderRadius:10,background:`linear-gradient(135deg,${accent},${accent}cc)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:'pointer'}}>
               💬 ZURÜCK ZUM CHAT
             </button>
           </div>
@@ -329,7 +329,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
       {showFightRequest&&(
         <div style={{position:'absolute',inset:0,zIndex:11,background:'#f5f5f7',overflowY:'auto',display:'flex',flexDirection:'column'}}>
           <div style={{background:'linear-gradient(135deg,#1a1a1a,#c0392b)',padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',flexShrink:0,display:'flex',alignItems:'center',gap:10}}>
-            <button onClick={()=>setShowFightRequest(false)} style={{background:'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'5px 12px',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>←</button>
+            <button onClick={()=>setShowFightRequest(false)} style={{background:'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'5px 12px',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
             <div className='rj' style={{color:'#fff',fontSize:20,letterSpacing:2,flex:1}}>{t.fightRequest}</div>
             <div style={{fontSize:22}}>⚔️</div>
           </div>
@@ -352,17 +352,17 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee'}}>
               <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.date}</div>
               <input type='date' value={fightDate} onChange={e=>setFightDate(e.target.value)}
-                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#1a1a1a',fontFamily:'DM Sans,sans-serif'}}/>
+                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#1a1a1a',fontFamily:'Inter,sans-serif'}}/>
             </div>
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee'}}>
               <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.placeGym}</div>
               <input type='text' value={fightLocation} onChange={e=>setFightLocation(e.target.value)} placeholder={t.placePlaceholder}
-                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#1a1a1a',fontFamily:'DM Sans,sans-serif'}}/>
+                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#1a1a1a',fontFamily:'Inter,sans-serif'}}/>
             </div>
             {fightSent?(
               <div style={{background:'#f0faf0',border:'1px solid #27ae6044',borderRadius:12,padding:'16px',textAlign:'center'}}>
                 <div style={{fontSize:32,marginBottom:6}}>✅</div>
-                <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18}}>{t.fightSent}</div>
+                <div style={{color:'#27ae60',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18}}>{t.fightSent}</div>
                 <div style={{color:'#888',fontSize:12,marginTop:4}}>Warte auf Antwort von {other?.name}</div>
               </div>
             ):(
@@ -387,7 +387,7 @@ Bist du dabei?`;
                   setTimeout(()=>{setShowFightRequest(false);setFightSent(false);},2000);
                 }catch{}
               }} disabled={!fightDate||!fightLocation}
-                style={{width:'100%',padding:'14px',borderRadius:10,background:fightDate&&fightLocation?'linear-gradient(135deg,#c0392b,#e74c3c)':'#eee',border:'none',color:fightDate&&fightLocation?'#fff':'#aaa',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:fightDate&&fightLocation?'pointer':'not-allowed'}}>
+                style={{width:'100%',padding:'14px',borderRadius:10,background:fightDate&&fightLocation?'linear-gradient(135deg,#c0392b,#e74c3c)':'#eee',border:'none',color:fightDate&&fightLocation?'#fff':'#aaa',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:fightDate&&fightLocation?'pointer':'not-allowed'}}>
                 ⚔️ FIGHT REQUEST SENDEN
               </button>
             )}
@@ -397,7 +397,7 @@ Bist du dabei?`;
 
       {/* CHAT HEADER — klickbar für Profil */}
       <div onClick={()=>setShowProfilePanel(true)} style={{display:'flex',alignItems:'center',gap:11,padding:'calc(10px + env(safe-area-inset-top)) 14px 10px',background:'#fff',borderBottom:'1px solid #eee',boxShadow:'0 1px 4px rgba(0,0,0,0.06)',cursor:'pointer',userSelect:'none'}}>
-        <button onClick={e=>{e.stopPropagation();onClose();}} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',padding:'0 4px 0 0',fontFamily:'Rajdhani,sans-serif',fontWeight:700,flexShrink:0}}>←</button>
+        <button onClick={e=>{e.stopPropagation();onClose();}} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',padding:'0 4px 0 0',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,flexShrink:0}}>←</button>
         <div style={{position:'relative',flexShrink:0}}>
           {other?.avatar_url
             ?<img loading="lazy" src={other.avatar_url} style={{width:42,height:42,borderRadius:'50%',objectFit:'cover',border:'2px solid '+accent}} alt=''/>
@@ -478,7 +478,7 @@ Bis dann! 🥊`;
                               })
                             });
                           }catch(e){console.error('fight_history',e);}
-                        }} style={{flex:1,padding:'9px',borderRadius:9,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                        }} style={{flex:1,padding:'9px',borderRadius:9,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                           ✅ ANNEHMEN
                         </button>
                         <button onClick={async()=>{
@@ -486,10 +486,10 @@ Bis dann! 🥊`;
 
 Leider kann ich diesen Termin nicht wahrnehmen.`;
                           await fetch(SUPA_URL+'/rest/v1/messages',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+token,Prefer:'return=minimal'},body:JSON.stringify({match_id:match.id,sender_id:myProfileId,content:reply})});
-                        }} style={{flex:1,padding:'9px',borderRadius:9,background:'#fff',border:'1px solid #e74c3c',color:'#e74c3c',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                        }} style={{flex:1,padding:'9px',borderRadius:9,background:'#fff',border:'1px solid #e74c3c',color:'#e74c3c',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                           ❌ ABLEHNEN
                         </button>
-                        <button onClick={()=>{setShowFightRequest(true);}} style={{flex:1,padding:'9px',borderRadius:9,background:'#fff',border:'1px solid #2980b9',color:'#2980b9',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                        <button onClick={()=>{setShowFightRequest(true);}} style={{flex:1,padding:'9px',borderRadius:9,background:'#fff',border:'1px solid #2980b9',color:'#2980b9',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12,cursor:'pointer'}}>
                           🔄 GEGEN-TERMIN
                         </button>
                       </div>
@@ -568,7 +568,7 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
         <div ref={endRef}/>
       </div>
       <div style={{padding:'6px 12px 0',background:'#fff',borderTop:'1px solid #eee'}}> 
-        <button onClick={()=>setShowFightRequest(true)} style={{width:'100%',padding:'7px',borderRadius:8,background:'linear-gradient(135deg,#1a1a1a,#c0392b)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1.5,cursor:'pointer',marginBottom:6}}>
+        <button onClick={()=>setShowFightRequest(true)} style={{width:'100%',padding:'7px',borderRadius:8,background:'linear-gradient(135deg,#1a1a1a,#c0392b)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1.5,cursor:'pointer',marginBottom:6}}>
           ⚔️ FIGHT REQUEST SENDEN
         </button>
       </div>
