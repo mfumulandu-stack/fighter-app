@@ -17,7 +17,7 @@ import { css } from './styles';
 import { Inp } from './uiHelpers';
 /* AUTH-ROADWORK */
 
-function AuthScreen({ onSession, appLang }) {
+function AuthScreen({ onSession, appLang, onGuest, initialMode }) {
   const T_AUTH = {
     DE: {login:'Einloggen',register:'Registrieren',loginBtn:'LOGIN',registerBtn:'REGISTRIEREN',forgotPw:'Passwort vergessen?',sendLink:'LINK SENDEN',cancel:'Abbrechen',pwReset:'PASSWORT RESET',pwResetSub:'Wir senden dir einen Reset-Link per E-Mail.'},
     EN: {login:'Log in',register:'Register',loginBtn:'LOGIN',registerBtn:'REGISTER',forgotPw:'Forgot password?',sendLink:'SEND LINK',cancel:'Cancel',pwReset:'PASSWORD RESET',pwResetSub:'We will send you a reset link by email.'},
@@ -26,7 +26,7 @@ function AuthScreen({ onSession, appLang }) {
   };
   const t = T_AUTH[appLang]||T_AUTH.DE;
   const L = makeL(appLang);
-  const [mode,setMode]=useState('login');
+  const [mode,setMode]=useState(initialMode==='register'?'register':'login');
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [loading,setLoading]=useState(false);
@@ -297,6 +297,11 @@ function AuthScreen({ onSession, appLang }) {
           {mode==='login'&&<div onClick={()=>{setShowForgot(true);setErr('');setInfo('');}} style={{textAlign:'center',marginTop:8,color:'var(--fx-muted)',fontSize:13,cursor:'pointer',textDecoration:'underline',padding:'8px 0'}}>{t.forgotPw}</div>}
           {mode==='login'&&<div onClick={()=>{setShowOtp(true);setOtpStep('email');setOtpCode('');setErr('');setInfo('');}} style={{textAlign:'center',marginTop:4,color:'var(--fx-text)',fontSize:13,cursor:'pointer',fontWeight:700,padding:'10px 0'}}>{L('Stattdessen mit Code einloggen','Log in with a code instead','Se connecter avec un code','Iniciar sesión con un código')}</div>}
         </div>
+        {onGuest&&(
+          <button onClick={onGuest} style={{width:'100%',marginTop:14,minHeight:48,padding:'12px',borderRadius:12,background:'transparent',border:'1px solid var(--fx-border)',color:'var(--fx-text)',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
+            {L('Als Gast umsehen','Browse as guest','Visiter en invité','Explorar como invitado')}
+          </button>
+        )}
       </div>
       {showForgot&&(
         <div style={{position:'fixed',inset:0,background:'rgba(8,15,25,0.72)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:500,padding:'20px'}}>

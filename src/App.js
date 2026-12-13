@@ -19,6 +19,7 @@ import AdminPanel from './AdminPanel';
 import UserGlobe from './UserGlobe';
 import { css } from './styles';
 import AuthScreen from './AuthScreen';
+import GuestPreview from './GuestPreview';
 import { Lbl, Inp, Tag, Btn } from './uiHelpers';
 import { profileProgressOf, shareLink, inviteUrl } from './growth';
 import { isUuid, inviteCodeOf, cleanInviteCode, inviteCodeFilter } from './inviteCode';
@@ -117,6 +118,9 @@ export default function App(){
 }
 function MainApp(){
   const [session,setSession]=useState(null);
+  // Gastmodus (nur Ansehen, kein Konto, nicht gespeichert)
+  const [guestMode,setGuestMode]=useState(false);
+  const [authStartMode,setAuthStartMode]=useState('login');
   const [authReady,setAuthReady]=useState(false);
   // Sicherheitsnetz: Egal was beim Start schiefgehen sollte (unerwarteter
   // Fehler, haengender Netzwerk-Aufruf ohne Timeout) - die App bleibt nie
@@ -3166,7 +3170,8 @@ function MainApp(){
     </div>
   );
 
-  if(!session)return <AuthScreen onSession={handleSession} appLang={appLang}/>;
+  if(!session&&guestMode)return <GuestPreview appLang={appLang} onRegister={()=>{setAuthStartMode('register');setGuestMode(false);}} onLogin={()=>{setAuthStartMode('login');setGuestMode(false);}}/>;
+  if(!session)return <AuthScreen key={authStartMode} initialMode={authStartMode} onGuest={()=>setGuestMode(true)} onSession={(s)=>{setGuestMode(false);handleSession(s);}} appLang={appLang}/>;
   // Marken-Konten sehen die App komplett normal (Swipe, Rangliste, Gyms,
   // Chat) - nur echte Matches/Swipes werden fuer sie nie gespeichert (siehe
   // doSwipe). Keine eigene eingeschraenkte Ansicht mehr noetig.
