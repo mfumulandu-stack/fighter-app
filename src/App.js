@@ -35,7 +35,8 @@ import SwipeableChatRow from './SwipeableChatRow';
 import ErrorBoundary from './ErrorBoundary';
 import ImgPositionEditor from './ImgPositionEditor';
 import PhotoCropEditor from './PhotoCropEditor';
-import { sortEventsForApp } from './eventOrder';
+import { sortEventsForApp, isEventOver } from './eventOrder';
+/* EVENT-EXPIRED */
 import { rankCompare } from './rankOrder';
 import CityPicker from './CityPicker';
 import { loadCityIndex, nearestCity, exactCity } from './cityIndex';
@@ -1497,6 +1498,8 @@ function MainApp(){
   // Mitgliedschaft, die fuer alle Trainings desselben Erstellers gilt.
   async function joinEventMonthly(eventId){
     if(!session||!myProfile)return;
+    // Abgelaufene Events: keine Anmeldung mehr (auch nicht ueber alte Links/Buttons)
+    {const evX=events.find(e=>String(e.id)===String(eventId));if(evX&&isEventOver(evX)){showMsg(L('Dieses Event ist abgelaufen - Anmeldung nicht mehr möglich', 'This event has ended - sign-up is closed', 'Cet événement est terminé - inscription fermée', 'Este evento ha terminado - inscripción cerrada'));return;}}
     try{
       showMsg(L('Zahlungsseite wird geöffnet...', 'Opening payment page...', 'Ouverture de la page de paiement...', 'Abriendo la página de pago...'));
       const token=await getFreshToken();
@@ -1513,6 +1516,8 @@ function MainApp(){
 
   async function joinEvent(eventId,price){
     if(!session||!myProfile)return;
+    // Abgelaufene Events: keine Anmeldung mehr (auch nicht ueber alte Links/Buttons)
+    {const evX=events.find(e=>String(e.id)===String(eventId));if(evX&&isEventOver(evX)){showMsg(L('Dieses Event ist abgelaufen - Anmeldung nicht mehr möglich', 'This event has ended - sign-up is closed', 'Cet événement est terminé - inscription fermée', 'Este evento ha terminado - inscripción cerrada'));return;}}
     // Bezahltes Event: zur sicheren Stripe-Zahlungsseite weiterleiten,
     // statt direkt anzumelden - die Anmeldung passiert erst automatisch
     // NACH erfolgreicher Zahlung (ueber den stripe-webhook im Hintergrund).
@@ -5301,9 +5306,9 @@ function MainApp(){
                   const isOwner=ev.creator_id===myProfile?.id;
                   const typeColors={'Sparring':RED,'Community Training':'#36966B','Wettkampf':'#D4AF37','Open Mat':'#345C85','Seminar':'#345C85'};
                   const color=typeColors[ev.event_type]||RED;
-                  const isPast=ev.event_date&&new Date(ev.event_date)<new Date(new Date().toDateString());
+                  const isPast=isEventOver(ev);
                   return(
-                    <div key={ev.id} id={'event-'+ev.id} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,border:'1px solid '+(isPast?(darkMode?'#29394B':'#D5DCE5'):(isJoined?color+'44':(darkMode?'#29394B':'#D5DCE5'))),overflow:'hidden',opacity:isPast?0.6:1,boxShadow:isJoined&&!isPast?'0 2px 12px '+color+'22':'none',outline:String(focusEventId)===String(ev.id)?'2px solid #D4AF37':'none',outlineOffset:2}}>
+                    <div key={ev.id} id={'event-'+ev.id} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,border:'1px solid '+(isPast?(darkMode?'#29394B':'#D5DCE5'):(isJoined?color+'44':(darkMode?'#29394B':'#D5DCE5'))),overflow:'hidden',opacity:isPast?0.55:1,filter:isPast?'grayscale(1)':'none',boxShadow:isJoined&&!isPast?'0 2px 12px '+color+'22':'none',outline:String(focusEventId)===String(ev.id)?'2px solid #D4AF37':'none',outlineOffset:2}}>
                       <div style={{height:3,background:isPast?'#647184':color}}/>
                       <div style={{padding:'13px 14px'}}>
                         {/* TYPE + DATE */}
@@ -5311,7 +5316,7 @@ function MainApp(){
                           <div style={{display:'flex',gap:6,alignItems:'center',flexWrap:'wrap'}}>
                             <div style={{background:color+'18',border:'1px solid '+color+'44',borderRadius:20,padding:'2px 9px',color:color,fontSize:10,fontWeight:700}}>{ev.event_type}</div>
                             {isJoined&&!isPast&&<div style={{background:'#27ae6018',border:'1px solid #27ae6044',borderRadius:20,padding:'2px 9px',color:'#36966B',fontSize:10,fontWeight:700}}>{L('✓ Angemeldet', '✓ Registered', '✓ Inscrit', '✓ Inscrito')}</div>}
-                            {isPast&&<div style={{background:'#88888818',borderRadius:20,padding:'2px 9px',color:'#647184',fontSize:10,fontWeight:700}}>{L('Vergangen', 'Past', 'Passé', 'Pasado')}</div>}
+                            {isPast&&<div style={{background:'#88888818',borderRadius:20,padding:'2px 9px',color:'#647184',fontSize:10,fontWeight:700}}>{L('Abgelaufen', 'Ended', 'Terminé', 'Finalizado')}</div>}
                           </div>
                           <div style={{textAlign:'right',flexShrink:0}}>
                             <div style={{color:darkMode?'#fff':'#101E35',fontSize:13,fontWeight:700}}>

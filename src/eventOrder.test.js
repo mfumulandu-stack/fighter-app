@@ -59,3 +59,24 @@ describe('sortEventsForAdmin', () => {
     expect(sortEventsForAdmin(list).map((e) => e.id)).toEqual(['b', 'a', 'c']);
   });
 });
+
+import { isEventOver } from './eventOrder';
+describe('isEventOver', () => {
+  const at = (y, mo, d, h = 0, mi = 0) => new Date(y, mo - 1, d, h, mi).getTime();
+  test('mit Uhrzeit: ab Beginn abgelaufen', () => {
+    const ev = { event_date: '2026-12-20', event_time: '18:00' };
+    expect(isEventOver(ev, at(2026, 12, 20, 17, 59))).toBe(false);
+    expect(isEventOver(ev, at(2026, 12, 20, 18, 0))).toBe(true);
+    expect(isEventOver({ ...ev, event_time: '18:00:00' }, at(2026, 12, 21))).toBe(true);
+  });
+  test('ohne Uhrzeit: ab dem Folgetag', () => {
+    const ev = { event_date: '2026-12-20' };
+    expect(isEventOver(ev, at(2026, 12, 20, 23, 59))).toBe(false);
+    expect(isEventOver(ev, at(2026, 12, 21, 0, 0))).toBe(true);
+  });
+  test('ohne Datum nie abgelaufen', () => {
+    expect(isEventOver({}, at(2030, 1, 1))).toBe(false);
+    expect(isEventOver(null)).toBe(false);
+    expect(isEventOver({ event_date: 'kaputt' })).toBe(false);
+  });
+});

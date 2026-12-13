@@ -38,3 +38,16 @@ export function sortEventsForAdmin(list) {
     return ak === bk ? 0 : ak < bk ? 1 : -1;
   });
 }
+
+// Ist ein Event abgelaufen (Anmeldung nicht mehr moeglich)?
+// Mit Uhrzeit: sobald der Beginn (lokale Zeit) vorbei ist.
+// Ohne Uhrzeit: ab dem Tag nach dem Termin. Ohne Datum: nie.
+export function isEventOver(ev, now = Date.now()) {
+  if (!ev || !ev.event_date) return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ev.event_date));
+  if (!m) return false;
+  const y = +m[1], mo = +m[2] - 1, d = +m[3];
+  const t = /^(\d{1,2}):(\d{2})/.exec(String(ev.event_time || ''));
+  const end = t ? new Date(y, mo, d, +t[1], +t[2]) : new Date(y, mo, d + 1);
+  return now >= end.getTime();
+}
