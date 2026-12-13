@@ -28,6 +28,8 @@ import { participantStatus, isFullEvent, capacityCount, paidCount, revenueOf, us
 import GymVerifyModal from './GymVerifyModal';
 import { LIST_FIELDS, CARD_FIELDS, mergeProfileDetail, isFresh } from './profileLoad';
 import { withCoarseLocations, loadMyLocation } from './locationPrivacy';
+import { fetchBlockState, setBlock, requestAccountDeletion } from './blocks';
+/* BLOCKS-SERVER */
 /* LOCATION-PRIVACY */
 import { detectLangFromDevice, saveLangChoice, makeL, countryName } from './lang';
 import { progressLabel } from './progressLabels';
@@ -283,6 +285,23 @@ function MainApp(){
   const [viewProfile,setViewProfile]=useState(null);
   const [viewGym,setViewGym]=useState(null);
   const [blockedUsers,setBlockedUsers]=useState(()=>{try{return JSON.parse(localStorage.getItem('fighter_blocked')||'[]')}catch{return []}});
+  // Wer MICH blockiert hat (vom Server) - diese Profile werden ebenfalls ausgeblendet
+  const [blockedBy,setBlockedBy]=useState([]);
+  const blockSetRef=useRef(new Set());
+  useEffect(()=>{blockSetRef.current=new Set([...(blockedUsers||[]),...(blockedBy||[])].map(String));},[blockedUsers,blockedBy]);
+  async function syncBlocks(s,p){
+    try{
+      const st=await fetchBlockState(s.token);
+      if(!st)return;
+      let local=[];try{local=JSON.parse(localStorage.getItem('fighter_blocked')||'[]');}catch{}
+      // Bisher nur lokal blockierte Profile einmalig auf den Server uebernehmen
+      for(const id of local.filter(id=>!st.blocked.includes(String(id)))){await setBlock(s.token,p.id,id,true);}
+      const all=[...new Set([...st.blocked,...local.map(String)])];
+      setBlockedUsers(all);
+      try{localStorage.setItem('fighter_blocked',JSON.stringify(all));}catch{}
+      setBlockedBy(st.blockedBy);
+    }catch(e){console.warn('syncBlocks',e);}
+  }
   const [gymVerified,setGymVerified]=useState(()=>{try{return JSON.parse(localStorage.getItem('fighter_gym_verified')||'null')}catch{return null}});
   const [showOnboarding,setShowOnboarding]=useState(()=>{try{const done=localStorage.getItem('fighter_onboarding_done');const hasSession=localStorage.getItem('fighter_v5');return !done&&!hasSession;}catch{return true}});
   const [onboardSlide,setOnboardSlide]=useState(0);
@@ -901,6 +920,7 @@ function MainApp(){
         // Eigener genauer Standort kommt separat (Spalten lat/lon sind fuer Listen gesperrt)
         try{const ml=await loadMyLocation(s.token,s.userId);if(ml){p.lat=ml.lat;p.lon=ml.lon;if(ml.location_source)p.location_source=ml.location_source;}}catch{}
         setMyProfile(p);
+        syncBlocks(s,p);
         try{registerPush(s.userId,s.token);}catch(e){}
         setProfile({name:p.name||'',age:p.age||'',city:p.city||'',gym:p.gym||'',height:p.height||'',weight:p.weight||'',weightClass:p.weight_class||'',style:p.style||'',bio:p.bio||'',isPro:p.is_pro===true,country:p.country||'DE',gender:p.gender||'male',socialUrl:p.social_url||''});
         try{setMyGallery(Array.isArray(p.gallery)?p.gallery:(p.gallery?JSON.parse(p.gallery):[]));}catch{setMyGallery([]);}
@@ -1233,7 +1253,7 @@ function MainApp(){
       sessionSwipedRef.current.forEach(id=>swipedIds.add(id));
       // Matches filtern
       const matchedIds=new Set(dbMatches.map(m=>m.profile_a_id===myP.id?m.profile_b_id:m.profile_a_id));
-      const blockedSet=new Set(blockedUsers||[]);
+      const blockedSet=new Set([...(blockedUsers||[]),...(blockedBy||[])]);
       const fresh=all.filter(f=>
         f.id&&
         f.name&&f.name.trim()&&  // muss einen Namen haben
@@ -1926,7 +1946,8 @@ function MainApp(){
         seenPair.set(oid,mm);
         deduped.push(mm);
       });
-      setDbMatches(deduped);
+      // Chats mit blockierten Personen (in beide Richtungen) ausblenden
+      setDbMatches(deduped.filter(m=>!blockSetRef.current.has(String(m.profile_a_id===myP.id?m.profile_b_id:m.profile_a_id))));
       // Ungelesene zählen
       const unread=deduped.filter(m=>m.last_message_at&&m.last_message_at>( localStorage.getItem('fighter_last_read_'+m.id)||'2000-01-01')).length;
       setUnreadCount(unread);
@@ -2440,7 +2461,7 @@ function MainApp(){
   const myWeightForFilter=parseInt(myProfile?.weight||profile?.weight||0);
 
   const candidatesBase=cards
-    .filter(f=>!blockedUsers.includes(f.id))
+    .filter(f=>!blockedUsers.includes(f.id)&&!blockedBy.includes(f.id))
     .filter(f=>!f.banned)
     // Geschlecht: harter Ausschluss, kein "spaeter vielleicht" mehr. Frauen
     // sehen ausschliesslich Frauen, Maenner ausschliesslich Maenner. Wer
@@ -2589,7 +2610,7 @@ function MainApp(){
       return (b._dist||9999)-(a._dist||9999);
     });
   return filteredCardsInner;
-  },[cards,blockedUsers,countryFilter,profile,myProfile,myLat,myLon,myCity,myBundesland,learnedPrefs,meForLearn]);
+  },[cards,blockedUsers,blockedBy,countryFilter,profile,myProfile,myLat,myLon,myCity,myBundesland,learnedPrefs,meForLearn]);
   // Leichte, zusaetzliche Filterung NACH der teuren Berechnung: entfernt
   // bereits in dieser Sitzung geswipte Karten, ohne die aufwendige
   // Distanz-/Sportart-Berechnung erneut laufen zu lassen. Vorher stand
@@ -3114,6 +3135,9 @@ function MainApp(){
             setBlockedUsers(updated);
             localStorage.setItem('fighter_blocked',JSON.stringify(updated));
             showMsg(isBlocked?'Nutzer entsperrt':'Nutzer blockiert');
+            // Auf dem Server speichern, damit die Person dir wirklich nicht mehr schreiben kann
+            const bTarget=viewProfile.id;
+            if(session&&myProfile)setBlock(session.token,myProfile.id,bTarget,!isBlocked).then(ok=>{if(!ok)console.warn('Blockieren auf dem Server nicht gespeichert');});
             setViewProfile(null);
           }} style={{flex:1,padding:'11px',borderRadius:10,background:darkMode?'#111C2A':'#ffffff',border:'1px solid #345C8544',color:'#345C85',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
             {blockedUsers.includes(viewProfile.id)?'Entsperren':'Blockieren'}
@@ -3629,14 +3653,15 @@ function MainApp(){
                   if(!window.confirm(L('Account wirklich löschen?', 'Really delete account?', 'Supprimer vraiment le compte ?', '¿Eliminar realmente la cuenta?')))return;
                   if(!window.confirm(L('Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden!', 'Are you sure? This action cannot be undone!', 'Es-tu sûr ? Cette action est irréversible !', '¿Seguro? ¡Esta acción no se puede deshacer!')))return;
                   (async()=>{
-                    try{
-                      await fetch(SUPA_URL+'/rest/v1/swipes?swiper_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/matches?profile_a_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/matches?profile_b_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      try{localStorage.clear();}catch{}
-                      setSession(null);setMyProfile(null);setShowMenu(false);
-                    }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
+                    // Vollstaendige Loeschung auf dem Server (Edge Function delete-account):
+                    // Profil, Chats, Likes, Bewertungen, Fotos und Login. Erfolg wird nur
+                    // gemeldet, wenn der Server ihn bestaetigt.
+                    showMsg(L('Konto wird gelöscht…','Deleting account…','Suppression du compte…','Eliminando cuenta…'));
+                    const ok=await requestAccountDeletion(session.token);
+                    if(!ok){showMsg(L('Löschen fehlgeschlagen. Bitte später erneut versuchen oder support@fighterapp.de kontaktieren.','Deletion failed. Please try again later or contact support@fighterapp.de.','Échec de la suppression. Réessaie plus tard ou contacte support@fighterapp.de.','No se pudo eliminar. Inténtalo más tarde o escribe a support@fighterapp.de.'));return;}
+                    try{localStorage.clear();}catch{}
+                    setSession(null);setMyProfile(null);setShowMenu(false);
+                    alert(L('Dein Konto wurde gelöscht.','Your account has been deleted.','Ton compte a été supprimé.','Tu cuenta ha sido eliminada.'));
                   })();
                 };
   function chatSegMatch(m,k){const txt=m&&m.last_message_text||'';return k==='chats'?!!txt:k==='matches'?!txt:txt.startsWith('⚔️');}
