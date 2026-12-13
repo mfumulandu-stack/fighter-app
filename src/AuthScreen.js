@@ -233,11 +233,11 @@ function AuthScreen({ onSession, appLang }) {
           <div className='fwm' style={{fontSize:64,color:'#101E35',letterSpacing:6,lineHeight:1}}>FIGHTER</div>
           <div style={{color:RED,fontSize:11,letterSpacing:7,marginTop:5,fontWeight:600}}>{L('FINDE DEINEN GEGNER','FIND YOUR OPPONENT','TROUVE TON ADVERSAIRE','ENCUENTRA A TU RIVAL')}</div>
         </div>
-        <div style={{background:'#fff',borderRadius:16,padding:'24px 20px',border:'1px solid #eee',boxShadow:'0 4px 20px rgba(0,0,0,0.08)'}}>
+        <div style={{background:'#fff',borderRadius:16,padding:'24px 20px',border:'1px solid #D5DCE5',boxShadow:'0 4px 20px rgba(0,0,0,0.08)'}}>
           <div style={{display:'flex',marginBottom:20,background:'#F5F6F8',borderRadius:8,padding:3,gap:3}}>
             {['login','register'].map(m=>(
               <button key={m} onClick={()=>{setMode(m);setErr('');setInfo('');}}
-                style={{flex:1,padding:'9px',borderRadius:6,background:mode===m?'#fff':'transparent',border:mode===m?'1px solid #eee':'none',color:mode===m?'#101E35':'#A9B7C9',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',boxShadow:mode===m?'0 1px 4px rgba(0,0,0,0.08)':'none',transition:'all 0.2s'}}>
+                style={{flex:1,padding:'9px',borderRadius:6,background:mode===m?'#fff':'transparent',border:mode===m?'1px solid #D5DCE5':'none',color:mode===m?'#101E35':'#89919D',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',boxShadow:mode===m?'0 1px 4px rgba(0,0,0,0.08)':'none',transition:'all 0.2s'}}>
                 {m==='login'?t.login:t.register}
               </button>
             ))}
@@ -263,9 +263,9 @@ function AuthScreen({ onSession, appLang }) {
             </button>
           </div>
           <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:14}}>
-            <div style={{flex:1,height:1,background:'#eee'}}/>
+            <div style={{flex:1,height:1,background:'#D5DCE5'}}/>
             <div style={{color:'#bbb',fontSize:11}}>{L('ODER','OR','OU','O')}</div>
-            <div style={{flex:1,height:1,background:'#eee'}}/>
+            <div style={{flex:1,height:1,background:'#D5DCE5'}}/>
           </div>
 
           <div style={{display:'flex',flexDirection:'column',gap:11}}>
@@ -280,20 +280,20 @@ function AuthScreen({ onSession, appLang }) {
             <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:12}}>
               <div style={{display:'flex',alignItems:'flex-start',gap:8}}>
                 <input type='checkbox' id='privacy' checked={privacy} onChange={e=>setPrivacy(e.target.checked)} style={{marginTop:2,accentColor:RED,width:16,height:16,cursor:'pointer',flexShrink:0}}/>
-                <label htmlFor='privacy' style={{color:'#888',fontSize:11,lineHeight:1.5,cursor:'pointer'}}>{L('Ich stimme der ','I agree to the ',"J'accepte la ",'Acepto la ')}<span onClick={(e)=>{e.preventDefault();e.stopPropagation();setShowDatenschutz(true);}} style={{color:RED,textDecoration:'underline',cursor:'pointer'}}>{L('Datenschutzerklärung','privacy policy','politique de confidentialité','política de privacidad')}</span>{appLang==='DE'?' zu':''}</label>
+                <label htmlFor='privacy' style={{color:'#647184',fontSize:11,lineHeight:1.5,cursor:'pointer'}}>{L('Ich stimme der ','I agree to the ',"J'accepte la ",'Acepto la ')}<span onClick={(e)=>{e.preventDefault();e.stopPropagation();setShowDatenschutz(true);}} style={{color:RED,textDecoration:'underline',cursor:'pointer'}}>{L('Datenschutzerklärung','privacy policy','politique de confidentialité','política de privacidad')}</span>{appLang==='DE'?' zu':''}</label>
               </div>
               <div style={{display:'flex',alignItems:'flex-start',gap:8}}>
                 <input type='checkbox' id='agb' checked={agbAccepted} onChange={e=>setAgbAccepted(e.target.checked)} style={{marginTop:2,accentColor:RED,width:16,height:16,cursor:'pointer',flexShrink:0}}/>
-                <label htmlFor='agb' style={{color:'#888',fontSize:11,lineHeight:1.5,cursor:'pointer'}}>{L('Ich akzeptiere die ','I accept the ',"J'accepte les ",'Acepto los ')}<span onClick={(e)=>{e.preventDefault();e.stopPropagation();setShowAGB(true);}} style={{color:RED,textDecoration:'underline',cursor:'pointer'}}>{L('AGB','terms','CGU','términos')}</span></label>
+                <label htmlFor='agb' style={{color:'#647184',fontSize:11,lineHeight:1.5,cursor:'pointer'}}>{L('Ich akzeptiere die ','I accept the ',"J'accepte les ",'Acepto los ')}<span onClick={(e)=>{e.preventDefault();e.stopPropagation();setShowAGB(true);}} style={{color:RED,textDecoration:'underline',cursor:'pointer'}}>{L('AGB','terms','CGU','términos')}</span></label>
               </div>
             </div>
           )}
-          {info&&<div style={{color:'#22C55E',fontSize:12,marginTop:10,textAlign:'center'}}>{info}</div>}
+          {info&&<div style={{color:'#36966B',fontSize:12,marginTop:10,textAlign:'center'}}>{info}</div>}
           <button onClick={submit} disabled={loading}
-            style={{width:'100%',marginTop:16,padding:'13px',borderRadius:8,background:loading?'#eee':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:loading?'#A9B7C9':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:loading?'not-allowed':'pointer'}}>
+            style={{width:'100%',marginTop:16,padding:'13px',borderRadius:8,background:loading?'#D5DCE5':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:loading?'#89919D':'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:loading?'not-allowed':'pointer'}}>
             {loading?'...':(mode==='login'?t.loginBtn:t.registerBtn)}
           </button>
-          {mode==='login'&&<div onClick={()=>{setShowForgot(true);setErr('');setInfo('');}} style={{textAlign:'center',marginTop:12,color:'#A9B7C9',fontSize:12,cursor:'pointer',textDecoration:'underline'}}>{t.forgotPw}</div>}
+          {mode==='login'&&<div onClick={()=>{setShowForgot(true);setErr('');setInfo('');}} style={{textAlign:'center',marginTop:12,color:'#89919D',fontSize:12,cursor:'pointer',textDecoration:'underline'}}>{t.forgotPw}</div>}
           {mode==='login'&&<div onClick={()=>{setShowOtp(true);setOtpStep('email');setOtpCode('');setErr('');setInfo('');}} style={{textAlign:'center',marginTop:8,color:RED,fontSize:12,cursor:'pointer',fontWeight:700}}>{L('Stattdessen mit Code einloggen','Log in with a code instead','Se connecter avec un code','Iniciar sesión con un código')}</div>}
         </div>
       </div>
@@ -301,16 +301,16 @@ function AuthScreen({ onSession, appLang }) {
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:500,padding:'20px'}}>
           <div style={{background:'#fff',borderRadius:16,padding:'24px 20px',width:'100%',maxWidth:340,boxShadow:'0 8px 40px rgba(0,0,0,0.2)'}}>
             <div className='rj' style={{color:'#101E35',fontSize:20,letterSpacing:2,marginBottom:6}}>{t.pwReset}</div>
-            <div style={{color:'#888',fontSize:12,marginBottom:16}}>{t.pwResetSub}</div>
+            <div style={{color:'#647184',fontSize:12,marginBottom:16}}>{t.pwResetSub}</div>
             <Inp placeholder={L('Deine E-Mail','Your email','Ton e-mail','Tu correo')} value={email} onChange={setEmail} type='email' autoComplete='email'/>
             {err&&<div style={{color:RED,fontSize:12,marginTop:8,textAlign:'center'}}>{err}</div>}
-            {info&&<div style={{color:'#22C55E',fontSize:12,marginTop:8,textAlign:'center'}}>{info}</div>}
+            {info&&<div style={{color:'#36966B',fontSize:12,marginTop:8,textAlign:'center'}}>{info}</div>}
             <button onClick={sendPasswordReset} disabled={loading}
               style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
               {loading?L('Senden...', 'Sending...', 'Envoi...', 'Enviando...'):t.sendLink}
             </button>
             <button onClick={()=>{setShowForgot(false);setErr('');}}
-              style={{width:'100%',marginTop:8,padding:'10px',borderRadius:8,background:'transparent',border:'1px solid #eee',color:'#A9B7C9',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
+              style={{width:'100%',marginTop:8,padding:'10px',borderRadius:8,background:'transparent',border:'1px solid #D5DCE5',color:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
               {t.cancel}
             </button>
           </div>
@@ -322,7 +322,7 @@ function AuthScreen({ onSession, appLang }) {
             <div className='rj' style={{color:'#101E35',fontSize:20,letterSpacing:2,marginBottom:6}}>{L('MIT CODE EINLOGGEN','LOG IN WITH CODE','SE CONNECTER AVEC UN CODE','INICIAR SESIÓN CON CÓDIGO')}</div>
             {otpStep==='email'?(
               <>
-                <div style={{color:'#888',fontSize:12,marginBottom:16}}>{L('Wir senden dir einen 6-stelligen Code per E-Mail — kein Passwort nötig.','We will email you a 6-digit code — no password needed.',"Nous t'envoyons un code à 6 chiffres par e-mail — pas de mot de passe nécessaire.",'Te enviamos un código de 6 dígitos por correo — sin contraseña.')}</div>
+                <div style={{color:'#647184',fontSize:12,marginBottom:16}}>{L('Wir senden dir einen 6-stelligen Code per E-Mail — kein Passwort nötig.','We will email you a 6-digit code — no password needed.',"Nous t'envoyons un code à 6 chiffres par e-mail — pas de mot de passe nécessaire.",'Te enviamos un código de 6 dígitos por correo — sin contraseña.')}</div>
                 <Inp placeholder={L('Deine E-Mail','Your email','Ton e-mail','Tu correo')} value={email} onChange={setEmail} type='email' autoComplete='email' onKeyDown={e=>e.key==='Enter'&&sendOtpCode()}/>
                 {err&&<div style={{color:RED,fontSize:12,marginTop:8,textAlign:'center'}}>{err}</div>}
                 <button onClick={sendOtpCode} disabled={loading}
@@ -332,7 +332,7 @@ function AuthScreen({ onSession, appLang }) {
               </>
             ):(
               <>
-                <div style={{color:'#888',fontSize:12,marginBottom:16}}>{L('Code wurde an '+email+' gesendet. Trag ihn hier ein:','Code sent to '+email+'. Enter it here:','Code envoyé à '+email+'. Saisis-le ici :','Código enviado a '+email+'. Introdúcelo aquí:')}</div>
+                <div style={{color:'#647184',fontSize:12,marginBottom:16}}>{L('Code wurde an '+email+' gesendet. Trag ihn hier ein:','Code sent to '+email+'. Enter it here:','Code envoyé à '+email+'. Saisis-le ici :','Código enviado a '+email+'. Introdúcelo aquí:')}</div>
                 <input
                   value={otpCode}
                   onChange={e=>{setOtpCode(e.target.value.replace(/\D/g,'').slice(0,6));setErr('');}}
@@ -340,18 +340,18 @@ function AuthScreen({ onSession, appLang }) {
                   placeholder='000000'
                   maxLength={6}
                   inputMode='numeric'
-                  style={{width:'100%',padding:'12px 14px',borderRadius:10,border:'2px solid '+(err?'#EF4438':'#e0e0e0'),background:'#F5F6F8',color:'#101E35',fontSize:22,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,letterSpacing:6,textAlign:'center',boxSizing:'border-box'}}
+                  style={{width:'100%',padding:'12px 14px',borderRadius:10,border:'2px solid '+(err?'#C94C4C':'#D5DCE5'),background:'#F5F6F8',color:'#101E35',fontSize:22,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,letterSpacing:6,textAlign:'center',boxSizing:'border-box'}}
                 />
                 {err&&<div style={{color:RED,fontSize:12,marginTop:8,textAlign:'center'}}>{err}</div>}
                 <button onClick={verifyOtpCode} disabled={loading||otpCode.length<6}
-                  style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:(otpCode.length>=6&&!loading)?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#eee',border:'none',color:(otpCode.length>=6&&!loading)?'#fff':'#A9B7C9',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:(otpCode.length>=6&&!loading)?'pointer':'not-allowed'}}>
+                  style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:(otpCode.length>=6&&!loading)?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#D5DCE5',border:'none',color:(otpCode.length>=6&&!loading)?'#fff':'#89919D',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:(otpCode.length>=6&&!loading)?'pointer':'not-allowed'}}>
                   {loading?L('Prüfe...', 'Checking...', 'Vérification...', 'Comprobando...'):L('BESTÄTIGEN', 'CONFIRM', 'CONFIRMER', 'CONFIRMAR')}
                 </button>
-                <div onClick={()=>{setOtpStep('email');setOtpCode('');setErr('');}} style={{textAlign:'center',marginTop:10,color:'#A9B7C9',fontSize:12,cursor:'pointer',textDecoration:'underline'}}>{L('Andere E-Mail / neuer Code','Different email / new code','Autre e-mail / nouveau code','Otro correo / nuevo código')}</div>
+                <div onClick={()=>{setOtpStep('email');setOtpCode('');setErr('');}} style={{textAlign:'center',marginTop:10,color:'#89919D',fontSize:12,cursor:'pointer',textDecoration:'underline'}}>{L('Andere E-Mail / neuer Code','Different email / new code','Autre e-mail / nouveau code','Otro correo / nuevo código')}</div>
               </>
             )}
             <button onClick={()=>{setShowOtp(false);setErr('');setOtpCode('');setOtpStep('email');}}
-              style={{width:'100%',marginTop:8,padding:'10px',borderRadius:8,background:'transparent',border:'1px solid #eee',color:'#A9B7C9',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
+              style={{width:'100%',marginTop:8,padding:'10px',borderRadius:8,background:'transparent',border:'1px solid #D5DCE5',color:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
               {t.cancel}
             </button>
           </div>
@@ -361,16 +361,16 @@ function AuthScreen({ onSession, appLang }) {
         <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:500,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
             <button onClick={()=>setShowDatenschutz(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{L('← Zurück','← Back','← Retour','← Volver')}</button>
-            <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #eee'}}>
+            <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #D5DCE5'}}>
               <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#101E35',letterSpacing:2,marginBottom:4}}>DATENSCHUTZ</div>
               <div style={{color:RED,fontSize:10,letterSpacing:2,marginBottom:20}}>Datenschutzerklärung gemäß DSGVO</div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>1. Verantwortlicher</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen. E-Mail: mfumulandu@gmail.com</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>2. Erhobene Daten</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>E-Mail, Name, Alter, Stadt, Gym, Kampfstil, Profilbild, Nachrichten, Swipes und Matches.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>3. Zweck</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Bereitstellung der App, Matching, Chat, Gym-Verzeichnis und Ranglisten.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>4. Datenweitergabe</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Keine Weitergabe an Dritte. Dienste: Supabase (EU), Vercel, Resend.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>5. Deine Rechte</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Auskunft, Berichtigung, Löschung. Account löschen: Profil → Einstellungen.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>6. Kontakt</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>mfumulandu@gmail.com</div></div>
-              <div style={{color:'#A9B7C9',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>1. Verantwortlicher</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen. E-Mail: mfumulandu@gmail.com</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>2. Erhobene Daten</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>E-Mail, Name, Alter, Stadt, Gym, Kampfstil, Profilbild, Nachrichten, Swipes und Matches.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>3. Zweck</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Bereitstellung der App, Matching, Chat, Gym-Verzeichnis und Ranglisten.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>4. Datenweitergabe</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Keine Weitergabe an Dritte. Dienste: Supabase (EU), Vercel, Resend.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>5. Deine Rechte</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Auskunft, Berichtigung, Löschung. Account löschen: Profil → Einstellungen.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>6. Kontakt</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>mfumulandu@gmail.com</div></div>
+              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
             </div>
           </div>
         </div>
@@ -379,15 +379,15 @@ function AuthScreen({ onSession, appLang }) {
         <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:500,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
             <button onClick={()=>setShowAGB(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{L('← Zurück','← Back','← Retour','← Volver')}</button>
-            <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #eee'}}>
+            <div style={{background:'#fff',borderRadius:14,padding:'20px',border:'1px solid #D5DCE5'}}>
               <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#101E35',letterSpacing:2,marginBottom:4}}>AGB</div>
               <div style={{color:RED,fontSize:10,letterSpacing:2,marginBottom:20}}>Allgemeine Geschäftsbedingungen</div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>1. Leistungsumfang</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Kampfsport-Profil, Matching, Chat, Gym-Suche und Ranglisten. Kein Anspruch auf dauerhaften Betrieb.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>2. Nutzung</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Ab 18 Jahren. Beleidigungen oder illegale Inhalte führen zur Sperrung.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>3. Haftung</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Keine Haftung für Schäden aus der Nutzung oder Treffen zwischen Nutzern.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>4. Kündigung</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Account jederzeit löschbar: Profil → Einstellungen → Account löschen.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>5. Geltendes Recht</div><div style={{color:'#555',fontSize:13,lineHeight:1.8}}>Deutsches Recht. Gerichtsstand: Aachen.</div></div>
-              <div style={{color:'#A9B7C9',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>1. Leistungsumfang</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Kampfsport-Profil, Matching, Chat, Gym-Suche und Ranglisten. Kein Anspruch auf dauerhaften Betrieb.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>2. Nutzung</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Ab 18 Jahren. Beleidigungen oder illegale Inhalte führen zur Sperrung.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>3. Haftung</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Keine Haftung für Schäden aus der Nutzung oder Treffen zwischen Nutzern.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>4. Kündigung</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Account jederzeit löschbar: Profil → Einstellungen → Account löschen.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid '+RED,paddingLeft:8}}>5. Geltendes Recht</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Deutsches Recht. Gerichtsstand: Aachen.</div></div>
+              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
             </div>
           </div>
         </div>

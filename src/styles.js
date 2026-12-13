@@ -1,3 +1,4 @@
+import { tokenCss } from './designTokens';
 // Die zentrale Stilvorlage der App (Schriften, Grundlayout, Animationen,
 // Dark-Mode-Regeln).
 //
@@ -9,7 +10,8 @@
 //
 // HINWEIS: Der Inhalt ist unveraendert aus App.js hierher verschoben.
 
-export const css=`
+export const css=`${tokenCss}
+
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#F5F6F8;font-family:'Inter',sans-serif}
 .rj{font-family:'Barlow Condensed',sans-serif!important;font-weight:700}
@@ -21,14 +23,14 @@ body{background:#F5F6F8;font-family:'Inter',sans-serif}
 .fadeUp{animation:fadeUp 0.4s ease both}
 .spin{animation:spin 0.8s linear infinite}
 input,select,textarea{outline:none;font-family:'Inter',sans-serif}
-input::placeholder,textarea::placeholder{color:#A9B7C9}
-body.dark{background:#080F1B!important;color:#fff}
-body.dark .dm-bg{background:#080F1B!important}
-body.dark .dm-card{background:#101E35!important;border-color:#22324A!important}
+input::placeholder,textarea::placeholder{color:#89919D}
+body.dark{background:#0B1420!important;color:#fff}
+body.dark .dm-bg{background:#0B1420!important}
+body.dark .dm-card{background:#101E35!important;border-color:#29394B!important}
 body.dark .dm-text{color:#fff!important}
-body.dark .dm-sub{color:#A9B7C9!important}
-body.dark input,body.dark select,body.dark textarea{background:#111!important;color:#fff!important;border-color:#22324A!important}
-body.dark input::placeholder{color:#555!important}
+body.dark .dm-sub{color:#89919D!important}
+body.dark input,body.dark select,body.dark textarea{background:#111!important;color:#fff!important;border-color:#29394B!important}
+body.dark input::placeholder{color:#647184!important}
 ::-webkit-scrollbar{display:none}
 textarea{resize:none}
 /* App-Gefuehl */

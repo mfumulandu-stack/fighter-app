@@ -22,8 +22,8 @@ function ImgPositionEditor({src,onSave,onCancel}){
   return(
     <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.96)',zIndex:2000,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:20}}>
       <div style={{color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontSize:18,fontWeight:700,letterSpacing:2,marginBottom:8}}>BILDAUSSCHNITT WÄHLEN</div>
-      <div style={{color:'#A9B7C9',fontSize:12,marginBottom:16,textAlign:'center'}}>Bild verschieben für Ausschnitt</div>
-      <div ref={ref} style={{width:260,height:260,borderRadius:'50%',overflow:'hidden',border:'3px solid #3A5F8F',cursor:'grab',position:'relative',flexShrink:0}}
+      <div style={{color:'#89919D',fontSize:12,marginBottom:16,textAlign:'center'}}>Bild verschieben für Ausschnitt</div>
+      <div ref={ref} style={{width:260,height:260,borderRadius:'50%',overflow:'hidden',border:'3px solid #345C85',cursor:'grab',position:'relative',flexShrink:0}}
         onMouseDown={e=>{drag.current=true;last.current={x:e.clientX,y:e.clientY};}}
         onMouseMove={e=>{if(drag.current)move(e.clientX,e.clientY);}}
         onMouseUp={()=>{drag.current=false;}}
@@ -35,7 +35,7 @@ function ImgPositionEditor({src,onSave,onCancel}){
       </div>
       <div style={{display:'flex',gap:12,marginTop:20,width:'100%',maxWidth:260}}>
         <button onClick={onCancel} style={{flex:1,padding:'12px',borderRadius:10,background:'rgba(255,255,255,0.1)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>ABBRECHEN</button>
-        <button onClick={()=>onSave(pos)} style={{flex:1,padding:'12px',borderRadius:10,background:'#3A5F8F',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>SPEICHERN ✓</button>
+        <button onClick={()=>onSave(pos)} style={{flex:1,padding:'12px',borderRadius:10,background:'#345C85',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>SPEICHERN ✓</button>
       </div>
     </div>
   );

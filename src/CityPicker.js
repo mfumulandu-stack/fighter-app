@@ -80,17 +80,17 @@ export default function CityPicker({ value, onType, onPick, L, placeholder, show
       <div style={{ position: 'relative' }}>
       <Inp placeholder={placeholder} value={text} onChange={(v) => { onType(v); setOpen(true); setConflict(null); setNote(''); }} autoComplete='off' name='city-search' />
       {open && text.trim().length >= 2 && (matches.length > 0 || !exact) && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: '100%', zIndex: 60, marginTop: 4, background: '#fff', border: '1px solid #e0e0e0', borderRadius: 10, boxShadow: '0 8px 24px rgba(0,0,0,0.18)', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: '100%', zIndex: 60, marginTop: 4, background: '#fff', border: '1px solid #D5DCE5', borderRadius: 10, boxShadow: '0 8px 24px rgba(0,0,0,0.18)', overflow: 'hidden' }}>
           {matches.map((c, i) => (
             <button key={c.name + c.region + i} type='button' onMouseDown={(e) => e.preventDefault()} onClick={() => pick(c)}
-              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 13px', background: 'none', border: 'none', borderBottom: '1px solid #f0f0f0', cursor: 'pointer' }}>
+              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 13px', background: 'none', border: 'none', borderBottom: '1px solid #E8EDF2', cursor: 'pointer' }}>
               <span style={{ color: '#101E35', fontSize: 14, fontWeight: 600 }}>{c.name}</span>
-              <span style={{ color: '#A9B7C9', fontSize: 12, marginLeft: 8 }}>{sub(c)}</span>
+              <span style={{ color: '#89919D', fontSize: 12, marginLeft: 8 }}>{sub(c)}</span>
             </button>
           ))}
           {!exact && (
             <button type='button' onMouseDown={(e) => e.preventDefault()} onClick={pickFree}
-              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 13px', background: '#fafafa', border: 'none', cursor: 'pointer', color: '#555', fontSize: 13 }}>
+              style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 13px', background: '#fafafa', border: 'none', cursor: 'pointer', color: '#647184', fontSize: 13 }}>
               {L('„' + text.trim() + '“ so übernehmen', 'Use “' + text.trim() + '” as typed', 'Utiliser « ' + text.trim() + ' » tel quel', 'Usar «' + text.trim() + '» tal cual')}
             </button>
           )}
@@ -99,11 +99,11 @@ export default function CityPicker({ value, onType, onPick, L, placeholder, show
       )}
       </div>
       {showGps && !conflict && (
-        <button type='button' onClick={askGps} disabled={busy} style={{ marginTop: 8, background: 'transparent', border: '1px solid #bbb', color: '#555', borderRadius: 8, padding: '6px 12px', fontSize: 12, cursor: 'pointer' }}>
+        <button type='button' onClick={askGps} disabled={busy} style={{ marginTop: 8, background: 'transparent', border: '1px solid #bbb', color: '#647184', borderRadius: 8, padding: '6px 12px', fontSize: 12, cursor: 'pointer' }}>
           {busy ? L('GPS wird ermittelt…', 'Getting GPS…', 'GPS en cours…', 'Obteniendo GPS…') : L('📍 Per GPS bestätigen', '📍 Confirm with GPS', '📍 Confirmer par GPS', '📍 Confirmar con GPS')}
         </button>
       )}
-      {note && <div style={{ color: '#22C55E', fontSize: 12, marginTop: 6 }}>{note}</div>}
+      {note && <div style={{ color: '#36966B', fontSize: 12, marginTop: 6 }}>{note}</div>}
       {conflict && (
         <div style={{ marginTop: 8, padding: 10, border: '1px solid #e0c36a', background: '#fff9e6', borderRadius: 10 }}>
           <div style={{ color: '#6b5500', fontSize: 12, marginBottom: 8, lineHeight: 1.4 }}>

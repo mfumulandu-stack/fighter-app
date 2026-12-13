@@ -1,0 +1,25 @@
+# FIGHTER 2.0 – Implementierungsbericht
+
+Branch: `fighter-2-design` (kein Merge in main, kein Deployment, App-Icon unveraendert).
+
+## Phase 1 – Tokens, Header, Light Mode
+- `src/designTokens.js` + Test, CSS-Variablen in `src/styles.js`
+- Farben aller Screens exakt auf die Spezifikation (Dark + Light) umgestellt
+- Header: Menue links, Wortmarke mittig, rechts Likes (bestehende "Wer hat mich geliket"-Funktion, nur sichtbar wenn Likes vorhanden)
+- Screenshots: `design-review/phase1/` (Testumgebung mit abgefangenen Supabase-Aufrufen, Platzhalter-Fotos, keine Schreiboperationen)
+
+## Erhaltene Funktionen
+Keine Aenderung an Supabase-Aufrufen, Auth, Matching, Ranglisten-Berechnung (`rankOrder.js`), Stripe, Push, Events, Admin.
+
+## Bekannte Einschraenkungen
+- Trainingsziele (Sparring/Training/Technik) existieren als Datenfeld nicht – nicht angezeigt
+- Ungelesen-Zaehler pro Chat: aktuelle Logik markiert beim Oeffnen des Chat-Reiters alles als gelesen
+- Keine lizenzierten Sportfotos im Repository – Onboarding ohne Foto
+- Desktop: weiterhin zentrierte Mobilspalte
+- Webfonts laden in der Testumgebung nicht (Screenshots mit Ersatzschrift)
+
+## Offene Phasen
+2: Chat-Fenster, Fremdprofile · 3: Login, Registrierung, Onboarding · 4: Events, Zahlung, Modals, Admin
+
+## Lokal starten
+`npm install` → `npm start` (Branch `fighter-2-design` ausgecheckt). Tests: `CI=true npm test -- --watchAll=false`, `npm run check:undef`, `CI=true npm run build`, `npm run check:integrity`.

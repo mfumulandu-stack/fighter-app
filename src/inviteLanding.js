@@ -29,22 +29,22 @@ export function InviteLanding({ refId }) {
     try { navigator.clipboard && navigator.clipboard.writeText(code); setCopied(true); } catch (e) {}
     window.location.href = APP_STORE_URL;
   };
-  const wrap = { minHeight: '100vh', background: '#080F1B', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center', fontFamily: 'Barlow Condensed, sans-serif' };
+  const wrap = { minHeight: '100vh', background: '#0B1420', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center', fontFamily: 'Barlow Condensed, sans-serif' };
   return (
     <div style={wrap}>
       <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 8, marginBottom: 6 }}>FIGHTER</div>
       <div style={{ color: '#bbb', fontSize: 16, marginBottom: 28, maxWidth: 320, lineHeight: 1.4 }}>
         {L('Ein Freund hat dich zu Fighter eingeladen. Lade die App und gib bei der Registrierung seinen Code ein.', 'A friend invited you to Fighter. Get the app and enter their code when you sign up.', 'Un ami t\'a invité sur Fighter. Télécharge l\'app et saisis son code à l\'inscription.', 'Un amigo te ha invitado a Fighter. Descarga la app e introduce su código al registrarte.')}
       </div>
-      <div style={{ color: '#888', fontSize: 12, letterSpacing: 2, marginBottom: 6 }}>{L('EINLADUNGSCODE', 'INVITE CODE', 'CODE D\'INVITATION', 'CÓDIGO DE INVITACIÓN')}</div>
-      <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 6, border: '1px dashed #555', borderRadius: 12, padding: '10px 22px', marginBottom: 28 }}>{code}</div>
-      <button onClick={go} style={{ background: '#3A5F8F', color: '#fff', border: 'none', borderRadius: 14, padding: '16px 34px', fontFamily: 'inherit', fontWeight: 700, fontSize: 20, letterSpacing: 1, cursor: 'pointer' }}>
+      <div style={{ color: '#647184', fontSize: 12, letterSpacing: 2, marginBottom: 6 }}>{L('EINLADUNGSCODE', 'INVITE CODE', 'CODE D\'INVITATION', 'CÓDIGO DE INVITACIÓN')}</div>
+      <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 6, border: '1px dashed #647184', borderRadius: 12, padding: '10px 22px', marginBottom: 28 }}>{code}</div>
+      <button onClick={go} style={{ background: '#345C85', color: '#fff', border: 'none', borderRadius: 14, padding: '16px 34px', fontFamily: 'inherit', fontWeight: 700, fontSize: 20, letterSpacing: 1, cursor: 'pointer' }}>
         {L('Im App Store laden', 'Get it on the App Store', 'Télécharger sur l\'App Store', 'Descargar en App Store')}
       </button>
       <div style={{ color: '#777', fontSize: 12, marginTop: 10, minHeight: 16 }}>
         {copied ? L('Code kopiert – in der App unter „Einladungscode“ einfügen.', 'Code copied – paste it in the app under “Invite code”.', 'Code copié – colle-le dans l\'app sous « Code d\'invitation ».', 'Código copiado: pégalo en la app en «Código de invitación».') : ''}
       </div>
-      <a href={'/?ref=' + refId + '&web=1'} style={{ color: '#888', fontSize: 13, marginTop: 28 }}>
+      <a href={'/?ref=' + refId + '&web=1'} style={{ color: '#647184', fontSize: 13, marginTop: 28 }}>
         {L('Lieber im Browser weitermachen', 'Continue in the browser instead', 'Continuer dans le navigateur', 'Continuar en el navegador')}
       </a>
     </div>

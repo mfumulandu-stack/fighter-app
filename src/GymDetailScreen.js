@@ -13,15 +13,15 @@ import { useState, useEffect } from 'react';
 import { shareLink, inviteUrl } from './growth';
 
 function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfile,onGymUpdate,rateGym,onClose,darkMode}){
-  if(!gym)return(<div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:250,display:'flex',alignItems:'center',justifyContent:'center'}}><button onClick={onClose} style={{padding:'12px 24px',background:'#3A5F8F',color:'#fff',border:'none',borderRadius:10,fontSize:16,cursor:'pointer'}}>Zurück</button></div>);
+  if(!gym)return(<div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:250,display:'flex',alignItems:'center',justifyContent:'center'}}><button onClick={onClose} style={{padding:'12px 24px',background:'#345C85',color:'#fff',border:'none',borderRadius:10,fontSize:16,cursor:'pointer'}}>Zurück</button></div>);
   // Normalize gym data to avoid crashes with DB gyms missing fields
   gym={styles:[],members:0,rating:0,founded:'',street:'',zip:'',phone:'',website:'',hours:'',desc:'',code:'',...gym,styles:gym.styles&&gym.styles.length>0?gym.styles:[gym.style||'Kampfsport'],desc:gym.desc||gym.description||''};
   const isDark=darkMode===true;
-  const bg=isDark?'#080F1B':'#F5F6F8';
-  const card=isDark?'#101E35':'#fff';
+  const bg=isDark?'#0B1420':'#F3F5F7';
+  const card=isDark?'#111C2A':'#fff';
   const text=isDark?'#fff':'#101E35';
-  const sub=isDark?'#A9B7C9':'#89919D';
-  const border=isDark?'#22324A':'#eee';
+  const sub=isDark?'#89919D':'#89919D';
+  const border=isDark?'#29394B':'#D5DCE5';
   const [editMode,setEditMode]=useState(false);
   const [shared,setShared]=useState(false);
   const [editName,setEditName]=useState(gym.name||'');
@@ -91,7 +91,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
   const userRating=r?.userRating||0;
   const avgRating=r&&r.count>0?(r.total/r.count):gym.rating;
   const ratingCount=r?.count||0;
-  const styleColors={'Boxing':'#3A5F8F','Muay Thai':'#d35400','MMA':'#2980b9','BJJ':'#8e44ad','Kickboxing':'#e67e22','Wrestling':'#22C55E','Grappling':'#16a085'};
+  const styleColors={'Boxing':'#345C85','Muay Thai':'#d35400','MMA':'#2980b9','BJJ':'#8e44ad','Kickboxing':'#e67e22','Wrestling':'#36966B','Grappling':'#16a085'};
   return(
     <div style={{position:'fixed',inset:0,background:bg,zIndex:250,overflowY:'auto',display:'flex',flexDirection:'column'}}>
       {/* HEADER */}
@@ -100,9 +100,9 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           <button onClick={onClose} style={{background:'rgba(255,255,255,0.1)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'6px 12px',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
           <div style={{flex:1}}/>
           <button onClick={()=>shareLink({title:gym.name,text:'🥊 '+gym.name+(gym.city?' in '+gym.city:'')+' auf Fighter – schau dir das Gym an und finde Trainingspartner:',url:inviteUrl(myProfile&&myProfile.id),onCopied:()=>{setShared(true);setTimeout(()=>setShared(false),2500);}})} style={{background:'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer',borderRadius:8,padding:'6px 12px',fontFamily:'Barlow Condensed,sans-serif',letterSpacing:1}}>{shared?'✓ KOPIERT':'🔗 TEILEN'}</button>
-          {isAdmin&&<button onClick={()=>setEditMode(e=>!e)} style={{background:editMode?'#22C55E':'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer',borderRadius:8,padding:'6px 12px',fontFamily:'Barlow Condensed,sans-serif',letterSpacing:1}}>{editMode?'✓ MODUS':'✏️ BEARBEITEN'}</button>}
+          {isAdmin&&<button onClick={()=>setEditMode(e=>!e)} style={{background:editMode?'#36966B':'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer',borderRadius:8,padding:'6px 12px',fontFamily:'Barlow Condensed,sans-serif',letterSpacing:1}}>{editMode?'✓ MODUS':'✏️ BEARBEITEN'}</button>}
           <div style={{background:'rgba(255,255,255,0.08)',borderRadius:8,padding:'4px 10px'}}>
-            <div style={{color:'#D6A62A',fontSize:12,fontWeight:700,display:'flex',alignItems:'center',gap:4}}>
+            <div style={{color:'#D4AF37',fontSize:12,fontWeight:700,display:'flex',alignItems:'center',gap:4}}>
               <span style={{fontSize:16}}>★</span>
               <span style={{fontSize:16}}>{avgRating.toFixed(1)}</span>
             </div>
@@ -177,7 +177,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
                   alert('✅ Gespeichert!');
                 }catch(e){alert('Fehler: '+e.message);}
                 setSaving(false);
-              }} style={{padding:'10px',borderRadius:10,background:saving?'#888':'#22C55E',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>
+              }} style={{padding:'10px',borderRadius:10,background:saving?'#647184':'#36966B',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>
                 {saving?'SPEICHERT...':'✓ ÄNDERUNGEN SPEICHERN'}
               </button>
             </div>
@@ -186,7 +186,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           <div style={{color:'rgba(255,255,255,0.6)',fontSize:12,marginTop:6}}>📍 {editCity||gym.city} · gegründet {gym.founded||''}</div>
           <div style={{display:'flex',flexWrap:'wrap',gap:6,justifyContent:'center',marginTop:10}}>
             {(gym.styles||[gym.style||'Kampfsport']).filter(Boolean).map(s=>(
-              <div key={s} style={{padding:'4px 10px',borderRadius:20,background:(styleColors[s]||'#555')+'33',border:'1px solid '+(styleColors[s]||'#555')+'66',color:styleColors[s]||'#fff',fontSize:11,fontWeight:700}}>{s}</div>
+              <div key={s} style={{padding:'4px 10px',borderRadius:20,background:(styleColors[s]||'#647184')+'33',border:'1px solid '+(styleColors[s]||'#647184')+'66',color:styleColors[s]||'#fff',fontSize:11,fontWeight:700}}>{s}</div>
             ))}
           </div>
           </>)}
@@ -202,7 +202,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
             {[1,2,3,4,5].map(star=>(
               <button key={star} onClick={()=>rateGym(gymKey,star)}
                 style={{background:'none',border:'none',cursor:'pointer',fontSize:36,
-                  color:star<=userRating?'#D6A62A':'#ddd',
+                  color:star<=userRating?'#D4AF37':'#ddd',
                   transition:'transform 0.15s',padding:'0 2px'}}
                 onMouseEnter={e=>e.target.style.transform='scale(1.2)'}
                 onMouseLeave={e=>e.target.style.transform='scale(1)'}>
@@ -231,7 +231,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           </div>
           <div style={{background:card,borderRadius:12,padding:'12px',border:'1px solid '+border,textAlign:'center'}}>
             <div style={{fontSize:22,marginBottom:4}}>🏆</div>
-            <div style={{fontFamily:'Barlow Condensed,sans-serif',color:'#D6A62A',fontSize:24}}>{gym.founded}</div>
+            <div style={{fontFamily:'Barlow Condensed,sans-serif',color:'#D4AF37',fontSize:24}}>{gym.founded}</div>
             <div style={{color:sub,fontSize:10,letterSpacing:1}}>GEGRÜNDET</div>
           </div>
         </div>
@@ -289,9 +289,9 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           {session?(
             <div style={{marginBottom:14}}>
               <textarea value={commentText} onChange={e=>setCommentText(e.target.value)} placeholder='Wie war dein Training hier? Schreib eine Rezension...' rows={3}
-                style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid '+border,background:isDark?'#111':'#F5F6F8',color:text,fontSize:13,fontFamily:'Inter,sans-serif',resize:'none',boxSizing:'border-box'}}/>
+                style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid '+border,background:isDark?'#111':'#F3F5F7',color:text,fontSize:13,fontFamily:'Inter,sans-serif',resize:'none',boxSizing:'border-box'}}/>
               <button disabled={postingComment||!commentText.trim()} onClick={postComment}
-                style={{marginTop:8,padding:'9px 18px',borderRadius:8,background:postingComment||!commentText.trim()?'#A9B7C9':'#3A5F8F',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:postingComment||!commentText.trim()?'not-allowed':'pointer'}}>
+                style={{marginTop:8,padding:'9px 18px',borderRadius:8,background:postingComment||!commentText.trim()?'#89919D':'#345C85',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:postingComment||!commentText.trim()?'not-allowed':'pointer'}}>
                 {postingComment?'WIRD GEPOSTET...':'REZENSION POSTEN'}
               </button>
             </div>
@@ -316,7 +316,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
                     </div>
                     <div style={{color:sub,fontSize:12,marginTop:3,lineHeight:1.5,wordBreak:'break-word'}}>{c.comment}</div>
                     {session&&(c.user_id===session.userId||isAdmin)&&(
-                      <button onClick={()=>deleteComment(c.id)} style={{marginTop:4,background:'none',border:'none',color:'#3A5F8F',fontSize:10,cursor:'pointer',padding:0}}>Löschen</button>
+                      <button onClick={()=>deleteComment(c.id)} style={{marginTop:4,background:'none',border:'none',color:'#345C85',fontSize:10,cursor:'pointer',padding:0}}>Löschen</button>
                     )}
                   </div>
                 </div>

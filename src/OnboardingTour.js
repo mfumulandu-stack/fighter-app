@@ -18,7 +18,7 @@ function OnboardingTour({ onFinish, darkMode }) {
   return (
     <div style={{
       position: 'fixed', inset: 0, zIndex: 999,
-      background: darkMode ? '#080F1B' : '#101E35',
+      background: darkMode ? '#0B1420' : '#101E35',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       padding: '32px 24px',

@@ -12,8 +12,8 @@ class RootErrorBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <div style={{ minHeight: '100vh', background: '#080F1B', color: '#fff', padding: 24, fontFamily: 'monospace', fontSize: 13 }}>
-          <div style={{ color: '#EF4438', fontSize: 18, fontWeight: 700, marginBottom: 12 }}>⚠️ Die App ist abgestürzt</div>
+        <div style={{ minHeight: '100vh', background: '#0B1420', color: '#fff', padding: 24, fontFamily: 'monospace', fontSize: 13 }}>
+          <div style={{ color: '#C94C4C', fontSize: 18, fontWeight: 700, marginBottom: 12 }}>⚠️ Die App ist abgestürzt</div>
           <div style={{ marginBottom: 16, fontFamily: 'sans-serif' }}>Bitte mach einen Screenshot von dieser Seite und schick ihn an den Support.</div>
           <div style={{ background: '#7b1010', padding: 12, borderRadius: 8, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: '50vh', overflow: 'auto' }}>
             {String(this.state.error && this.state.error.message)}
@@ -21,7 +21,7 @@ class RootErrorBoundary extends React.Component {
             {String((this.state.error && this.state.error.stack) || '').slice(0, 1500)}
           </div>
           <button onClick={() => { window.location.reload(); }}
-            style={{ marginTop: 16, padding: '12px 24px', background: '#3A5F8F', color: '#fff', border: 'none', borderRadius: 8, fontSize: 15, fontWeight: 700 }}>
+            style={{ marginTop: 16, padding: '12px 24px', background: '#345C85', color: '#fff', border: 'none', borderRadius: 8, fontSize: 15, fontWeight: 700 }}>
             Neu laden
           </button>
         </div>

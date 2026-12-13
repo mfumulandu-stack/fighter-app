@@ -15,7 +15,7 @@ function GymVerifyModal({appLang,onClose,gymCodeInput,setGymCodeInput,gymVerifyE
   const bg=darkMode?'rgba(0,0,0,0.85)':'rgba(0,0,0,0.6)';
   const card='#fff';
   const text='#101E35';
-  const sub=darkMode?'#A9B7C9':'#89919D';
+  const sub=darkMode?'#89919D':'#89919D';
 
   async function verify(){
     const code=gymCodeInput.trim().toUpperCase();
@@ -86,7 +86,7 @@ function GymVerifyModal({appLang,onClose,gymCodeInput,setGymCodeInput,gymVerifyE
   return(
     <div style={{position:'fixed',inset:0,background:bg,zIndex:500,display:'flex',alignItems:'center',justifyContent:'center',padding:'20px'}}>
       <div style={{background:card,borderRadius:20,width:'100%',maxWidth:360,overflow:'hidden',boxShadow:'0 20px 60px rgba(0,0,0,0.3)'}}>
-        <div style={{background:'linear-gradient(135deg,#101E35,#3A5F8F)',padding:'20px 20px 18px'}}>
+        <div style={{background:'linear-gradient(135deg,#101E35,#345C85)',padding:'20px 20px 18px'}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
             <div>
               <div className='rj' style={{color:'#fff',fontSize:20,letterSpacing:2}}>{L('GYM VERIFIZIEREN', 'VERIFY GYM', 'VÉRIFIER LA SALLE', 'VERIFICAR GIMNASIO')}</div>
@@ -101,23 +101,23 @@ function GymVerifyModal({appLang,onClose,gymCodeInput,setGymCodeInput,gymVerifyE
             <div>
               <div style={{background:darkMode?'#0a1f0a':'#f0faf0',borderRadius:12,padding:'16px',border:'1px solid #27ae6044',textAlign:'center',marginBottom:16}}>
                 <div style={{fontSize:40,marginBottom:8}}>{gymVerified.gymEmoji}</div>
-                <div style={{color:'#22C55E',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{L('✅ VERIFIZIERTES MITGLIED', '✅ VERIFIED MEMBER', '✅ MEMBRE VÉRIFIÉ', '✅ MIEMBRO VERIFICADO')}</div>
+                <div style={{color:'#36966B',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{L('✅ VERIFIZIERTES MITGLIED', '✅ VERIFIED MEMBER', '✅ MEMBRE VÉRIFIÉ', '✅ MIEMBRO VERIFICADO')}</div>
                 <div style={{color:text,fontWeight:700,fontSize:14,marginTop:4}}>{gymVerified.gymName}</div>
                 <div style={{color:sub,fontSize:12,marginTop:2}}>📍 {gymVerified.gymCity}</div>
                 <div style={{color:'#bbb',fontSize:10,marginTop:6}}>{L('Seit', 'Since', 'Depuis', 'Desde')}: {new Date(gymVerified.verifiedAt).toLocaleDateString(L('de','en','fr','es'))}</div>
               </div>
               <div style={{color:sub,fontSize:12,textAlign:'center',marginBottom:14}}>{L('Dein Profil zeigt jetzt das ✅ Verifiziert-Badge', 'Your profile now shows the ✅ Verified badge', 'Ton profil affiche maintenant le badge ✅ Vérifié', 'Tu perfil ahora muestra la insignia ✅ Verificado')}</div>
-              <button onClick={removeVerification} style={{width:'100%',padding:'11px',borderRadius:10,background:'transparent',border:'1px solid #EF4438',color:'#EF4438',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:8}}>
+              <button onClick={removeVerification} style={{width:'100%',padding:'11px',borderRadius:10,background:'transparent',border:'1px solid #C94C4C',color:'#C94C4C',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:8}}>
                 {L('Verifizierung entfernen', 'Remove verification', 'Supprimer la vérification', 'Quitar verificación')}
               </button>
-              <button onClick={onClose} style={{width:'100%',padding:'11px',borderRadius:10,background:`linear-gradient(135deg,#3A5F8F,#EF4438)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
+              <button onClick={onClose} style={{width:'100%',padding:'11px',borderRadius:10,background:`linear-gradient(135deg,#345C85,#C94C4C)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>
                 {L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}
               </button>
             </div>
           ):(
             <div>
-              <div style={{background:darkMode?'#1f1f1f':'#f8f8f8',borderRadius:10,padding:'12px',marginBottom:16,border:'1px solid '+(darkMode?'#22324A':'#eee')}}>
-                <div style={{color:'#D6A62A',fontSize:12,fontWeight:700,marginBottom:6}}>{L('💡 WIE BEKOMME ICH DEN CODE?', '💡 HOW DO I GET THE CODE?', '💡 COMMENT OBTENIR LE CODE ?', '💡 ¿CÓMO CONSIGO EL CÓDIGO?')}</div>
+              <div style={{background:darkMode?'#1f1f1f':'#f8f8f8',borderRadius:10,padding:'12px',marginBottom:16,border:'1px solid '+(darkMode?'#29394B':'#D5DCE5')}}>
+                <div style={{color:'#D4AF37',fontSize:12,fontWeight:700,marginBottom:6}}>{L('💡 WIE BEKOMME ICH DEN CODE?', '💡 HOW DO I GET THE CODE?', '💡 COMMENT OBTENIR LE CODE ?', '💡 ¿CÓMO CONSIGO EL CÓDIGO?')}</div>
                 <div style={{color:sub,fontSize:12,lineHeight:1.6}}>
                   {L('Frage an der Rezeption deines Gyms nach dem ', 'Ask at your gym\'s front desk for the ', 'Demande à l\'accueil de ta salle le ', 'Pregunta en la recepción de tu gimnasio por el ')}<strong>{L('Fighter-App Code', 'Fighter App code', 'code Fighter App', 'código de Fighter App')}</strong>{L('. Der Code (6 bis 8 Zeichen) wird dir direkt mitgeteilt.', '. The code (6 to 8 characters) is given to you in person.', '. Le code (6 à 8 caractères) t\'est communiqué directement.', '. El código (de 6 a 8 caracteres) te lo dan directamente.')}
                 </div>
@@ -131,16 +131,16 @@ function GymVerifyModal({appLang,onClose,gymCodeInput,setGymCodeInput,gymVerifyE
                   onKeyDown={e=>e.key==='Enter'&&verify()}
                   placeholder={L('z.B. 3F9A1C2E', 'e.g. 3F9A1C2E', 'ex. 3F9A1C2E', 'p. ej. 3F9A1C2E')}
                   maxLength={8}
-                  style={{width:'100%',padding:'12px 10px',borderRadius:10,border:'2px solid '+(gymVerifyError?'#EF4438':darkMode?'#22324A':'#e0e0e0'),background:darkMode?'#111':'#F5F6F8',color:text,fontSize:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,letterSpacing:1.5,textAlign:'center',boxSizing:'border-box'}}
+                  style={{width:'100%',padding:'12px 10px',borderRadius:10,border:'2px solid '+(gymVerifyError?'#C94C4C':darkMode?'#29394B':'#D5DCE5'),background:darkMode?'#111':'#F3F5F7',color:text,fontSize:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,letterSpacing:1.5,textAlign:'center',boxSizing:'border-box'}}
                 />
-                {gymVerifyError&&<div style={{color:'#EF4438',fontSize:11,marginTop:6,textAlign:'center'}}>{gymVerifyError}</div>}
+                {gymVerifyError&&<div style={{color:'#C94C4C',fontSize:11,marginTop:6,textAlign:'center'}}>{gymVerifyError}</div>}
               </div>
 
               <button onClick={verify} disabled={gymCodeInput.length<6||verifying}
-                style={{width:'100%',padding:'13px',borderRadius:10,background:(gymCodeInput.length>=6&&!verifying)?'linear-gradient(135deg,#22C55E,#22C55E)':'#eee',border:'none',color:(gymCodeInput.length>=6&&!verifying)?'#fff':'#A9B7C9',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:(gymCodeInput.length>=6&&!verifying)?'pointer':'not-allowed',marginBottom:8}}>
+                style={{width:'100%',padding:'13px',borderRadius:10,background:(gymCodeInput.length>=6&&!verifying)?'linear-gradient(135deg,#36966B,#36966B)':'#D5DCE5',border:'none',color:(gymCodeInput.length>=6&&!verifying)?'#fff':'#89919D',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:(gymCodeInput.length>=6&&!verifying)?'pointer':'not-allowed',marginBottom:8}}>
                 {verifying?L('Prüfe...', 'Checking...', 'Vérification...', 'Comprobando...'):L('✅ VERIFIZIEREN', '✅ VERIFY', '✅ VÉRIFIER', '✅ VERIFICAR')}
               </button>
-              <button onClick={onClose} style={{width:'100%',padding:'10px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#22324A':'#eee'),color:'#A9B7C9',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
+              <button onClick={onClose} style={{width:'100%',padding:'10px',borderRadius:10,background:'transparent',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),color:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>
                 {L('Abbrechen', 'Cancel', 'Annuler', 'Cancelar')}
               </button>
             </div>
