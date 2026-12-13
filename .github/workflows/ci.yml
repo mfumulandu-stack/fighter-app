@@ -1,0 +1,56 @@
+# Automatische Pruefung bei jedem Push und Pull Request.
+# Deployt NICHTS: Vercel baut main weiterhin selbst, Supabase und iOS bleiben manuell.
+name: CI
+
+on:
+  push:
+    branches: [main, technical-maturity]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Tests, Build, Integritaet
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Abhaengigkeiten (exakt nach package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: Unit-Tests
+        run: npm test -- --watchAll=false
+        env:
+          CI: true
+      - name: Undefinierte Variablen (check:undef)
+        run: npm run check:undef
+      - name: Integritaet (kein service_role-Key, App.js-Struktur)
+        run: npm run check:integrity
+      - name: Produktions-Build
+        run: npm run build
+        env:
+          CI: true
+
+  sicherheit:
+    name: Abhaengigkeiten pruefen (nur Bericht)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (Laufzeit-Abhaengigkeiten)
+        run: npm audit --omit=dev --audit-level=critical || echo "::warning::npm audit meldet kritische Funde - siehe Log"
