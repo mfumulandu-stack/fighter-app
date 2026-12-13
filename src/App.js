@@ -38,7 +38,7 @@ import PhotoCropEditor from './PhotoCropEditor';
 import { sortEventsForApp } from './eventOrder';
 import { rankCompare } from './rankOrder';
 import CityPicker from './CityPicker';
-import { loadCityIndex, nearestCity } from './cityIndex';
+import { loadCityIndex, nearestCity, exactCity } from './cityIndex';
 import { matchDistanceKm } from './geoDist';
 import { checkMyPhotos, reportProfile, fetchPhotoNotice } from './photoCheck';
 import { LEARNED_MATCHING_ON, featuresOf, learnPrefs, learnedBonusKm, samplesFromSwipes } from './learnedMatch';
@@ -406,6 +406,18 @@ function MainApp(){
   const [feedbackText,setFeedbackText]=useState('');
   const [feedbackSent,setFeedbackSent]=useState(false);
   const [events,setEvents]=useState([]);
+  /* EVENT-NEARBY-PUSH */
+  // Event aus einer Push-Nachricht ("Ein Event in deiner Naehe"): nach dem Tippen
+  // zur Karte scrollen und kurz hervorheben, sobald die Events geladen sind.
+  const [focusEventId,setFocusEventId]=useState(null);
+  useEffect(()=>{
+    if(!focusEventId||tab!=='events')return;
+    const el=document.getElementById('event-'+focusEventId);
+    if(!el)return;
+    try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch{}
+    const t=setTimeout(()=>setFocusEventId(null),4000);
+    return()=>clearTimeout(t);
+  },[focusEventId,tab,events]);
   const [eventsLoading,setEventsLoading]=useState(false);
   const [showCreateEvent,setShowCreateEvent]=useState(false);
   const [friendPickerEventId,setFriendPickerEventId]=useState(null);
@@ -853,7 +865,7 @@ function MainApp(){
         try{
           const data=action?.notification?.data||{};
           if(data.type==='equipment'){setShowEquipment(true);}
-          else if(data.type==='event'){setTab('events');}
+          else if(data.type==='event'){setTab('events');if(data.event_id!=null&&data.event_id!=='')setFocusEventId(String(data.event_id));}
           else if(data.type==='news'){setShowNews(true);loadNews();}
           // Tippen auf die Bewertungs-Push = "Ja, ich bewerte" -> direkt zum Store
           else if(data.type==='rate'){openAppStoreReview();}
@@ -1589,9 +1601,9 @@ function MainApp(){
     if(!newEvent.title||!newEvent.city||!newEvent.event_date){showMsg(L('Titel, Stadt und Datum sind Pflicht', 'Title, city and date are required', 'Titre, ville et date sont obligatoires', 'Título, ciudad y fecha son obligatorios'));return;}
     setCreatingEvent(true);
     try{
-      await fetch(SUPA_URL+'/rest/v1/events',{
+      const evPostRes=await fetch(SUPA_URL+'/rest/v1/events',{
         method:'POST',
-        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},
+        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=representation'},
         body:JSON.stringify({
           creator_id:myProfile.id,
           title:newEvent.title,
@@ -1607,17 +1619,29 @@ function MainApp(){
           price_monthly:newEvent.priceMonthly?parseFloat(newEvent.priceMonthly):null
         })
       });
+      let evNewId=null;
+      try{const evRows=await evPostRes.json();evNewId=Array.isArray(evRows)&&evRows[0]?evRows[0].id:null;}catch{}
       setShowCreateEvent(false);
-      const evTitle=newEvent.title,evCity=newEvent.city,evType=newEvent.event_type;
+      const evCity=newEvent.city;
       setNewEvent({title:'',description:'',event_type:'Sparring',city:'',address:'',event_date:'',event_time:'',max_participants:10,styles:[],price:'',priceMonthly:''});
       await loadEvents(session);
       showMsg(L('Event erstellt!', 'Event created!', 'Événement créé !', '¡Evento creado!'));
-      // Alle Nutzer per Push ueber das neue Event benachrichtigen
-      fetch(SUPA_URL+'/functions/v1/broadcast-push',{
-        method:'POST',
-        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
-        body:JSON.stringify({title:'Neues Event: '+evType,body:evTitle+(evCity?' in '+evCity:'')+' - jetzt anmelden!',data:{type:'event'}})
-      }).catch(err=>console.error('event push',err));
+      // "Ein Event in deiner Naehe": nur Nutzer im Umkreis des Event-Ortes, nur mit
+      // erlaubten Benachrichtigungen. Die Pruefung laeuft serverseitig
+      // (Edge Function nearby-event-push); hier werden nur die Koordinaten des Ortes mitgegeben.
+      if(evNewId!==null&&evNewId!==undefined){
+        (async()=>{
+          try{
+            let coords={};
+            try{const idx=await loadCityIndex();const c=exactCity(idx,evCity);if(c)coords={lat:c.lat,lon:c.lon};}catch{}
+            await fetch(SUPA_URL+'/functions/v1/nearby-event-push',{
+              method:'POST',
+              headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token},
+              body:JSON.stringify({event_id:evNewId,...coords})
+            });
+          }catch(err){console.error('event push',err);}
+        })();
+      }
     }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
     setCreatingEvent(false);
   }
@@ -5263,7 +5287,7 @@ function MainApp(){
                   const color=typeColors[ev.event_type]||RED;
                   const isPast=ev.event_date&&new Date(ev.event_date)<new Date(new Date().toDateString());
                   return(
-                    <div key={ev.id} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,border:'1px solid '+(isPast?(darkMode?'#29394B':'#D5DCE5'):(isJoined?color+'44':(darkMode?'#29394B':'#D5DCE5'))),overflow:'hidden',opacity:isPast?0.6:1,boxShadow:isJoined&&!isPast?'0 2px 12px '+color+'22':'none'}}>
+                    <div key={ev.id} id={'event-'+ev.id} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,border:'1px solid '+(isPast?(darkMode?'#29394B':'#D5DCE5'):(isJoined?color+'44':(darkMode?'#29394B':'#D5DCE5'))),overflow:'hidden',opacity:isPast?0.6:1,boxShadow:isJoined&&!isPast?'0 2px 12px '+color+'22':'none',outline:String(focusEventId)===String(ev.id)?'2px solid #D4AF37':'none',outlineOffset:2}}>
                       <div style={{height:3,background:isPast?'#647184':color}}/>
                       <div style={{padding:'13px 14px'}}>
                         {/* TYPE + DATE */}
