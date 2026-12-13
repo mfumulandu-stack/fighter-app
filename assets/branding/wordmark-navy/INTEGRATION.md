@@ -1,6 +1,6 @@
 # FIGHTER 2.0 – Original Wordmark App Icon (Midnight Navy)
 
-Stand: Vorbereitung. Diese Dateien ersetzen **noch nichts** – das produktive Icon bleibt, bis es ausdrücklich freigegeben ist.
+Stand: freigegeben und eingebaut (13.12.2026, Branch `fighter-2-design`). iOS-AppIcon, Android-Mipmaps und Hintergrundfarbe, alle Web-Icons unter `public/icons/`, Favicons, `manifest.json` (any + maskable) und `index.html` (Cache-Buster `?v=3`) sind umgestellt. Splash-Bilder sind unverändert.
 
 - Schrift: Barlow Condensed ExtraBold Italic (Wortmarke des 2.0-Designs, `.fwm` in `src/styles.js`). Im Repository gab es keine eigene Logo-Datei; der Schriftzug wird dort als Text gesetzt.
 - Farben: Hintergrund #080F1B, Schrift #F5F6F8. Keine Verläufe, Schatten, Symbole oder Untertitel.
