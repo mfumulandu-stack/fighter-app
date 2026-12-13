@@ -9,6 +9,8 @@ import { authSignOut, dbInsert, dbUpdate, dbSelect, adminFetch, uploadPhoto } fr
 import { safeLocalNotification } from './notifications';
 import ChatOverlay from './ChatOverlay';
 import GymDetailScreen from './GymDetailScreen';
+import LineIcon from './LineIcon';
+import { createPortal } from 'react-dom';
 import EquipmentScreen from './EquipmentScreen';
 import { T } from './translations';
 import AdminPanel from './AdminPanel';
@@ -283,6 +285,8 @@ function MainApp(){
   const [fightHistory,setFightHistory]=useState(()=>{try{return JSON.parse(localStorage.getItem('fighter_history')||'[]')}catch{return []}});
   const [historyPublic,setHistoryPublic]=useState(()=>{try{return localStorage.getItem('fighter_history_public')==='true'}catch{return false}});
   const [editMode,setEditMode]=useState(false);
+  const [profPage,setProfPage]=useState(null); // Unterseite im Profil-Reiter
+  const [settOpen,setSettOpen]=useState(null); // aufgeklappter Punkt in den Einstellungen
   const [editProfile,setEditProfile]=useState({});
   const [savingEdit,setSavingEdit]=useState(false);
   const [showGymVerify,setShowGymVerify]=useState(false);
@@ -3536,7 +3540,28 @@ function MainApp(){
     </div>
   );
 
-  const tabs=[['swipe','🥊',t.fight],['chat','unread',t.chat],['ranking','🏆',t.rang],['gyms','🏋️',t.gyms],['stats','👤',t.profil]];
+  const toggleNotifications=async()=>{
+                if(!('Notification' in window)){showMsg(L('Nicht unterstützt', 'Not supported', 'Non pris en charge', 'No compatible'));return;}
+                if(Notification.permission==='granted'){showMsg('Benachrichtigungen aktiv 🔔');}
+                else if(Notification.permission==='denied'){showMsg('In Browser-Einstellungen erlauben');}
+                else{const p=await Notification.requestPermission();showMsg(p==='granted'?'Aktiviert! 🔔':'Abgelehnt');}
+              };
+  const deleteAccountFlow=()=>{
+                  if(!window.confirm(L('Account wirklich löschen?', 'Really delete account?', 'Supprimer vraiment le compte ?', '¿Eliminar realmente la cuenta?')))return;
+                  if(!window.confirm(L('Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden!', 'Are you sure? This action cannot be undone!', 'Es-tu sûr ? Cette action est irréversible !', '¿Seguro? ¡Esta acción no se puede deshacer!')))return;
+                  (async()=>{
+                    try{
+                      await fetch(SUPA_URL+'/rest/v1/swipes?swiper_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
+                      await fetch(SUPA_URL+'/rest/v1/matches?profile_a_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
+                      await fetch(SUPA_URL+'/rest/v1/matches?profile_b_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
+                      await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
+                      try{localStorage.clear();}catch{}
+                      setSession(null);setMyProfile(null);setShowMenu(false);
+                    }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
+                  })();
+                };
+  function gymCoverOf(x){if(!x)return null;if(x.cover_url)return x.cover_url;const d=(dbGyms||[]).find(dg=>dg.name===x.name);return d&&d.cover_url?d.cover_url:null;}
+  const tabs=[['swipe','🥊',t.fight],['chat','unread',t.chat],['ranking','🏆',t.rang],['gyms','GYMPIN',t.gyms],['stats','👤',t.profil]];
 
   return(
     <ErrorBoundary>
@@ -3593,12 +3618,7 @@ function MainApp(){
               <div style={{height:1,background:darkMode?'#222':'#efefef',margin:'8px 18px'}}/>
 
               {/* BENACHRICHTIGUNGEN */}
-              <div onClick={async()=>{
-                if(!('Notification' in window)){showMsg(L('Nicht unterstützt', 'Not supported', 'Non pris en charge', 'No compatible'));return;}
-                if(Notification.permission==='granted'){showMsg('Benachrichtigungen aktiv 🔔');}
-                else if(Notification.permission==='denied'){showMsg('In Browser-Einstellungen erlauben');}
-                else{const p=await Notification.requestPermission();showMsg(p==='granted'?'Aktiviert! 🔔':'Abgelehnt');}
-              }} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
+              <div onClick={toggleNotifications} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
                 onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#222':'#f0f0f0'}
                 onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <div style={{display:'flex',alignItems:'center',gap:12}}>
@@ -3663,20 +3683,7 @@ function MainApp(){
                     <div style={{color:darkMode?'#ccc':'#555',fontSize:12,fontWeight:500}}>{item.label}</div>
                   </div>
                 ))}
-                <div onClick={()=>{
-                  if(!window.confirm(L('Account wirklich löschen?', 'Really delete account?', 'Supprimer vraiment le compte ?', '¿Eliminar realmente la cuenta?')))return;
-                  if(!window.confirm(L('Bist du sicher? Diese Aktion kann nicht rückgängig gemacht werden!', 'Are you sure? This action cannot be undone!', 'Es-tu sûr ? Cette action est irréversible !', '¿Seguro? ¡Esta acción no se puede deshacer!')))return;
-                  (async()=>{
-                    try{
-                      await fetch(SUPA_URL+'/rest/v1/swipes?swiper_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/matches?profile_a_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/matches?profile_b_id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      await fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+session.userId,{method:'DELETE',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}});
-                      try{localStorage.clear();}catch{}
-                      setSession(null);setMyProfile(null);setShowMenu(false);
-                    }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
-                  })();
-                }}
+                <div onClick={deleteAccountFlow}
                   style={{display:'flex',alignItems:'center',gap:12,padding:'9px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
                   onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#222':'#f0f0f0'}
                   onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
@@ -4534,32 +4541,34 @@ function MainApp(){
                 </div>
               );
             })()}
-            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,textAlign:'center',boxShadow:'0 1px 4px rgba(0,0,0,0.06)',position:'relative'}}>
+            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,textAlign:'center',boxShadow:'0 1px 4px rgba(0,0,0,0.06)',position:'relative',overflow:'hidden'}}>
+              <div aria-hidden='true' style={{position:'absolute',left:0,right:0,top:0,height:150,overflow:'hidden',backgroundColor:darkMode?'#111':'#2a2a2a'}}><div style={{position:'absolute',inset:0,backgroundImage:avatarPreview?`url("${avatarPreview}")`:'none',backgroundSize:'cover',backgroundPosition:'center',filter:'blur(14px) brightness(0.5)',transform:'scale(1.3)'}}/></div>
+              <div aria-hidden='true' style={{position:'absolute',left:0,right:0,top:0,height:151,background:'linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0) 45%,'+(darkMode?'#1a1a1a':'#fff')+' 100%)'}}/>
               <div style={{position:'absolute',top:12,right:12,display:'flex',gap:6,alignItems:'center'}}>
                 <button onClick={()=>{
                   const shareText=`⚔️ ${profile.name} ${L('auf Fighter','on Fighter','sur Fighter','en Fighter')}\n${profile.style} · ${profile.weightClass?profile.weightClass.split(' (')[0]:''}\n📍 ${profile.city}\n\n${L('Finde mich und andere Kämpfer in deiner Nähe auf Fighter:','Find me and other fighters near you on Fighter:','Trouve-moi et d\'autres combattants près de chez toi sur Fighter :','Encuéntrame a mí y a otros luchadores cerca de ti en Fighter:')}`;
                   shareLink({title:'Fighter — '+profile.name,text:shareText,url:inviteUrl(myProfile?.id),onCopied:()=>showMsg(L('Profil-Link kopiert! 📋', 'Profile link copied! 📋', 'Lien du profil copié ! 📋', '¡Enlace del perfil copiado! 📋'))});
-                }} style={{background:'none',border:'none',color:darkMode?'#666':'#aaa',fontSize:16,cursor:'pointer',padding:'4px'}}>
+                }} style={{background:'none',border:'none',color:'rgba(255,255,255,0.85)',fontSize:16,cursor:'pointer',padding:'4px'}}>
                   🔗
                 </button>
-                <button onClick={()=>{setEditProfile({});setEditMode(true);}} style={{background:'none',border:'none',color:darkMode?'#666':'#aaa',fontSize:20,cursor:'pointer',padding:'4px 4px',letterSpacing:2}}>
+                <button onClick={()=>{setEditProfile({});setEditMode(true);}} style={{background:'none',border:'none',color:'rgba(255,255,255,0.85)',fontSize:20,cursor:'pointer',padding:'4px 4px',letterSpacing:2}}>
                   ···
                 </button>
               </div>
               <div style={{position:'relative',display:'inline-block',marginBottom:10}}>
                 <label style={{cursor:'pointer'}}>
                   <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
-                  <div style={{width:160,height:160,borderRadius:16,background:'#f0f0f0',border:'3px solid '+(avatarPreview?RED:'#ddd'),overflow:'hidden',margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                  <div style={{width:128,height:128,borderRadius:'50%',background:darkMode?'#2a2a2a':'#f0f0f0',border:'3px solid '+(darkMode?'#1a1a1a':'#fff'),boxShadow:'0 6px 22px rgba(0,0,0,0.35)',overflow:'hidden',margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'center'}}>
                     {uploading?<div style={{fontSize:24}} className='spin'>⏳</div>:avatarPreview?<img loading="lazy" src={avatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt='avatar'/>:<div style={{fontSize:32}}>👤</div>}
                   </div>
-                  <div style={{position:'absolute',bottom:0,right:0,background:RED,borderRadius:'50%',width:24,height:24,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12}}>📷</div>
+                  <div style={{position:'absolute',bottom:4,right:4,background:RED,borderRadius:'50%',width:30,height:30,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',border:'2px solid '+(darkMode?'#1a1a1a':'#fff')}}><LineIcon name='camera' size={15} stroke={2.2}/></div>
                 </label>
               </div>
-              <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:24,letterSpacing:2}}>{profile.name}</div>
-              <div style={{display:'flex',alignItems:'center',gap:6,marginTop:2,justifyContent:'center',flexWrap:'wrap'}}><span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.style}</span>{profile.style&&profile.weightClass&&<span style={{color:'#aaa',fontSize:13}}>·</span>}<span style={{color:RED,fontSize:13,fontWeight:600}}>{profile.weightClass?profile.weightClass.split(' (')[0]:''}</span>{profile.gender&&profile.gender!=='male'&&<span style={{background:profile.gender==='female'?'#e8197818':'#8e44ad18',borderRadius:20,padding:'2px 8px',color:profile.gender==='female'?'#e81978':'#8e44ad',fontSize:11,fontWeight:700}}>{profile.gender==='female'?'♀️ Frau':'⚧️ Divers'}</span>}</div>
-              <div style={{color:darkMode?'#666':'#999',fontSize:11,marginTop:3}}>📍 {profile.city} - 🏋️ {profile.gym} · {({'DE':'🇩🇪','AT':'🇦🇹','CH':'🇨🇭','FR':'🇫🇷','GB':'🇬🇧','US':'🇺🇸','NL':'🇳🇱','BE':'🇧🇪','IT':'🇮🇹','ES':'🇪🇸'}[profile.country||'DE']||'🌍')}</div>
-              <div style={{display:'inline-flex',alignItems:'center',gap:5,background:profile.isPro?'#d4a01718':'#2980b918',border:'1px solid '+(profile.isPro?'#d4a01744':'#2980b944'),borderRadius:20,padding:'3px 10px',marginTop:6,marginRight:4}}>
-                <span style={{color:profile.isPro?'#d4a017':'#2980b9',fontSize:11,fontWeight:700}}>{profile.isPro?'⭐ PROFI':'🥋 AMATEUR'}</span>
+              <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:24,letterSpacing:1,display:'flex',alignItems:'center',justifyContent:'center',gap:7}}>{profile.name}{(myProfile?.record_verified==='verified')&&<span title='Verifiziert' style={{width:20,height:20,borderRadius:'50%',background:RED,color:'#fff',display:'inline-flex',alignItems:'center',justifyContent:'center'}}><LineIcon name='check' size={13} stroke={3}/></span>}</div>
+              <div style={{display:'flex',alignItems:'center',gap:6,marginTop:2,justifyContent:'center',flexWrap:'wrap'}}><span style={{color:darkMode?'#ccc':'#555',fontSize:13,fontWeight:600}}>{profile.style}</span>{profile.style&&profile.weightClass&&<span style={{color:'#aaa',fontSize:13}}>·</span>}<span style={{color:darkMode?'#ccc':'#555',fontSize:13,fontWeight:600}}>{profile.weightClass?profile.weightClass.split(' (')[0]:''}</span>{profile.gender&&profile.gender!=='male'&&<span style={{background:profile.gender==='female'?'#e8197818':'#8e44ad18',borderRadius:20,padding:'2px 8px',color:profile.gender==='female'?'#e81978':'#8e44ad',fontSize:11,fontWeight:700}}>{profile.gender==='female'?'♀️ Frau':'⚧️ Divers'}</span>}</div>
+              <div style={{color:darkMode?'#999':'#888',fontSize:12,marginTop:4,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><LineIcon name='pinsmall' size={13}/>{[profile.city,profile.gym].filter(Boolean).join(' · ')}</div>
+              <div style={{display:'inline-flex',alignItems:'center',gap:5,background:'transparent',border:'1px solid '+(darkMode?'#444':'#ccc'),borderRadius:20,padding:'3px 12px',marginTop:8,marginRight:4}}>
+                <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:11,fontWeight:700,letterSpacing:1}}>{profile.isPro?'PROFI':'AMATEUR'}</span>
               </div>
               {gymVerified&&(
                 <div style={{display:'inline-flex',alignItems:'center',gap:5,background:'#27ae6018',border:'1px solid #27ae6044',borderRadius:20,padding:'3px 10px',marginTop:6}}>
@@ -4570,6 +4579,25 @@ function MainApp(){
               {profile.bio&&<div style={{color:'#aaa',fontSize:12,marginTop:6,fontStyle:'italic'}}>'{profile.bio}'</div>}
             </div>
 
+            {/* STATS-ZEILE */}
+            <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),borderRadius:14,padding:'14px 4px',marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
+              {[[L('Siege','Wins','Victoires','Victorias'),stats.wins],[L('Niederl.','Losses','Défaites','Derrotas'),stats.losses],[L('Unentsch.','Draws','Nuls','Empates'),stats.draws],['KOs',stats.ko]].map(([lbl,val],k)=>(
+                <div key={lbl} style={{textAlign:'center',borderLeft:k?'1px solid '+(darkMode?'#2a2a2a':'#eee'):'none'}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:26,lineHeight:1}}>{val}</div>
+                  <div style={{color:darkMode?'#888':'#999',fontSize:11,marginTop:4}}>{lbl}</div>
+                </div>
+              ))}
+            </div>
+            {/* PROFIL-MENUE */}
+            <div style={{background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),borderRadius:14,overflow:'hidden',marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
+              {[['record','swords',L('Fight Record','Fight record','Palmarès','Récord de combate')],['stats','chart',L('Statistiken & Entwicklung','Stats & progress','Statistiques & progression','Estadísticas y progreso')],['rewards','gift',L('Rewards & Partner','Rewards & partners','Récompenses & partenaires','Recompensas y socios')],['settings','settings',L('Einstellungen','Settings','Paramètres','Ajustes')]].map(([k,ic,lbl],n)=>(
+                <button key={k} onClick={()=>{tapLight();setProfPage(k);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'15px 16px',background:'transparent',border:'none',borderTop:n?'1px solid '+(darkMode?'#2a2a2a':'#eee'):'none',cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}>
+                  <LineIcon name={ic} size={19} color={darkMode?'#ddd':'#333'}/>
+                  <span style={{flex:1,fontSize:14,fontWeight:600}}>{lbl}</span>
+                  <LineIcon name='chevron' size={18} color={darkMode?'#666':'#bbb'}/>
+                </button>
+              ))}
+            </div>
             {/* GALERIE */}
             <div style={{marginBottom:9}}>
               <div style={{color:darkMode?'#888':'#999',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>📸 FOTOS ({myGallery.length}/3)</div>
@@ -4595,24 +4623,13 @@ function MainApp(){
               </div>
             </div>
 
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:7,marginBottom:9}}>
-              {[[L('SIEGE', 'WINS', 'VICTOIRES', 'VICTORIAS'),stats.wins,'#27ae60'],[L('NIEDERLAGEN', 'LOSSES', 'DÉFAITES', 'DERROTAS'),stats.losses,RED],[L('UNENTSCHIEDEN', 'DRAWS', 'NULS', 'EMPATES'),stats.draws,'#d4a017']].map(([label,val,color])=>(
-                <div key={label} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'13px 5px',textAlign:'center',border:'1px solid '+color+'33',boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
-                  <div className='rj' style={{color:color,fontSize:36,lineHeight:1}}>{val}</div>
-                  <div style={{color:'#bbb',fontSize:10,letterSpacing:1,marginTop:3}}>{label}</div>
+            {profPage==='record'&&createPortal(
+              <div style={{position:'fixed',inset:0,zIndex:45,background:darkMode?'#0d0d0d':'#f5f5f7',overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))'}}>
+                <div style={{maxWidth:420,margin:'0 auto'}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
+                  <button onClick={()=>setProfPage(null)} style={{background:'none',border:'none',cursor:'pointer',padding:'6px 4px',display:'flex',alignItems:'center',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='back' size={22}/></button>
+                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:1}}>{L('Fight Record','Fight record','Palmarès','Récord de combate')}</div>
                 </div>
-              ))}
-            </div>
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:7,marginBottom:9}}>
-              {[['KO / TKO',stats.ko,RED,'KO-Rate: '+kr+'%',kr],['SIEGRATE',wr+'%','#27ae60',tf+' Kaempfe',wr]].map(([label,val,color,sub,pct])=>(
-                <div key={label} style={{background:'#fff',borderRadius:12,padding:'13px',border:'1px solid '+color+'22',boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
-                  <div style={{color:'#bbb',fontSize:10,letterSpacing:2}}>{label}</div>
-                  <div className='rj' style={{color:color,fontSize:30,marginTop:3}}>{val}</div>
-                  <div style={{color:'#ccc',fontSize:10,marginTop:2}}>{sub}</div>
-                  <div style={{marginTop:6,height:3,background:'#f0f0f0',borderRadius:2}}><div style={{height:'100%',width:pct+'%',background:`linear-gradient(90deg,${color},${color}88)`,borderRadius:2}}/></div>
-                </div>
-              ))}
-            </div>
             <div style={{background:'#fff',borderRadius:12,padding:'13px',border:'1px solid #eee',marginBottom:9}}>
               <div style={{color:'#ccc',fontSize:10,letterSpacing:2,marginBottom:11}}>{L('REKORD BEARBEITEN', 'EDIT RECORD', 'MODIFIER LE PALMARÈS', 'EDITAR RÉCORD')}</div>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:5}}>
@@ -4629,55 +4646,7 @@ function MainApp(){
             <button onClick={saveProfile} disabled={saving} style={{width:'100%',padding:'14px',borderRadius:10,background:saving?'#eee':`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:saving?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:17,letterSpacing:2,cursor:saving?'not-allowed':'pointer',transition:'all 0.2s'}}>
               {saving?t.saving:t.saveProfil}
             </button>
-            {/* FREUNDE EINLADEN / REWARD-SYSTEM */}
-            <div style={{marginTop:11,background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.06)'}}>
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('🎁 FREUNDE EINLADEN', '🎁 INVITE FRIENDS', '🎁 INVITER DES AMIS', '🎁 INVITA A AMIGOS')}</div>
-                <div style={{color:RED,fontSize:13,fontWeight:700}}>{myProfile?.referral_count||0} {(myProfile?.referral_count||0)===1?'Freund':'Freunde'}</div>
-              </div>
-              <div style={{color:darkMode?'#999':'#666',fontSize:12,marginBottom:12,lineHeight:1.4}}>
-                {L('Lade Freunde mit deinem Link ein. Jeder, der sich registriert und sein Profil fertig anlegt, schaltet dir den nächsten Marken-Rabattcode bei Equipment und Supplements frei.','Invite friends with your link. Everyone who signs up and completes their profile unlocks your next brand discount code in Equipment and Supplements.',"Invite des amis avec ton lien. Chaque personne qui s'inscrit et termine son profil débloque pour toi le prochain code de remise de marque dans Équipement et Compléments.",'Invita a amigos con tu enlace. Cada persona que se registre y complete su perfil te desbloquea el siguiente código de descuento de marca en Equipamiento y Suplementos.')}
-              </div>
-              {myProfile?.id&&(
-                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert! 📋', 'Code copied! 📋', 'Code copié ! 📋', '¡Código copiado! 📋'));}}
-                  style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px dashed '+RED+'88',marginBottom:10,cursor:'pointer'}}>
-                  <div>
-                    <div style={{color:darkMode?'#999':'#777',fontSize:10,letterSpacing:1}}>{L('DEIN EINLADUNGSCODE', 'YOUR INVITE CODE', 'TON CODE D\'INVITATION', 'TU CÓDIGO DE INVITACIÓN')}</div>
-                    <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:4}}>{inviteCodeOf(myProfile.id)}</div>
-                  </div>
-                  <div style={{color:RED,fontSize:11,fontWeight:700}}>{L('KOPIEREN', 'COPY', 'COPIER', 'COPIAR')}</div>
-                </div>
-              )}
-              <button onClick={()=>{
-                const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
-                const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
-                if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
-                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'));}
-              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
-                {L('🔗 EINLADUNGSLINK TEILEN', '🔗 SHARE INVITE LINK', '🔗 PARTAGER LE LIEN D\'INVITATION', '🔗 COMPARTIR ENLACE DE INVITACIÓN')}
-              </button>
-              <div style={{display:'flex',flexDirection:'column',gap:8}}>
-                {[['🛒 Equipment','equipment',()=>{setShowEquipment(true);}],['💊 Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
-                  const refCount=myProfile?.referral_count||0;
-                  const cat=rewardBrands[key]||{order:[],labelByKey:{}};
-                  const total=cat.order.length;
-                  const unlockedN=Math.min(refCount,total);
-                  const nextBrandKey=unlockedN<total?cat.order[unlockedN]:null;
-                  const nextBrandLabel=nextBrandKey?cat.labelByKey[nextBrandKey]:null;
-                  return (
-                    <div key={key} onClick={openScreen} role='button' style={{padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer'}}>
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                        <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>{label}</span>
-                        <span style={{color:total>0&&unlockedN===total?'#27ae60':RED,fontSize:12,fontWeight:700}}>{unlockedN}/{total} Marken</span>
-                      </div>
-                      {total===0&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>{L('Noch keine Marken-Rabatte hier', 'No brand discounts here yet', 'Pas encore de remises de marques ici', 'Aún no hay descuentos de marcas aquí')}</div>}
-                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>🔒 Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
-                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('✅ Alle Marken-Codes freigeschaltet!', '✅ All brand codes unlocked!', '✅ Tous les codes de marque sont débloqués !', '✅ ¡Todos los códigos de marca desbloqueados!')}</div>}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+
             {/* VERIFIZIERTER KAMPFREKORD */}
             <div id='record-verify-box' style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginTop:8,marginBottom:8}}>
               <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:10}}>{L('🏅 KAMPFREKORD VERIFIZIEREN', '🏅 VERIFY FIGHT RECORD', '🏅 VÉRIFIER LE PALMARÈS', '🏅 VERIFICAR RÉCORD DE COMBATE')}</div>
@@ -4709,55 +4678,25 @@ function MainApp(){
                 </div>
               </label>
             </div>
-            {/* STANDORT */}
-            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':(darkMode?'#2a2a2a':'#eee')),marginTop:10}}>
-              <div style={{display:'flex',alignItems:'center',gap:12}}>
-                <div style={{width:40,height:40,borderRadius:10,background:locationSource==='gps'?'#27ae6018':locationSource==='ip'?'#2980b918':'#f5f5f5',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':'#eee'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>
-                  📍
                 </div>
-                <div style={{flex:1}}>
-                  <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>
-                    {locationSource==='gps'?'GPS Standort aktiv ✅':locationSource==='ip'?'Standort via IP 🌐':'Kein Standort'}
-                  </div>
-                  <div style={{color:locationSource==='gps'?'#27ae60':locationSource==='ip'?'#2980b9':'#aaa',fontSize:11,marginTop:1}}>
-                    {locationSource==='gps'?'Genauer Standort — beste Matching-Ergebnisse':locationSource==='ip'?L('Ungefährer Standort — GPS für bessere Ergebnisse aktivieren', 'Approximate location — enable GPS for better results', 'Position approximative — active le GPS pour de meilleurs résultats', 'Ubicación aproximada: activa el GPS para mejores resultados'):L('GPS aktivieren für besseres Matching', 'Enable GPS for better matching', 'Active le GPS pour un meilleur matching', 'Activa el GPS para un mejor matching')}
-                  </div>
-                  {myLat&&myLon&&<div style={{color:'#ccc',fontSize:10,marginTop:2}}>{myLat.toFixed(4)}, {myLon.toFixed(4)}</div>}
+              </div>,document.body
+            )}
+            {profPage==='stats'&&createPortal(
+              <div style={{position:'fixed',inset:0,zIndex:45,background:darkMode?'#0d0d0d':'#f5f5f7',overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))'}}>
+                <div style={{maxWidth:420,margin:'0 auto'}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
+                  <button onClick={()=>setProfPage(null)} style={{background:'none',border:'none',cursor:'pointer',padding:'6px 4px',display:'flex',alignItems:'center',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='back' size={22}/></button>
+                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:1}}>{L('Statistiken & Entwicklung','Stats & progress','Statistiques & progression','Estadísticas y progreso')}</div>
                 </div>
-              </div>
-              <div style={{marginTop:12}}>
-                <div style={{color:darkMode?'#aaa':'#777',fontSize:11,fontWeight:600,marginBottom:6}}>{L('Stadt ändern', 'Change city', 'Changer de ville', 'Cambiar ciudad')}</div>
-                <CityPicker L={L} showGps={false} placeholder={L('z.B. Berlin', 'e.g. Berlin', 'ex. Berlin', 'p. ej. Berlín')} value={profile.city} onType={v=>setProfile(p=>({...p,city:v}))} onPick={saveCityChoice}/>
-              </div>
-              {locationSource!=='gps'&&(
-                <button onClick={getGPSLocation} disabled={locationLoading}
-                  style={{width:'100%',marginTop:12,padding:'11px',borderRadius:10,background:locationLoading?'#eee':'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:locationLoading?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:locationLoading?'not-allowed':'pointer'}}>
-                  {locationLoading?L('GPS wird ermittelt...', 'Getting GPS location...', 'Localisation GPS en cours...', 'Obteniendo ubicación GPS...'):L('📍 PRÄZISEN STANDORT AKTIVIEREN', '📍 ENABLE PRECISE LOCATION', '📍 ACTIVER LA POSITION PRÉCISE', '📍 ACTIVAR UBICACIÓN PRECISA')}
-                </button>
-              )}
-              {locationSource==='gps'&&(
-                <button onClick={()=>{
-                  setLocationSource('city');setMyLat(null);setMyLon(null);
-                  if(session&&myProfile){
-                    fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{method:'PATCH',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},body:JSON.stringify({lat:null,lon:null,location_source:'city'})});
-                  }
-                  showMsg('GPS Standort entfernt');
-                }} style={{width:'100%',marginTop:12,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'DM Sans,sans-serif',fontSize:12,cursor:'pointer'}}>
-                  {L('GPS zurücksetzen', 'Reset GPS', 'Réinitialiser le GPS', 'Restablecer GPS')}
-                </button>
-              )}
-            </div>
-
-            {/* GYM VERIFIZIERUNG */}
-            <div onClick={()=>setShowGymVerify(true)} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(gymVerified?'#27ae6044':(darkMode?'#2a2a2a':'#eee')),marginTop:10,cursor:'pointer',display:'flex',alignItems:'center',gap:12}}>
-              <div style={{width:40,height:40,borderRadius:10,background:gymVerified?'#27ae6018':'#f5f5f5',border:'1px solid '+(gymVerified?'#27ae6044':'#eee'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>
-                {gymVerified?gymVerified.gymEmoji:'🏅'}
-              </div>
-              <div style={{flex:1}}>
-                <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>{gymVerified?t.gymVerified2:t.gymVerify}</div>
-                <div style={{color:gymVerified?'#27ae60':'#aaa',fontSize:11,marginTop:1}}>{gymVerified?gymVerified.gymName+' · '+gymVerified.gymCity:t.gymCodeEnter}</div>
-              </div>
-              <div style={{color:'#bbb',fontSize:18}}>›</div>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:7,marginBottom:9}}>
+              {[['KO / TKO',stats.ko,RED,'KO-Rate: '+kr+'%',kr],['SIEGRATE',wr+'%','#27ae60',tf+' Kaempfe',wr]].map(([label,val,color,sub,pct])=>(
+                <div key={label} style={{background:'#fff',borderRadius:12,padding:'13px',border:'1px solid '+color+'22',boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
+                  <div style={{color:'#bbb',fontSize:10,letterSpacing:2}}>{label}</div>
+                  <div className='rj' style={{color:color,fontSize:30,marginTop:3}}>{val}</div>
+                  <div style={{color:'#ccc',fontSize:10,marginTop:2}}>{sub}</div>
+                  <div style={{marginTop:6,height:3,background:'#f0f0f0',borderRadius:2}}><div style={{height:'100%',width:pct+'%',background:`linear-gradient(90deg,${color},${color}88)`,borderRadius:2}}/></div>
+                </div>
+              ))}
             </div>
             {/* TRAININGS-HISTORIE */}
             <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:10}}>
@@ -4837,6 +4776,145 @@ function MainApp(){
                 })}
               </div>
             )}
+                </div>
+              </div>,document.body
+            )}
+            {profPage==='rewards'&&createPortal(
+              <div style={{position:'fixed',inset:0,zIndex:45,background:darkMode?'#0d0d0d':'#f5f5f7',overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))'}}>
+                <div style={{maxWidth:420,margin:'0 auto'}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
+                  <button onClick={()=>setProfPage(null)} style={{background:'none',border:'none',cursor:'pointer',padding:'6px 4px',display:'flex',alignItems:'center',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='back' size={22}/></button>
+                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:1}}>{L('Rewards & Partner','Rewards & partners','Récompenses & partenaires','Recompensas y socios')}</div>
+                </div>
+            {/* FREUNDE EINLADEN / REWARD-SYSTEM */}
+            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'16px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.06)'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
+                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:15,letterSpacing:1}}>{L('🎁 FREUNDE EINLADEN', '🎁 INVITE FRIENDS', '🎁 INVITER DES AMIS', '🎁 INVITA A AMIGOS')}</div>
+                <div style={{color:RED,fontSize:13,fontWeight:700}}>{myProfile?.referral_count||0} {(myProfile?.referral_count||0)===1?'Freund':'Freunde'}</div>
+              </div>
+              <div style={{color:darkMode?'#999':'#666',fontSize:12,marginBottom:12,lineHeight:1.4}}>
+                {L('Lade Freunde mit deinem Link ein. Jeder, der sich registriert und sein Profil fertig anlegt, schaltet dir den nächsten Marken-Rabattcode bei Equipment und Supplements frei.','Invite friends with your link. Everyone who signs up and completes their profile unlocks your next brand discount code in Equipment and Supplements.',"Invite des amis avec ton lien. Chaque personne qui s'inscrit et termine son profil débloque pour toi le prochain code de remise de marque dans Équipement et Compléments.",'Invita a amigos con tu enlace. Cada persona que se registre y complete su perfil te desbloquea el siguiente código de descuento de marca en Equipamiento y Suplementos.')}
+              </div>
+              {myProfile?.id&&(
+                <div onClick={()=>{try{navigator.clipboard?.writeText(inviteCodeOf(myProfile.id));}catch{}showMsg(L('Code kopiert! 📋', 'Code copied! 📋', 'Code copié ! 📋', '¡Código copiado! 📋'));}}
+                  style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px dashed '+RED+'88',marginBottom:10,cursor:'pointer'}}>
+                  <div>
+                    <div style={{color:darkMode?'#999':'#777',fontSize:10,letterSpacing:1}}>{L('DEIN EINLADUNGSCODE', 'YOUR INVITE CODE', 'TON CODE D\'INVITATION', 'TU CÓDIGO DE INVITACIÓN')}</div>
+                    <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:22,letterSpacing:4}}>{inviteCodeOf(myProfile.id)}</div>
+                  </div>
+                  <div style={{color:RED,fontSize:11,fontWeight:700}}>{L('KOPIEREN', 'COPY', 'COPIER', 'COPIAR')}</div>
+                </div>
+              )}
+              <button onClick={()=>{
+                const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
+                const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
+                if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
+                else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert! 📋', 'Invite link copied! 📋', 'Lien d\'invitation copié ! 📋', '¡Enlace de invitación copiado! 📋'));}
+              }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},${LIGHT_RED})`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer',marginBottom:12}}>
+                {L('🔗 EINLADUNGSLINK TEILEN', '🔗 SHARE INVITE LINK', '🔗 PARTAGER LE LIEN D\'INVITATION', '🔗 COMPARTIR ENLACE DE INVITACIÓN')}
+              </button>
+              <div style={{display:'flex',flexDirection:'column',gap:8}}>
+                {[['🛒 Equipment','equipment',()=>{setShowEquipment(true);}],['💊 Supplements','supplement',()=>{setShowSupplements(true);}]].map(([label,key,openScreen])=>{
+                  const refCount=myProfile?.referral_count||0;
+                  const cat=rewardBrands[key]||{order:[],labelByKey:{}};
+                  const total=cat.order.length;
+                  const unlockedN=Math.min(refCount,total);
+                  const nextBrandKey=unlockedN<total?cat.order[unlockedN]:null;
+                  const nextBrandLabel=nextBrandKey?cat.labelByKey[nextBrandKey]:null;
+                  return (
+                    <div key={key} onClick={openScreen} role='button' style={{padding:'10px 12px',borderRadius:10,background:darkMode?'#111':'#f5f5f7',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer'}}>
+                      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                        <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>{label}</span>
+                        <span style={{color:total>0&&unlockedN===total?'#27ae60':RED,fontSize:12,fontWeight:700}}>{unlockedN}/{total} Marken</span>
+                      </div>
+                      {total===0&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>{L('Noch keine Marken-Rabatte hier', 'No brand discounts here yet', 'Pas encore de remises de marques ici', 'Aún no hay descuentos de marcas aquí')}</div>}
+                      {total>0&&nextBrandLabel&&<div style={{color:darkMode?'#777':'#999',fontSize:11,marginTop:3}}>🔒 Nächster Code: {nextBrandLabel} (ab {unlockedN+1} {unlockedN+1===1?'Freund':'Freunden'})</div>}
+                      {total>0&&!nextBrandLabel&&<div style={{color:'#27ae60',fontSize:11,marginTop:3}}>{L('✅ Alle Marken-Codes freigeschaltet!', '✅ All brand codes unlocked!', '✅ Tous les codes de marque sont débloqués !', '✅ ¡Todos los códigos de marca desbloqueados!')}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+                </div>
+              </div>,document.body
+            )}
+            {profPage==='settings'&&createPortal(
+              <div style={{position:'fixed',inset:0,zIndex:45,background:darkMode?'#0d0d0d':'#f5f5f7',overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))'}}>
+                <div style={{maxWidth:420,margin:'0 auto'}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
+                  <button onClick={()=>setProfPage(null)} style={{background:'none',border:'none',cursor:'pointer',padding:'6px 4px',display:'flex',alignItems:'center',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='back' size={22}/></button>
+                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:20,letterSpacing:1}}>{L('Einstellungen','Settings','Paramètres','Ajustes')}</div>
+                </div>
+            <div style={{background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),borderRadius:14,overflow:'hidden',marginBottom:11}}>
+            <button onClick={()=>setSettOpen(o=>o==='konto'?null:'konto')} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'none',cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='user' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Konto','Account','Compte','Cuenta')}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            {settOpen==='konto'&&(<div style={{padding:'0 16px 6px 47px'}}>
+              <button onClick={()=>{setProfPage(null);setEditProfile({});setEditMode(true);}} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{L('Profil bearbeiten','Edit profile','Modifier le profil','Editar perfil')}</button>
+              <button onClick={()=>setShowGymVerify(true)} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{gymVerified?t.gymVerified2+' · '+gymVerified.gymName:t.gymVerify}</button>
+              <button onClick={()=>setShowPwChange(true)} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{t.changePw}</button>
+              <button onClick={deleteAccountFlow} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:'#e74c3c',fontSize:13,fontWeight:500,cursor:'pointer'}}>{t.deleteAccount}</button>
+            </div>)}
+            <button onClick={toggleNotifications} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='bell' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Benachrichtigungen','Notifications','Notifications','Notificaciones')}</span><span style={{width:36,height:20,borderRadius:10,background:(typeof Notification!=='undefined'&&Notification.permission==='granted')?RED:(darkMode?'#444':'#ccc'),position:'relative',flexShrink:0,marginRight:4}}><span style={{position:'absolute',top:3,left:(typeof Notification!=='undefined'&&Notification.permission==='granted')?19:3,width:14,height:14,borderRadius:'50%',background:'#fff'}}/></span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            <button onClick={()=>setShowDatenschutz(true)} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='shield' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Datenschutz','Privacy','Confidentialité','Privacidad')}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            <button onClick={()=>setSettOpen(o=>o==='lang'?null:'lang')} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='globe' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Sprache','Language','Langue','Idioma')}</span><span style={{color:darkMode?'#888':'#999',fontSize:13,marginRight:2}}>{({DE:'Deutsch',EN:'English',FR:'Français',ES:'Español'})[appLang]||appLang}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            {settOpen==='lang'&&(<div style={{display:'flex',gap:6,padding:'0 16px 12px 47px',flexWrap:'wrap'}}>{[['DE','Deutsch'],['EN','English'],['FR','Français'],['ES','Español']].map(([lg,nm])=>(<button key={lg} onClick={()=>{setAppLang(lg);saveLangChoice(lg);}} style={{padding:'6px 12px',borderRadius:16,border:'1px solid '+(appLang===lg?RED:(darkMode?'#333':'#ddd')),background:appLang===lg?RED:'transparent',color:appLang===lg?'#fff':(darkMode?'#ccc':'#555'),fontSize:12,fontWeight:600,cursor:'pointer'}}>{nm}</button>))}</div>)}
+            <button onClick={()=>{try{localStorage.setItem('fighter_dark_manual','true');}catch{}setDarkMode(d=>!d);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='moon' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Design','Appearance','Apparence','Apariencia')}</span><span style={{color:darkMode?'#888':'#999',fontSize:13,marginRight:2}}>{darkMode?L('Dunkel','Dark','Sombre','Oscuro'):L('Hell','Light','Clair','Claro')}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            </div>
+            <div style={{color:darkMode?'#888':'#999',fontSize:11,letterSpacing:1,fontWeight:600,margin:'4px 4px 6px'}}>{L('STANDORT','LOCATION','LOCALISATION','UBICACIÓN')}</div>
+            {/* STANDORT */}
+            <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:14,padding:'14px 16px',border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':(darkMode?'#2a2a2a':'#eee')),marginTop:10}}>
+              <div style={{display:'flex',alignItems:'center',gap:12}}>
+                <div style={{width:40,height:40,borderRadius:10,background:locationSource==='gps'?'#27ae6018':locationSource==='ip'?'#2980b918':(darkMode?'#2a2a2a':'#f5f5f5'),border:'1px solid '+(locationSource==='gps'?'#27ae6044':locationSource==='ip'?'#2980b944':'#eee'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>
+                  📍
+                </div>
+                <div style={{flex:1}}>
+                  <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>
+                    {locationSource==='gps'?'GPS Standort aktiv ✅':locationSource==='ip'?'Standort via IP 🌐':'Kein Standort'}
+                  </div>
+                  <div style={{color:locationSource==='gps'?'#27ae60':locationSource==='ip'?'#2980b9':'#aaa',fontSize:11,marginTop:1}}>
+                    {locationSource==='gps'?'Genauer Standort — beste Matching-Ergebnisse':locationSource==='ip'?L('Ungefährer Standort — GPS für bessere Ergebnisse aktivieren', 'Approximate location — enable GPS for better results', 'Position approximative — active le GPS pour de meilleurs résultats', 'Ubicación aproximada: activa el GPS para mejores resultados'):L('GPS aktivieren für besseres Matching', 'Enable GPS for better matching', 'Active le GPS pour un meilleur matching', 'Activa el GPS para un mejor matching')}
+                  </div>
+                  {myLat&&myLon&&<div style={{color:'#ccc',fontSize:10,marginTop:2}}>{myLat.toFixed(4)}, {myLon.toFixed(4)}</div>}
+                </div>
+              </div>
+              <div style={{marginTop:12}}>
+                <div style={{color:darkMode?'#aaa':'#777',fontSize:11,fontWeight:600,marginBottom:6}}>{L('Stadt ändern', 'Change city', 'Changer de ville', 'Cambiar ciudad')}</div>
+                <CityPicker L={L} showGps={false} placeholder={L('z.B. Berlin', 'e.g. Berlin', 'ex. Berlin', 'p. ej. Berlín')} value={profile.city} onType={v=>setProfile(p=>({...p,city:v}))} onPick={saveCityChoice}/>
+              </div>
+              {locationSource!=='gps'&&(
+                <button onClick={getGPSLocation} disabled={locationLoading}
+                  style={{width:'100%',marginTop:12,padding:'11px',borderRadius:10,background:locationLoading?'#eee':RED,border:'none',color:locationLoading?'#aaa':'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:locationLoading?'not-allowed':'pointer'}}>
+                  {locationLoading?L('GPS wird ermittelt...', 'Getting GPS location...', 'Localisation GPS en cours...', 'Obteniendo ubicación GPS...'):L('📍 PRÄZISEN STANDORT AKTIVIEREN', '📍 ENABLE PRECISE LOCATION', '📍 ACTIVER LA POSITION PRÉCISE', '📍 ACTIVAR UBICACIÓN PRECISA')}
+                </button>
+              )}
+              {locationSource==='gps'&&(
+                <button onClick={()=>{
+                  setLocationSource('city');setMyLat(null);setMyLon(null);
+                  if(session&&myProfile){
+                    fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+myProfile.id,{method:'PATCH',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},body:JSON.stringify({lat:null,lon:null,location_source:'city'})});
+                  }
+                  showMsg('GPS Standort entfernt');
+                }} style={{width:'100%',marginTop:12,padding:'9px',borderRadius:10,background:'transparent',border:'1px solid #e74c3c44',color:'#e74c3c',fontFamily:'DM Sans,sans-serif',fontSize:12,cursor:'pointer'}}>
+                  {L('GPS zurücksetzen', 'Reset GPS', 'Réinitialiser le GPS', 'Restablecer GPS')}
+                </button>
+              )}
+            </div>
+
+            <div style={{background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),borderRadius:14,overflow:'hidden',marginBottom:11}}>
+            <button onClick={()=>setShowFeedback(true)} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'none',cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='help' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Hilfe & Support','Help & support','Aide & support','Ayuda y soporte')}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            <button onClick={()=>setSettOpen(o=>o==='about'?null:'about')} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#1a1a1a'}}><LineIcon name='info' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Über Fighter','About Fighter','À propos de Fighter','Acerca de Fighter')}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            {settOpen==='about'&&(<div style={{padding:'0 16px 6px 47px'}}>
+              <button onClick={()=>setShowImpressum(true)} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{t.impressum}</button>
+              <button onClick={()=>setShowAGB(true)} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{t.agb}</button>
+              <button onClick={()=>setShowDatenschutz(true)} style={{display:'block',width:'100%',textAlign:'left',padding:'10px 0',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:darkMode?'#ccc':'#444',fontSize:13,fontWeight:500,cursor:'pointer'}}>{t.privacy}</button>
+            </div>)}
+            {isAdmin&&(
+            <button onClick={()=>{setProfPage(null);setShowAdmin(true);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer',textAlign:'left',color:RED}}><LineIcon name='admin' size={19} color={darkMode?'#ddd':'#333'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{'Admin Panel'}</span><LineIcon name='chevron' size={17} color={darkMode?'#666':'#bbb'}/></button>
+            )}
+            </div>
+            <button onClick={handleLogout} style={{width:'100%',padding:'14px',borderRadius:14,background:darkMode?'#1a1a1a':'#fff',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),color:RED,fontSize:14,fontWeight:700,cursor:'pointer'}}>{L('Abmelden','Log out','Se déconnecter','Cerrar sesión')}</button>
+                </div>
+              </div>,document.body
+            )}
           </div>
         )}
 
@@ -4882,8 +4960,8 @@ function MainApp(){
                     return(
                       <div key={g.k} onClick={()=>openGym(g)} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:isTop3?(darkMode?'#1f1a10':'#fffbf0'):(darkMode?'#1a1a1a':'#fff'),borderRadius:12,marginBottom:6,border:'1px solid '+(isTop3?'#d4a01744':(darkMode?'#2a2a2a':'#eee')),boxShadow:isTop3?'0 2px 8px rgba(212,160,23,0.12)':'none',cursor:'pointer'}}>
                         <div style={{fontSize:isTop3?26:18,width:32,textAlign:'center',flexShrink:0}}>{isTop3?medal[i]:<span className='rj' style={{color:'#bbb'}}>#{i+1}</span>}</div>
-                        <div style={{width:38,height:38,borderRadius:8,background:darkMode?'#2a2a2a':'#f5f5f5',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
-                          {(gymLogos[g.code]?.logo_url||g.logo_url)?<img loading="lazy" src={gymLogos[g.code]?.logo_url||g.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#bbb',fontSize:10,textAlign:'center',fontWeight:700,lineHeight:1.2}}>{(g.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
+                        <div style={{width:48,height:48,borderRadius:10,background:darkMode?'#2a2a2a':'#f5f5f5',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
+                          {(gymCoverOf(g)||gymLogos[g.code]?.logo_url||g.logo_url)?<img loading="lazy" src={gymCoverOf(g)||gymLogos[g.code]?.logo_url||g.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#bbb',fontSize:10,textAlign:'center',fontWeight:700,lineHeight:1.2}}>{(g.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
                         </div>
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{color:isTop3?(darkMode?'#ffd700':'#b8860b'):(darkMode?'#fff':'#1a1a1a'),fontWeight:700,fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{g.name}</div>
@@ -4915,8 +4993,8 @@ function MainApp(){
                     {rest.map((gym,i)=>(
                       <div key={gym.k} onClick={()=>openGym(gym)} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:darkMode?'#1a1a1a':'#fff',borderRadius:12,border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),cursor:'pointer'}}>
                         <div style={{fontSize:i+6>=100?13:18,width:32,textAlign:'center',flexShrink:0}}><span className='rj' style={{color:'#bbb'}}>#{i+6}</span></div>
-                        <div style={{width:38,height:38,borderRadius:8,background:darkMode?'#2a2a2a':'#f5f5f5',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
-                          {(gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#bbb',fontSize:10,textAlign:'center',fontWeight:700,lineHeight:1.2}}>{(gym.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
+                        <div style={{width:48,height:48,borderRadius:10,background:darkMode?'#2a2a2a':'#f5f5f5',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>
+                          {(gymCoverOf(gym)||gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymCoverOf(gym)||gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#bbb',fontSize:10,textAlign:'center',fontWeight:700,lineHeight:1.2}}>{(gym.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
                         </div>
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{gym.name||''}</div>
@@ -5007,7 +5085,7 @@ function MainApp(){
                       .map((gym,i)=>(
                       <div key={i} onClick={()=>openGym(gym)} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'13px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),boxShadow:'0 1px 4px rgba(0,0,0,0.05)',cursor:'pointer'}}>
                         <div style={{display:'flex',gap:11,alignItems:'flex-start'}}>
-                          <div style={{width:46,height:46,borderRadius:10,background:darkMode?'#2a2a2a':'#f0f0f0',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>{(gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#aaa',fontSize:10,fontWeight:700,textAlign:'center',lineHeight:1.2}}>{(gym.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}</div>
+                          <div style={{width:56,height:56,borderRadius:12,background:darkMode?'#2a2a2a':'#f0f0f0',border:'1px solid '+(darkMode?'#333':'#e0e0e0'),display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden'}}>{(gymCoverOf(gym)||gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymCoverOf(gym)||gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:<div style={{color:'#aaa',fontSize:10,fontWeight:700,textAlign:'center',lineHeight:1.2}}>{(gym.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}</div>
                           <div style={{flex:1}}>
                             <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:15}}>{gym.name||''}</div>
                             <div style={{color:darkMode?'#aaa':'#888',fontSize:11,marginTop:1}}>📍 {gym.address||gym.city||''}</div>
@@ -5450,7 +5528,7 @@ function MainApp(){
                 </div>
                 {(profile.record_verified||myProfile?.record_verified)!=='pending'&&(
                   <>
-                    <button onClick={()=>{setTab('stats');setTimeout(()=>{const el=document.getElementById('record-verify-box');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},200);}} style={{padding:'9px 20px',borderRadius:8,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
+                    <button onClick={()=>{setTab('stats');setProfPage('record');setTimeout(()=>{const el=document.getElementById('record-verify-box');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},200);}} style={{padding:'9px 20px',borderRadius:8,background:'linear-gradient(135deg,#27ae60,#2ecc71)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}}>
                       {L('NACHWEIS HOCHLADEN', 'UPLOAD PROOF', 'CHARGER UN JUSTIFICATIF', 'SUBIR COMPROBANTE')}
                     </button>
                     {(myProfile?.wins||0)+(myProfile?.losses||0)+(myProfile?.draws||0)===0&&(
@@ -5576,7 +5654,7 @@ function MainApp(){
       </div>
 
       <div style={{position:'fixed',bottom:0,left:0,right:0,background:darkMode?'#1a1a1a':'#fff',borderTop:'1px solid '+(darkMode?'#2a2a2a':'#e8e8e8'),display:editMode?'none':'flex',height:'calc(60px + env(safe-area-inset-bottom))',paddingBottom:'env(safe-area-inset-bottom)',zIndex:50,boxShadow:'0 -2px 12px rgba(0,0,0,0.06)'}}>
-        {tabs.map(([id,iconOrKey,label])=>{const icon=iconOrKey==='unread'?'💬':iconOrKey;const showBadge=iconOrKey==='unread'&&unreadCount>0&&tab!=='chat';return(<button key={id} onClick={()=>{tapLight();setTab(id);if(id==='chat'){dbMatches.forEach(m=>localStorage.setItem('fighter_last_read_'+m.id,new Date().toISOString()));setUnreadCount(0);}}} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'transparent',border:'none',cursor:'pointer',gap:2,borderTop:tab===id?'2px solid '+RED:'2px solid transparent',transition:'all 0.2s',position:'relative'}}><div style={{position:'relative',display:'inline-block'}}><div style={{fontSize:15,opacity:tab===id?1:0.4}}>{icon}</div>{showBadge&&<div style={{position:'absolute',top:-3,right:-5,width:14,height:14,borderRadius:'50%',background:RED,border:'1.5px solid '+(darkMode?'#0d0d0d':'#f5f5f7'),display:'flex',alignItems:'center',justifyContent:'center'}}><span style={{color:'#fff',fontSize:7,fontWeight:700}}>{unreadCount>9?'9+':unreadCount}</span></div>}</div><div style={{color:tab===id?RED:(darkMode?'#666':'#aaa'),fontSize:10,fontFamily:'DM Sans,sans-serif',fontWeight:700,textTransform:'uppercase',letterSpacing:0.5}}>{label}</div></button>);})}
+        {tabs.map(([id,iconOrKey,label])=>{const icon=iconOrKey==='unread'?'💬':iconOrKey;const showBadge=iconOrKey==='unread'&&unreadCount>0&&tab!=='chat';return(<button key={id} onClick={()=>{tapLight();setProfPage(null);setTab(id);if(id==='chat'){dbMatches.forEach(m=>localStorage.setItem('fighter_last_read_'+m.id,new Date().toISOString()));setUnreadCount(0);}}} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'transparent',border:'none',cursor:'pointer',gap:2,borderTop:tab===id?'2px solid '+RED:'2px solid transparent',transition:'all 0.2s',position:'relative'}}><div style={{position:'relative',display:'inline-block'}}><div style={{fontSize:15,opacity:tab===id?1:0.4,display:'flex',justifyContent:'center'}}>{icon==='GYMPIN'?<LineIcon name='pin' size={17} stroke={2.2} color={tab===id?RED:(darkMode?'#fff':'#1a1a1a')}/>:icon}</div>{showBadge&&<div style={{position:'absolute',top:-3,right:-5,width:14,height:14,borderRadius:'50%',background:RED,border:'1.5px solid '+(darkMode?'#0d0d0d':'#f5f5f7'),display:'flex',alignItems:'center',justifyContent:'center'}}><span style={{color:'#fff',fontSize:7,fontWeight:700}}>{unreadCount>9?'9+':unreadCount}</span></div>}</div><div style={{color:tab===id?RED:(darkMode?'#666':'#aaa'),fontSize:10,fontFamily:'DM Sans,sans-serif',fontWeight:700,textTransform:'uppercase',letterSpacing:0.5}}>{label}</div></button>);})}
       </div>
 
       {/* GYM VERIFY OVERLAY */}

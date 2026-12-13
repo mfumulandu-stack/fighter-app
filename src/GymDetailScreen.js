@@ -32,6 +32,8 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
   const [editPhone,setEditPhone]=useState(gym.phone||'');
   const [editHours,setEditHours]=useState(gym.hours||'');
   const [saving,setSaving]=useState(false);
+  const [coverUrl,setCoverUrl]=useState(gym.cover_url||'');
+  const [coverBusy,setCoverBusy]=useState(false);
   const SUPA_URL='https://uykdrmymjvqgebsmndme.supabase.co';
   const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5a2RybXltanZxZ2Vic21uZG1lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NzgzNDMsImV4cCI6MjA5MjI1NDM0M30.evhJ-C3jNPkcofVMOR50HHKR9KZ3w1k2TmY-N3jQFzk';
   // Kommentare/Rezensionen unter den Öffnungszeiten (siehe weiter unten im
@@ -93,7 +95,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
   return(
     <div style={{position:'fixed',inset:0,background:bg,zIndex:250,overflowY:'auto',display:'flex',flexDirection:'column'}}>
       {/* HEADER */}
-      <div style={{background:`linear-gradient(135deg,#1a1a1a,#2d2d2d)`,padding:'0 0 20px',flexShrink:0}}>
+      <div style={{background:coverUrl?`linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 35%,rgba(0,0,0,0.88) 100%),url("${coverUrl}") center/cover no-repeat #1a1a1a`:`linear-gradient(135deg,#1a1a1a,#2d2d2d)`,padding:coverUrl?'0 0 22px':'0 0 20px',minHeight:coverUrl?300:0,display:'flex',flexDirection:'column',justifyContent:'space-between',flexShrink:0}}>
         <div style={{display:'flex',alignItems:'center',padding:'calc(14px + env(safe-area-inset-top)) 16px 0',gap:10}}>
           <button onClick={onClose} style={{background:'rgba(255,255,255,0.1)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'6px 12px',fontFamily:'Rajdhani,sans-serif',fontWeight:700}}>←</button>
           <div style={{flex:1}}/>
@@ -121,6 +123,32 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
                 </div>
               ))}
               <textarea value={editDesc} onChange={e=>setEditDesc(e.target.value)} rows={3} placeholder='Beschreibung' style={{padding:'6px 8px',borderRadius:6,border:'1px solid rgba(255,255,255,0.2)',background:'rgba(255,255,255,0.1)',color:'#fff',fontSize:12,outline:'none',resize:'none',marginTop:4}}/>
+              {/* Titelbild Upload */}
+              <label style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',borderRadius:8,border:'2px dashed rgba(255,255,255,0.3)',cursor:coverBusy?'wait':'pointer',color:'rgba(255,255,255,0.7)',fontSize:12}}>
+                {coverBusy?'Titelbild wird hochgeladen…':(coverUrl?'Titelbild ersetzen':'Titelbild hochladen')}
+                <input type='file' accept='image/*' style={{display:'none'}} disabled={coverBusy} onChange={async(e)=>{
+                  const file=e.target.files?.[0];e.target.value='';if(!file||!session)return;
+                  if(!gym.id){alert('Ein Titelbild geht nur bei Gyms aus der Datenbank.');return;}
+                  setCoverBusy(true);
+                  try{
+                    const blob=await new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Bild konnte nicht gelesen werden')),'image/jpeg',0.85);};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Bild konnte nicht gelesen werden'));};img.src=u;});
+                    const path='gyms/'+(gym.code||gym.id)+'_cover_'+Date.now()+'.jpg';
+                    const up=await fetch(SUPA_URL+'/storage/v1/object/avatars/'+path,{method:'POST',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token,'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});
+                    if(!up.ok){alert('Titelbild-Upload fehlgeschlagen ('+up.status+').');setCoverBusy(false);return;}
+                    const url=SUPA_URL+'/storage/v1/object/public/avatars/'+path;
+                    const pr=await fetch(SUPA_URL+'/rest/v1/gyms?id=eq.'+gym.id,{method:'PATCH',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},body:JSON.stringify({cover_url:url})});
+                    if(!pr.ok){alert('Bild hochgeladen, aber nicht gespeichert ('+pr.status+'). Fehlt die Spalte cover_url? SQL 16_gym_cover.sql ausführen.');setCoverBusy(false);return;}
+                    setCoverUrl(url);
+                    if(onGymUpdate)await onGymUpdate();
+                  }catch(err){alert('Fehler: '+err.message);}
+                  setCoverBusy(false);
+                }}/>
+              </label>
+              {coverUrl&&<button onClick={async()=>{
+                if(!gym.id||!window.confirm('Titelbild entfernen?'))return;
+                const pr=await fetch(SUPA_URL+'/rest/v1/gyms?id=eq.'+gym.id,{method:'PATCH',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+session.token,Prefer:'return=minimal'},body:JSON.stringify({cover_url:null})});
+                if(pr.ok){setCoverUrl('');if(onGymUpdate)await onGymUpdate();}else alert('Entfernen fehlgeschlagen ('+pr.status+').');
+              }} style={{padding:'7px 10px',borderRadius:8,border:'1px solid rgba(255,255,255,0.25)',background:'transparent',color:'rgba(255,255,255,0.7)',fontSize:12,cursor:'pointer',textAlign:'left'}}>Titelbild entfernen</button>}
               {/* Logo Upload */}
               <label style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',borderRadius:8,border:'2px dashed rgba(255,255,255,0.3)',cursor:'pointer',color:'rgba(255,255,255,0.7)',fontSize:12}}>
                 📷 Logo hochladen
