@@ -11,6 +11,8 @@
 
 import { useState, useEffect } from 'react';
 import { shareLink, inviteUrl } from './growth';
+import { gymDestination, mapsSearchUrl, mapsRouteUrl, ratingDistribution } from './gymDetailHelpers';
+/* GYM-DETAIL-2 */
 
 function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfile,onGymUpdate,rateGym,onClose,darkMode}){
   if(!gym)return(<div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:250,display:'flex',alignItems:'center',justifyContent:'center'}}><button onClick={onClose} style={{padding:'12px 24px',background:'#345C85',color:'#fff',border:'none',borderRadius:10,fontSize:16,cursor:'pointer'}}>Zurück</button></div>);
@@ -42,6 +44,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
   // und sich unabhängig voneinander ändern können soll.
   const [comments,setComments]=useState([]);
   const [loadingComments,setLoadingComments]=useState(true);
+  const [commentsErr,setCommentsErr]=useState(false);
   const [commentText,setCommentText]=useState('');
   const [postingComment,setPostingComment]=useState(false);
   useEffect(()=>{
@@ -50,8 +53,8 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
     fetch(SUPA_URL+'/rest/v1/gym_comments?gym_key=eq.'+encodeURIComponent(gymKey)+'&order=created_at.desc',{
       headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
     }).then(r=>r.json()).then(data=>{
-      if(!cancelled)setComments(Array.isArray(data)?data:[]);
-    }).catch(e=>console.error('gym_comments laden',e)).finally(()=>{if(!cancelled)setLoadingComments(false);});
+      if(!cancelled){setComments(Array.isArray(data)?data:[]);setCommentsErr(!Array.isArray(data));}
+    }).catch(e=>{console.error('gym_comments laden',e);if(!cancelled)setCommentsErr(true);}).finally(()=>{if(!cancelled)setLoadingComments(false);});
     return()=>{cancelled=true;};
   },[gymKey]);
   async function postComment(){
@@ -87,6 +90,21 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
       else{alert('Löschen fehlgeschlagen ('+res.status+').');}
     }catch(e){alert('Fehler: '+e.message);}
   }
+  // Verteilung der Sterne (5..1) aus ALLEN Bewertungen dieses Gyms, nicht nur eine Seite.
+  const [dist,setDist]=useState([0,0,0,0,0]);
+  const [distErr,setDistErr]=useState(false);
+  const distKey=((gymRatings[gymKey]||{}).count||0)+':'+((gymRatings[gymKey]||{}).userRating||0);
+  useEffect(()=>{
+    let cancelled=false;
+    fetch(SUPA_URL+'/rest/v1/gym_ratings?gym_key=eq.'+encodeURIComponent(gymKey)+'&select=stars&limit=5000',{
+      headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
+    }).then(r=>r.json()).then(rows=>{
+      if(cancelled)return;
+      if(Array.isArray(rows)){setDist(ratingDistribution(rows));setDistErr(false);}else setDistErr(true);
+    }).catch(()=>{if(!cancelled)setDistErr(true);});
+    return()=>{cancelled=true;};
+  },[gymKey,distKey]);
+  const destination=gymDestination(gym);
   const r=gymRatings[gymKey];
   const userRating=r?.userRating||0;
   const avgRating=r&&r.count>0?(r.total/r.count):gym.rating;
@@ -183,7 +201,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
             </div>
           ):(<>
           <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:26,color:'#fff',letterSpacing:1,lineHeight:1.2}}>{editName||gym.name}</div>
-          <div style={{color:'rgba(255,255,255,0.6)',fontSize:12,marginTop:6}}>📍 {editCity||gym.city} · gegründet {gym.founded||''}</div>
+          <div style={{color:'rgba(255,255,255,0.6)',fontSize:12,marginTop:6}}>📍 {editCity||gym.city}{gym.founded?' · gegründet '+gym.founded:''}</div>
           <div style={{display:'flex',flexWrap:'wrap',gap:6,justifyContent:'center',marginTop:10}}>
             {(gym.styles||[gym.style||'Kampfsport']).filter(Boolean).map(s=>(
               <div key={s} style={{padding:'4px 10px',borderRadius:20,background:(styleColors[s]||'#647184')+'33',border:'1px solid '+(styleColors[s]||'#647184')+'66',color:styleColors[s]||'#fff',fontSize:11,fontWeight:700}}>{s}</div>
@@ -214,6 +232,16 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
             {userRating>0?`Deine Bewertung: ${userRating} Stern${userRating>1?'e':''} · `:'Noch nicht bewertet · '}
             {ratingCount>0?`${ratingCount} Bewertung${ratingCount>1?'en':''} · Ø ${avgRating.toFixed(1)}`:'Sei der Erste!'}
           </div>
+          {!distErr&&dist.some(n=>n>0)&&(
+            <div style={{marginTop:14,textAlign:'left'}} aria-label='Verteilung der Bewertungen'>
+              {[5,4,3,2,1].map(st=>{const n=dist[st-1];const mx=Math.max(1,...dist);return(
+                <div key={st} style={{display:'grid',gridTemplateColumns:'30px 1fr 30px',alignItems:'center',gap:8,margin:'6px 0'}}>
+                  <span style={{color:sub,fontSize:12}}>{st} ★</span>
+                  <div style={{height:8,borderRadius:4,background:isDark?'#182637':'#E8EDF2',overflow:'hidden'}}><div style={{width:(n/mx*100)+'%',height:'100%',background:'#D4AF37',borderRadius:4}}/></div>
+                  <span style={{color:sub,fontSize:12,textAlign:'right'}}>{n}</span>
+                </div>);})}
+            </div>
+          )}
         </div>
 
         {/* ÜBER DAS GYM */}
@@ -265,6 +293,21 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           </div>
         </div>
 
+        {/* STANDORT */}
+        <div style={{background:card,borderRadius:20,padding:'16px',border:'1px solid '+border,marginBottom:12}}>
+          <div style={{fontFamily:'Barlow Condensed,sans-serif',color:text,fontSize:13,letterSpacing:2,marginBottom:12}}>STANDORT</div>
+          {destination?(
+            <>
+              <div style={{color:sub,fontSize:12,marginBottom:12,overflowWrap:'anywhere'}}>{[gym.street||gym.address,[gym.zip,gym.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')||gym.city}</div>
+              <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+                <a href={mapsRouteUrl(destination)} target='_blank' rel='noopener noreferrer' style={{...{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 14px',borderRadius:10,fontSize:13,fontWeight:700,textDecoration:'none',flex:1},background:'linear-gradient(135deg,#253B59,#345C85)',color:'#fff'}}>Route planen ↗</a>
+                <a href={mapsSearchUrl(destination)} target='_blank' rel='noopener noreferrer' style={{...{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 14px',borderRadius:10,fontSize:13,fontWeight:700,textDecoration:'none',flex:1},background:isDark?'#182637':'#fff',border:'1px solid '+border,color:text}}>Google Maps ↗</a>
+              </div>
+              <div style={{color:sub,fontSize:10,marginTop:8}}>Die Karte öffnet sich in Google Maps. Es wird keine Karte von Dritten in der App geladen.</div>
+            </>
+          ):(<div style={{color:sub,fontSize:12}}>Kein Standort hinterlegt.</div>)}
+        </div>
+
         {/* ÖFFNUNGSZEITEN */}
         <div style={{background:card,borderRadius:20,padding:'16px',border:'1px solid '+border,marginBottom:12}}>
           <div style={{fontFamily:'Barlow Condensed,sans-serif',color:text,fontSize:13,letterSpacing:2,marginBottom:12}}>ÖFFNUNGSZEITEN</div>
@@ -288,8 +331,9 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           <div style={{fontFamily:'Barlow Condensed,sans-serif',color:text,fontSize:13,letterSpacing:2,marginBottom:12}}>REZENSIONEN{comments.length>0?' ('+comments.length+')':''}</div>
           {session?(
             <div style={{marginBottom:14}}>
-              <textarea value={commentText} onChange={e=>setCommentText(e.target.value)} placeholder='Wie war dein Training hier? Schreib eine Rezension...' rows={3}
+              <textarea value={commentText} onChange={e=>setCommentText(e.target.value)} placeholder='Wie war dein Training hier? Schreib eine Rezension...' rows={3} maxLength={2000}
                 style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid '+border,background:isDark?'#111':'#F3F5F7',color:text,fontSize:13,fontFamily:'Inter,sans-serif',resize:'none',boxSizing:'border-box'}}/>
+              <div style={{textAlign:'right',color:sub,fontSize:11,marginTop:4}}>{commentText.length}/2000</div>
               <button disabled={postingComment||!commentText.trim()} onClick={postComment}
                 style={{marginTop:8,padding:'9px 18px',borderRadius:8,background:postingComment||!commentText.trim()?'#89919D':'#345C85',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:postingComment||!commentText.trim()?'not-allowed':'pointer'}}>
                 {postingComment?'WIRD GEPOSTET...':'REZENSION POSTEN'}
@@ -300,6 +344,8 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           )}
           {loadingComments?(
             <div style={{color:sub,fontSize:12,textAlign:'center',padding:'10px 0'}}>Lädt...</div>
+          ):commentsErr?(
+            <div role='alert' style={{color:'#C94C4C',fontSize:12,textAlign:'center',padding:'10px 0'}}>Rezensionen konnten nicht geladen werden. Bitte später erneut versuchen.</div>
           ):comments.length===0?(
             <div style={{color:sub,fontSize:12,textAlign:'center',padding:'10px 0'}}>Noch keine Rezensionen. Sei der Erste!</div>
           ):(
