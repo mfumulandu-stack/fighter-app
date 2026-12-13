@@ -10,7 +10,7 @@ import { safeLocalNotification } from './notifications';
 import ChatOverlay from './ChatOverlay';
 import GymDetailScreen from './GymDetailScreen';
 import LineIcon from './LineIcon';
-/* UI-SMOOTH-1 */
+/* UI-SMOOTH-1 */ /* FIGHT-VORLAGE */
 import Icon from './Icon';
 import { createPortal } from 'react-dom';
 import EquipmentScreen from './EquipmentScreen';
@@ -4031,7 +4031,7 @@ function MainApp(){
             {/* FILTER LEISTE - leer, kein Stil-Filter in Swipe Tab */}
             {matchTierRef.current==='minimal'&&visibleCards.length>0&&(
               <div style={{width:'calc(100% - 24px)',maxWidth:380,margin:'0 0 8px',background:'#8e44ad15',border:'1px solid #8e44ad33',borderRadius:10,padding:'8px 12px',display:'flex',alignItems:'center',gap:8}}>
-                <span style={{fontSize:16}}>💡</span>
+                <span style={{fontSize:16}}><Icon name='info' size={16}/></span>
                 <div style={{color:darkMode?'#ccc':'#89919D',fontSize:11,lineHeight:1.4}}>{L('Noch wenige Kämpfer in deiner Nähe — wir zeigen dir daher einen größeren Umkreis. Lad Freunde ein, um die Auswahl zu vergrößern!', 'Still few fighters near you — so we show a wider area. Invite friends to grow the selection!', 'Encore peu de combattants près de toi — nous élargissons donc le périmètre. Invite des amis pour agrandir le choix !', 'Aún hay pocos luchadores cerca de ti, por eso mostramos un área mayor. ¡Invita a amigos para ampliar la selección!')}</div>
               </div>
             )}
@@ -4040,20 +4040,20 @@ function MainApp(){
                 <SkeletonCard/>
               ):visibleCards.length===0?(
                 <div style={{width:'100%',height:'100%',borderRadius:20,background:'linear-gradient(160deg,#101E35 0%,#2d1a1a 100%)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,padding:'30px 24px',textAlign:'center'}}>
-                  <div style={{fontSize:64,marginBottom:4}}>🏆</div>
+                  <div style={{fontSize:64,marginBottom:4}}><Icon name='trophy' size={44}/></div>
                   <div className='rj' style={{color:'#fff',fontSize:26,letterSpacing:3,lineHeight:1}}>{t.allFightersSeen}</div>
                   <div className='rj' style={{color:RED,fontSize:26,letterSpacing:3,lineHeight:1}}>{t.allFightersSeen2}</div>
                   <div style={{color:'rgba(255,255,255,0.5)',fontSize:13,marginTop:6,lineHeight:1.6}}>{filterWeightClass&&myWeightClass?`Keine Fighter in deiner Nähe gefunden. Lade Trainingspartner ein, damit es hier voller wird.`:`Alle Fighter wurden gesehen! Neue kommen täglich dazu. Je mehr Kämpfer aus deiner Stadt dabei sind, desto mehr Matches – lade Trainingspartner ein.`}</div>
                   <div style={{display:'flex',gap:12,marginTop:8,width:'100%'}}>
                     <button onClick={async()=>{setSwStats({ch:0,de:0});if(session&&myProfile){await loadRealFighters(session,myProfile);}}} style={{flex:1,padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#EF4438)`,color:'#fff',border:'none',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
-                      {L('🔄 NEUE FIGHTER', '🔄 NEW FIGHTERS', '🔄 NOUVEAUX COMBATTANTS', '🔄 NUEVOS LUCHADORES')}
+                      {L('NEUE FIGHTER', 'NEW FIGHTERS', 'NOUVEAUX COMBATTANTS', 'NUEVOS LUCHADORES')}
                     </button>
                     <button onClick={()=>setTab('chat')} style={{flex:1,padding:'12px',borderRadius:10,background:'rgba(255,255,255,0.1)',color:'#fff',border:'1px solid rgba(255,255,255,0.2)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1,cursor:'pointer'}}>
-                      💬 CHATS
+                      CHATS
                     </button>
                   </div>
                   <button onClick={inviteFriends} style={{marginTop:2,width:'100%',padding:'12px',borderRadius:10,background:'transparent',color:'#fff',border:'1px dashed rgba(255,255,255,0.35)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,letterSpacing:1,cursor:'pointer'}}>
-                    {L('👥 TRAININGSPARTNER EINLADEN', '👥 INVITE TRAINING PARTNERS', '👥 INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', '👥 INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
+                    {L('TRAININGSPARTNER EINLADEN', 'INVITE TRAINING PARTNERS', 'INVITER DES PARTENAIRES D\'ENTRAÎNEMENT', 'INVITAR COMPAÑEROS DE ENTRENAMIENTO')}
                   </button>
                   <div style={{color:'rgba(255,255,255,0.3)',fontSize:11,marginTop:4}}>{L('Tipp: Doppel-Tap auf eine Karte = Profil ansehen', 'Tip: Double-tap a card = view profile', 'Conseil: Double-tap sur une carte = voir le profil', 'Consejo: toca dos veces una tarjeta = ver perfil')}</div>
                 </div>
@@ -4097,23 +4097,15 @@ function MainApp(){
                       <div style={{position:'absolute',top:22,left:18,border:'3px solid #22C55E',borderRadius:6,padding:'3px 12px',color:'#22C55E',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(-18deg)',opacity:fop,transition:drag?'none':'opacity 0.12s'}}>FIGHT</div>
                       <div style={{position:'absolute',top:22,right:18,border:'3px solid '+RED,borderRadius:6,padding:'3px 12px',color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:26,letterSpacing:3,transform:'rotate(18deg)',opacity:pop,transition:drag?'none':'opacity 0.12s'}}>PASS</div>
                       <div onClick={e=>{e.stopPropagation();setViewProfile(f);}} style={{position:'absolute',top:14,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,0.45)',borderRadius:20,padding:'4px 12px',display:'flex',alignItems:'center',gap:5,cursor:'pointer',backdropFilter:'blur(4px)'}}>
-                        <span style={{fontSize:12}}>👁</span>
+                        <Icon name='eye' size={13}/>
                         <span style={{color:'rgba(255,255,255,0.85)',fontSize:10,fontWeight:600,letterSpacing:0.5}}>{t.profileSeen}</span>
                       </div>
                     </>)}
                     <div style={{position:'absolute',bottom:0,left:0,right:0,padding:'12px 18px 82px'}}> 
-                      <div style={{display:'flex',gap:8,marginBottom:8}}>
-                        {[{v:f.wins||0,l:L('SIEGE', 'WINS', 'VICTOIRES', 'VICTORIAS'),c:'#22C55E'},{v:f.losses||0,l:L('NIEDER', 'LOSSES', 'DÉFAITES', 'DERROTAS'),c:'#EF4438'},{v:f.draws||0,l:L('UNENTSCH', 'DRAWS', 'NULS', 'EMPATES'),c:'#D6A62A'},{v:f.ko||0,l:'KOs',c:'#EF4438'}].map(({v,l,c})=>(
-                          <div key={l} style={{textAlign:'center',background:'rgba(0,0,0,0.5)',borderRadius:10,padding:'6px 12px'}}>
-                            <div className='rj' style={{color:c,fontSize:22,lineHeight:1}}>{v}</div>
-                            <div style={{color:'rgba(255,255,255,0.55)',fontSize:10,letterSpacing:1}}>{l}</div>
-                          </div>
-                        ))}
-                      </div>
                       <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end'}}>
                         <div style={{flex:1,minWidth:0}}>
-                          <div className='rj' style={{color:'#fff',fontSize:34,letterSpacing:1.5,lineHeight:1}}>
-                            {f.name}{f.age?<span style={{fontSize:26,opacity:0.8}}>, {f.age}</span>:null}
+                          <div style={{color:'#fff',fontSize:28,fontWeight:700,lineHeight:1.1,fontFamily:'Inter,sans-serif',display:'flex',alignItems:'center',gap:8}}>
+                            <span>{f.name}{f.age?', '+f.age:''}</span>{f.record_verified==='verified'&&<span title='Verifiziert' style={{width:20,height:20,borderRadius:'50%',background:'#3F6AA6',color:'#fff',display:'inline-flex',alignItems:'center',justifyContent:'center',flexShrink:0}}><Icon name='check' size={13} stroke={3}/></span>}
                           </div>
                           {(()=>{
                             const chip={background:'rgba(255,255,255,0.16)',border:'1px solid rgba(255,255,255,0.14)',borderRadius:20,padding:'3px 11px',color:'#fff',fontSize:12,fontWeight:600,backdropFilter:'blur(6px)',WebkitBackdropFilter:'blur(6px)'};
@@ -4125,17 +4117,24 @@ function MainApp(){
                               f._sameCity&&L('In deiner Nähe','Near you','Près de toi','Cerca de ti')
                             ].filter(Boolean);
                             return(<>
+                              <div style={{color:'rgba(245,246,248,0.9)',fontSize:14,marginTop:4,fontFamily:'Inter,sans-serif'}}>{[f.style,wc].filter(Boolean).join(' · ')}</div>
+                              {f.city&&<div style={{color:'rgba(245,246,248,0.75)',fontSize:13,marginTop:3,display:'flex',alignItems:'center',gap:5}}><Icon name='pin' size={13}/>{f.city}{f._dist!=null&&f._dist<9999?' · '+Math.max(1,f._dist)+' km':''}</div>}
                               <div style={{display:'flex',gap:6,marginTop:8,flexWrap:'wrap'}}>
-                                {f.style&&<div style={chip}>{f.style}</div>}
-                                {wc&&<div style={chip}>{wc}</div>}
                                 {f.is_pro&&<div style={{...chip,color:'#e8c15a',borderColor:'rgba(232,193,90,0.4)'}}>PRO</div>}
                                 {flag&&<div style={chip}>{flag}</div>}
-                                {f.city&&<div style={chip}>{f.city}{f._dist!=null&&f._dist<9999?' · '+Math.max(1,f._dist)+' km':''}</div>}
                               </div>
-                              {match.length>0&&<div style={{display:'flex',alignItems:'center',gap:7,marginTop:9,color:'rgba(255,255,255,0.9)',fontSize:12,fontWeight:600}}><span style={{width:7,height:7,borderRadius:'50%',background:RED,flexShrink:0}}/>{match.join(' · ')}</div>}
+                              {match.length>0&&<div style={{display:'flex',alignItems:'center',gap:7,marginTop:9,color:'rgba(255,255,255,0.9)',fontSize:12,fontWeight:600}}><span style={{width:7,height:7,borderRadius:'50%',background:'#3F6AA6',flexShrink:0}}/>{match.join(' · ')}</div>}
                             </>);
                           })()}
                           {f.bio&&<div style={{color:'rgba(255,255,255,0.6)',fontSize:12,marginTop:8,fontStyle:'italic'}}>"{f.bio}"</div>}
+                          <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',marginTop:12,paddingTop:10,borderTop:'1px solid rgba(245,246,248,0.16)'}}>
+                            {[[f.wins||0,L('Siege','Wins','Victoires','Victorias')],[f.losses||0,L('Niederl.','Losses','Défaites','Derrotas')],[f.draws||0,L('Unentsch.','Draws','Nuls','Empates')],[f.ko||0,'KOs']].map(([v,l])=>(
+                              <div key={l} style={{textAlign:'center'}}>
+                                <div style={{color:'#F5F6F8',fontSize:20,fontWeight:700,lineHeight:1.1,fontFamily:'Inter,sans-serif'}}>{v}</div>
+                                <div style={{color:'rgba(245,246,248,0.6)',fontSize:10,marginTop:2}}>{l}</div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                         <div style={{textAlign:'right',flexShrink:0,marginLeft:10}}>
                           {f.height&&<div style={{color:'rgba(255,255,255,0.6)',fontSize:12}}>{f.height} cm</div>}
@@ -4148,11 +4147,11 @@ function MainApp(){
               })}
               {/* AKTIONS-BUTTONS: liegen auf dem Foto, bleiben beim Wegwischen der Karte stehen. BUTTONS KLEIN */}
               {cards.length>0&&visibleCards.length>0&&(
-                <div style={{position:'absolute',left:0,right:0,bottom:14,zIndex:30,display:'flex',alignItems:'center',justifyContent:'center',gap:12,pointerEvents:'none'}}>
-                  <button aria-label={L('Passen','Pass','Passer','Pasar')} onClick={()=>doSwipe('de')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid #EF4438',background:'rgba(0,0,0,0.55)',color:'#ff6b5b',fontSize:18,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>✕</button>
-                  {lastSwiped&&<button aria-label={L('Rückgängig','Undo','Annuler','Deshacer')} onClick={undoSwipe} style={{pointerEvents:'auto',width:34,height:34,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.35)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:14,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>↩️</button>}
-                  <button aria-label="Fight" onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:56,height:56,borderRadius:'50%',border:'none',background:'linear-gradient(135deg,#1e8f4e,#22C55E)',color:'#fff',fontSize:24,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,boxShadow:'0 6px 20px rgba(46,204,113,0.4)'}}>⚔️</button>
-                  <button aria-label={L('Favorit','Favorite','Favori','Favorito')} onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:44,height:44,borderRadius:'50%',border:'2px solid #D6A62A',background:'rgba(0,0,0,0.55)',color:'#D6A62A',fontSize:18,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}>⭐</button>
+                <div style={{position:'absolute',left:0,right:0,bottom:14,zIndex:30,display:'flex',alignItems:'center',justifyContent:'center',gap:20,pointerEvents:'none'}}>
+                  <button aria-label={L('Passen','Pass','Passer','Pasar')} onClick={()=>doSwipe('de')} style={{pointerEvents:'auto',width:52,height:52,borderRadius:'50%',border:'1.5px solid rgba(245,246,248,0.85)',background:'rgba(8,15,27,0.55)',color:'#F5F6F8',fontSize:18,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='x' size={20} stroke={2.2}/></button>
+                  {lastSwiped&&<button aria-label={L('Rückgängig','Undo','Annuler','Deshacer')} onClick={undoSwipe} style={{pointerEvents:'auto',width:34,height:34,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.35)',background:'rgba(0,0,0,0.55)',color:'#fff',fontSize:14,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='undo' size={15}/></button>}
+                  <button aria-label="Fight" onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:64,height:64,borderRadius:'50%',border:'none',background:'linear-gradient(135deg,#24446F,#3F6AA6)',color:'#fff',fontSize:24,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0,boxShadow:'0 6px 20px rgba(63,106,166,0.45)'}}><Icon name='swords' size={28} stroke={2.1}/></button>
+                  <button aria-label={L('Favorit','Favorite','Favori','Favorito')} onClick={()=>doSwipe('ch')} style={{pointerEvents:'auto',width:52,height:52,borderRadius:'50%',border:'1.5px solid #D6A62A',background:'rgba(8,15,27,0.55)',color:'#D6A62A',fontSize:18,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}><Icon name='star' size={21}/></button>
                 </div>
               )}
             </div>
