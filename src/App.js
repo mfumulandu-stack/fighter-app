@@ -2924,9 +2924,9 @@ function MainApp(){
           ?<img loading="lazy" src={viewProfile.is_coach&&viewProfile.coach_avatar_url?viewProfile.coach_avatar_url:viewProfile.avatar_url} onClick={()=>setLightboxImg(viewProfile.is_coach&&viewProfile.coach_avatar_url?viewProfile.coach_avatar_url:viewProfile.avatar_url)} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:(viewProfile.img_pos_x||50)+'% '+(viewProfile.img_pos_y||30)+'%',cursor:'zoom-in'}} alt=''/>
           :<div style={{width:'100%',height:'100%',background:'#182637',display:'flex',alignItems:'center',justifyContent:'center',fontSize:80}}><Icon name='swords' size={40}/></div>}
         <div style={{position:'absolute',inset:0,background:'linear-gradient(to bottom,rgba(8,15,27,0.15) 0%,rgba(8,15,27,0.35) 45%,rgba(8,15,27,0.95) 100%)'}}/>
-        <button onClick={()=>{setViewProfile(null);}} style={{position:'absolute',top:'calc(14px + env(safe-area-inset-top))',left:14,background:'rgba(0,0,0,0.45)',border:'none',color:'#fff',fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,borderRadius:8,padding:'4px 12px'}}>{t.back}</button>
+        <button aria-label={t.back} onClick={()=>{setViewProfile(null);}} style={{position:'absolute',top:'calc(10px + env(safe-area-inset-top))',left:12,width:44,height:44,borderRadius:'50%',background:'rgba(11,20,32,0.55)',border:'1px solid rgba(245,246,248,0.18)',color:'#F5F6F8',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',backdropFilter:'blur(6px)',WebkitBackdropFilter:'blur(6px)'}}><LineIcon name='back' size={22}/></button>
         <div style={{position:'absolute',bottom:16,left:16,right:16}}>
-          <div className='rj' style={{color:'#fff',fontSize:28,letterSpacing:2,lineHeight:1}}>{viewProfile.name}</div>
+          <div style={{color:'#F5F6F8',fontSize:26,fontWeight:700,lineHeight:1.15,fontFamily:'Inter,sans-serif'}}>{viewProfile.name}{viewProfile.age?', '+viewProfile.age:''}</div>
           {viewProfileVer&&viewProfileVer.id===viewProfile.id&&viewProfileVer.record_verified==='verified'&&viewProfileVer.gym_verified===true&&(
             <div style={{display:'inline-block',marginTop:6,background:'rgba(62,108,168,0.95)',color:'#fff',fontSize:11,fontWeight:700,letterSpacing:1,borderRadius:20,padding:'3px 10px'}}>✓ VERIFIZIERT{viewProfileVer.gym_verified_name?' · '+viewProfileVer.gym_verified_name:''}</div>
           )}
@@ -2954,11 +2954,11 @@ function MainApp(){
             </div>
           </div>
         )}
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:6,marginBottom:10}}>
-          {[[L('SIEGE', 'WINS', 'VICTOIRES', 'VICTORIAS'),viewProfile.wins||0,'#36966B'],[L('NIEDER', 'LOSSES', 'DÉFAITES', 'DERROTAS'),viewProfile.losses||0,RED],[L('UNENTSCH', 'DRAWS', 'NULS', 'EMPATES'),viewProfile.draws||0,'#D4AF37'],['KOs',viewProfile.ko||0,RED]].map(([label,val,color])=>(
-            <div key={label} style={{background:darkMode?'#111C2A':'#fff',borderRadius:10,padding:'10px 4px',textAlign:'center',border:'1px solid '+color+'33'}}>
-              <div className='rj' style={{color:color,fontSize:22}}>{val}</div>
-              <div style={{color:'#bbb',fontSize:10,letterSpacing:1,marginTop:2}}>{label}</div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',marginBottom:10,background:darkMode?'#111C2A':'#fff',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),borderRadius:14}}>
+          {[[L('Siege','Wins','Victoires','Victorias'),viewProfile.wins||0],[L('Niederl.','Losses','Défaites','Derrotas'),viewProfile.losses||0],[L('Unentsch.','Draws','Nuls','Empates'),viewProfile.draws||0],['KOs',viewProfile.ko||0]].map(([label,val],k)=>(
+            <div key={label} style={{padding:'12px 4px',textAlign:'center',borderLeft:k?'1px solid '+(darkMode?'#29394B':'#D5DCE5'):'none'}}>
+              <div style={{color:darkMode?'#F5F6F8':'#101E35',fontSize:22,fontWeight:700,lineHeight:1.1}}>{val}</div>
+              <div style={{color:darkMode?'#89919D':'#647184',fontSize:11,marginTop:3}}>{label}</div>
             </div>
           ))}
         </div>

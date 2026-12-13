@@ -8,6 +8,12 @@ Branch: `fighter-2-design` (kein Merge in main, kein Deployment, App-Icon unvera
 - Header: Menue links, Wortmarke mittig, rechts Likes (bestehende "Wer hat mich geliket"-Funktion, nur sichtbar wenn Likes vorhanden)
 - Screenshots: `design-review/phase1/` (Testumgebung mit abgefangenen Supabase-Aufrufen, Platzhalter-Fotos, keine Schreiboperationen)
 
+## Phase 2 – Chat-Fenster und Fremdprofile
+- `src/ChatOverlay.js`: Dark/Light nach Tokens, eigene Nachrichten Steel Blue, empfangene auf Surface mit Rahmen, Zeitstempel, Zurueck-/Kamera-/Senden-Icons, Eingabe 16 px (kein iOS-Zoom), Safe Area unten
+- Fight-Request-Praefixe (⚔️ / ✅ / ❌) unveraendert – die App erkennt Anfragen daran
+- Fremdprofil: runder Zurueck-Knopf, Name mit Alter, Kampfstatistik als ruhige Zeile
+- Screenshots: `design-review/phase2/`
+
 ## Erhaltene Funktionen
 Keine Aenderung an Supabase-Aufrufen, Auth, Matching, Ranglisten-Berechnung (`rankOrder.js`), Stripe, Push, Events, Admin.
 
@@ -19,7 +25,7 @@ Keine Aenderung an Supabase-Aufrufen, Auth, Matching, Ranglisten-Berechnung (`ra
 - Webfonts laden in der Testumgebung nicht (Screenshots mit Ersatzschrift)
 
 ## Offene Phasen
-2: Chat-Fenster, Fremdprofile · 3: Login, Registrierung, Onboarding · 4: Events, Zahlung, Modals, Admin
+3: Login, Registrierung, Onboarding · 4: Events, Zahlung, Modals, Admin
 
 ## Lokal starten
 `npm install` → `npm start` (Branch `fighter-2-design` ausgecheckt). Tests: `CI=true npm test -- --watchAll=false`, `npm run check:undef`, `CI=true npm run build`, `npm run check:integrity`.
