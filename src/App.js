@@ -3589,6 +3589,22 @@ function MainApp(){
   );
 
   const toggleNotifications=async()=>{
+                /* PUSH-TOGGLE-NATIVE */
+                // In der iPhone-App gibt es window.Notification nicht (WKWebView) - dort
+                // laufen Mitteilungen ueber das Capacitor-Push-Plugin. Frueher stand
+                // hier deshalb immer "Nicht unterstuetzt".
+                if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){
+                  try{
+                    const {PushNotifications}=await import('@capacitor/push-notifications');
+                    let perm=await PushNotifications.checkPermissions();
+                    if(perm.receive==='granted'){showMsg(L('Benachrichtigungen sind aktiv', 'Notifications are on', 'Notifications activées', 'Notificaciones activadas'));return;}
+                    if(perm.receive==='denied'){showMsg(L('Bitte erlauben: iPhone-Einstellungen → Fighter → Mitteilungen', 'Please allow: iPhone Settings → Fighter → Notifications', 'Autorise : Réglages iPhone → Fighter → Notifications', 'Permite: Ajustes del iPhone → Fighter → Notificaciones'));return;}
+                    if(session)await registerPush(session.userId,session.token);
+                    perm=await PushNotifications.checkPermissions();
+                    showMsg(perm.receive==='granted'?L('Aktiviert!', 'Enabled!', 'Activé !', '¡Activado!'):L('Nicht erlaubt', 'Not allowed', 'Non autorisé', 'No permitido'));
+                  }catch(e){console.error('toggleNotifications',e);showMsg(L('Benachrichtigungen konnten nicht aktiviert werden', 'Could not enable notifications', "Impossible d'activer les notifications", 'No se pudieron activar las notificaciones'));}
+                  return;
+                }
                 if(!('Notification' in window)){showMsg(L('Nicht unterstützt', 'Not supported', 'Non pris en charge', 'No compatible'));return;}
                 if(Notification.permission==='granted'){showMsg('Benachrichtigungen aktiv');}
                 else if(Notification.permission==='denied'){showMsg('In Browser-Einstellungen erlauben');}
