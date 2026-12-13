@@ -578,6 +578,7 @@ function MainApp(){
   const [rankMode,setRankMode]=useState('user');
   const [filterWeightClass,setFilterWeightClass]=useState(true);
   const [chatSearch,setChatSearch]=useState('');
+  const [chatSeg,setChatSeg]=useState('chats'); /* CHAT-VORLAGE */
 
   // ── AUTOMATISCHER TOKEN-REFRESH ──
   // Ohne dies laeuft das Supabase-Token nach ca. 1 Stunde ab und alle
@@ -3562,6 +3563,17 @@ function MainApp(){
                     }catch(e){showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+e.message);}
                   })();
                 };
+  function chatSegMatch(m,k){const txt=m&&m.last_message_text||'';return k==='chats'?!!txt:k==='matches'?!txt:txt.startsWith('⚔️');}
+  function chatSegCount(k){return (dbMatches||[]).filter(m=>chatSegMatch(m,k)).length;}
+  function fmtChatTime(iso){
+    if(!iso)return '';
+    const d=new Date(iso),n=new Date(),loc=({DE:'de',EN:'en',FR:'fr',ES:'es'})[appLang]||'de';
+    if(d.toDateString()===n.toDateString())return d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
+    const y=new Date(n);y.setDate(n.getDate()-1);
+    if(d.toDateString()===y.toDateString())return L('Gestern','Yesterday','Hier','Ayer');
+    if(n-d<6*864e5)return d.toLocaleDateString(loc,{weekday:'short'});
+    return d.toLocaleDateString(loc,{day:'2-digit',month:'2-digit'});
+  }
   function gymCoverOf(x){if(!x)return null;if(x.cover_url)return x.cover_url;const d=(dbGyms||[]).find(dg=>dg.name===x.name);return d&&d.cover_url?d.cover_url:null;}
   const tabs=[['swipe','swords',t.fight],['chat','unread',t.chat],['ranking','trophy',t.rang],['gyms','pin',t.gyms],['stats','user',t.profil]];
 
@@ -4162,9 +4174,11 @@ function MainApp(){
 
         {tab==='chat'&&(
           <div style={{padding:'14px',maxWidth:420,margin:'0 auto'}}>
-            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
-              <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:22,letterSpacing:3}}>{t.messages}</div>
-              {dbMatches.length>0&&<div style={{color:'#A1A1AA',fontSize:11}}>{dbMatches.length} Match{dbMatches.length!==1?'es':''}</div>}
+            <div style={{display:'flex',background:darkMode?'#141416':'#ececef',border:'1px solid '+(darkMode?'#2C2C30':'#e2e2e6'),borderRadius:14,padding:4,marginBottom:12}}>
+              {[['chats',L('Chats','Chats','Discussions','Chats')],['matches',L('Matches','Matches','Matchs','Matches')],['requests',L('Anfragen','Requests','Demandes','Solicitudes')]].map(([k,lbl])=>{const n=chatSegCount(k);const on=chatSeg===k;return(
+                <button key={k} onClick={()=>{tapLight();setChatSeg(k);}} style={{flex:1,padding:'9px 4px',borderRadius:10,border:'none',cursor:'pointer',background:on?(darkMode?'#2C2C30':'#fff'):'transparent',color:on?(darkMode?'#fff':'#141416'):(darkMode?'#A1A1AA':'#71717A'),fontSize:13,fontWeight:on?700:500,boxShadow:on&&!darkMode?'0 1px 3px rgba(0,0,0,0.08)':'none',transition:'background 0.2s'}}>
+                  {lbl}{k==='requests'&&n>0?' ('+n+')':''}
+                </button>);})}
             </div>
             {/* Nachrichten vom Fighter Team — stehen wie ein normaler Chat
                 ganz oben, aber optisch abgesetzt. Der Tipp oeffnet die
@@ -4232,7 +4246,8 @@ function MainApp(){
                 <div style={{color:'#ddd',fontSize:11,marginTop:2}}>{t.newFightersDaily}</div>
               </div>
             ):(
-              <div style={{display:'flex',flexDirection:'column',gap:8}}>
+              <div style={{background:darkMode?'#141416':'#fff',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),borderRadius:20,overflow:'hidden'}}>
+                {chatSegCount(chatSeg)===0&&(<div style={{padding:'28px 20px',textAlign:'center',color:darkMode?'#A1A1AA':'#71717A',fontSize:13,lineHeight:1.6}}>{chatSeg==='chats'?L('Noch keine Chats. Schreib einem deiner Matches.','No chats yet. Message one of your matches.','Pas encore de discussions. Écris à un de tes matchs.','Aún no hay chats. Escribe a uno de tus matches.'):chatSeg==='matches'?L('Alle Matches haben schon einen Chat.','All matches already have a chat.','Tous les matchs ont déjà une discussion.','Todos los matches ya tienen chat.'):L('Keine offenen Fight-Anfragen.','No open fight requests.','Aucune demande de combat en attente.','No hay solicitudes de combate pendientes.')}</div>)}
                 {[...dbMatches].sort((a,b)=>{
                   // chatSortByOnline: Status-Stufe (gruen > blau > orange), dann zuletzt online, dann letzte Nachricht
                   const oa=a.profile_a_id===myProfile?.id?a.profile_b:a.profile_a;
@@ -4244,13 +4259,13 @@ function MainApp(){
                   if(tier(ta)!==tier(tb))return tier(ta)-tier(tb);
                   if(ta!==tb)return tb-ta;
                   return new Date(b.last_message_at||b.created_at||0)-new Date(a.last_message_at||a.created_at||0);
-                }).filter(m=>{
+                }).filter(m=>chatSegMatch(m,chatSeg)).filter(m=>{
                   if(!chatSearch)return true;
                   const other=m.profile_a_id===myProfile?.id?m.profile_b:m.profile_a;
                   if(!other)return false;
                   const q=chatSearch.toLowerCase();
                   return (other.name||'').toLowerCase().includes(q)||(other.city||'').toLowerCase().includes(q)||(other.style||'').toLowerCase().includes(q);
-                }).map(m=>{
+                }).map((m,ci)=>{
                   const other=m.profile_a_id===myProfile?.id?m.profile_b:m.profile_a;
                   if(!other)return null;
                   const ageMs=other?.last_seen?(Date.now()-new Date(other.last_seen).getTime()):Infinity;
@@ -4260,34 +4275,27 @@ function MainApp(){
                   const ac=statusColor;
                   if(!m.id)return null;
                   return(
-                    <SwipeableChatRow key={m.id} darkMode={darkMode} onDelete={()=>deleteChat(m.id)}>
-                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:20,border:'1px solid '+ac+'33',overflow:'hidden',boxShadow:isOnline?'0 0 14px '+ac+'66':'0 1px 6px rgba(0,0,0,0.06)',width:'100%',boxSizing:'border-box'}}>
-                      <div style={{height:3,background:'linear-gradient(90deg,'+ac+',transparent)'}}/>
-                      <div style={{padding:'13px',display:'flex',alignItems:'center',gap:10,minHeight:84,boxSizing:'border-box'}}>
-                        <div onClick={()=>setViewProfile(other)} style={{cursor:'pointer',flexShrink:0,position:'relative'}}>
-                          {other.avatar_url?<img loading="lazy" src={other.avatar_url} style={{width:54,height:54,borderRadius:'50%',objectFit:'cover',border:'2px solid '+ac+'44'}} alt={other.name}/>
-                          :<div style={{width:54,height:54,borderRadius:'50%',background:ac+'18',border:'2px solid '+ac+'44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}><Icon name='swords' size={22}/></div>}
-                          {/* grüner Punkt am Avatar: online = in den letzten 5 Minuten aktiv
-                              (gleiche Schwelle wie der Status im offenen Chat-Fenster) */}
+                    <SwipeableChatRow key={m.id} darkMode={darkMode} radius='0px' bg={darkMode?'#141416':'#fff'} onDelete={()=>deleteChat(m.id)}>
+                    <div onClick={()=>setActiveChat(m)} style={{display:'flex',alignItems:'center',gap:12,padding:'12px 14px',borderTop:ci?'1px solid '+(darkMode?'#2C2C30':'#eee'):'none',cursor:'pointer',width:'100%',boxSizing:'border-box'}}>
+                      <div onClick={(e)=>{e.stopPropagation();setViewProfile(other);}} style={{position:'relative',flexShrink:0,cursor:'pointer'}}>
+                        {other.avatar_url?<img loading="lazy" src={other.avatar_url} style={{width:50,height:50,borderRadius:'50%',objectFit:'cover',display:'block'}} alt={other.name}/>
+                        :<div style={{width:50,height:50,borderRadius:'50%',background:darkMode?'#1C1C20':'#f0f0f0',color:darkMode?'#A1A1AA':'#71717A',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:17}}>{(other.name||'?').charAt(0).toUpperCase()}</div>}
+                        {isOnline&&<span title='online' style={{position:'absolute',right:1,bottom:1,width:12,height:12,borderRadius:'50%',background:'#22C55E',border:'2px solid '+(darkMode?'#141416':'#fff')}}/>}
+                      </div>
+                      <div style={{flex:1,minWidth:0}}>
+                        <div style={{display:'flex',alignItems:'baseline',gap:8}}>
+                          <div style={{flex:1,minWidth:0,color:darkMode?'#fff':'#141416',fontWeight:700,fontSize:15,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{other.name}</div>
+                          <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:11,flexShrink:0}}>{fmtChatTime(m.last_message_at)}</div>
                         </div>
-                        <div style={{flex:1,minWidth:0}} onClick={()=>setViewProfile(other)} >
-                          <div style={{display:'flex',alignItems:'center',gap:6,minWidth:0}}>
-                            <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:18,letterSpacing:1,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{other.name}</div>
+                        <div style={{display:'flex',alignItems:'center',gap:8,marginTop:3}}>
+                          <div style={{flex:1,minWidth:0,color:darkMode?'#A1A1AA':'#71717A',fontSize:13,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
+                            {m.last_message_text
+                              ?(m.last_message_text.startsWith('⚔️')?'Fight Request':m.last_message_text.startsWith('✅')?L('Angenommen','Accepted','Acceptée','Aceptada'):m.last_message_text.startsWith('❌')?L('Abgelehnt','Declined','Refusée','Rechazada'):m.last_message_text)
+                              :[L('Neues Match','New match','Nouveau match','Nuevo match'),other.style,other.city].filter(Boolean).join(' · ')}
                           </div>
-                          <div style={{color:ac,fontSize:11,fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{other.style} · {other.city}</div>
-                          {m.last_message_text?(
-                            <div style={{color:darkMode?'#555':'#A1A1AA',fontSize:11,marginTop:2,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
-                              {m.last_message_text.startsWith('⚔️')?'⚔️ Fight Request':m.last_message_text.startsWith('✅')?'✅ Angenommen':m.last_message_text.startsWith('❌')?'❌ Abgelehnt':m.last_message_text}
-                            </div>
-                          ):(
-                            <div style={{color:'#ccc',fontSize:11,marginTop:2,fontStyle:'italic'}}>{L('Noch keine Nachrichten', 'No messages yet', 'Pas encore de messages', 'Aún no hay mensajes')}</div>
-                          )}
+                          {!isOnline&&other.last_seen&&<div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:10,flexShrink:0}}>{getLastSeen(other.last_seen)}</div>}
+                          {(m.last_message_text||'').startsWith('⚔️')&&<span style={{width:9,height:9,borderRadius:'50%',background:RED,flexShrink:0}}/>}
                         </div>
-                        <div style={{textAlign:'right',flexShrink:0,width:64,minWidth:0}}>
-                          <div style={{color:'#ccc',fontSize:10}}>{m.last_message_at?new Date(m.last_message_at).toLocaleDateString('de',{day:'2-digit',month:'2-digit'}):''}</div>
-                          {other.last_seen&&<div style={{color:ac,fontSize:10,marginTop:3,lineHeight:1.25,whiteSpace:'normal',wordBreak:'break-word',overflowWrap:'anywhere'}}>{getLastSeen(other.last_seen)}</div>}
-                        </div>
-                        <div onClick={()=>setActiveChat(m)} style={{padding:'9px 12px',borderRadius:8,background:'linear-gradient(135deg,#A82018,#EF4438)',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',flexShrink:0,whiteSpace:'nowrap'}}>CHAT →</div>
                       </div>
                     </div>
                     </SwipeableChatRow>
