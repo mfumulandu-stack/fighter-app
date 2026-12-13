@@ -7,7 +7,7 @@ const config: CapacitorConfig = {
   bundledWebRuntime: false,
   ios: {
     contentInset: 'never',
-    backgroundColor: '#0d0d0d',
+    backgroundColor: '#0B1420',
     preferredContentMode: 'mobile',
     scheme: 'Fighter',
     limitsNavigationsToAppBoundDomains: true,
@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 2000,
       launchAutoHide: true,
-      backgroundColor: '#0d0d0d',
+      backgroundColor: '#0B1420',
       showSpinner: false,
       androidScaleType: 'CENTER_CROP',
     },
