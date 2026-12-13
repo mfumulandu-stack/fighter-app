@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RED, LIGHT_RED } from './constants';
+import { RED } from './constants';
 
 const STEPS = [
   { emoji: '🥊', title: 'WILLKOMMEN BEI FIGHTER', text: 'Kurz gezeigt, wie alles funktioniert — dauert nur eine Minute.' },
@@ -40,7 +40,7 @@ function OnboardingTour({ onFinish, darkMode }) {
           <div key={i} style={{ width: i === step ? 20 : 6, height: 6, borderRadius: 3, background: i === step ? RED : 'rgba(255,255,255,0.25)', transition: 'all 0.2s ease' }} />
         ))}
       </div>
-      <button onClick={() => (isLast ? onFinish() : setStep((s) => s + 1))} style={{ width: '100%', maxWidth: 320, padding: '14px', borderRadius: 10, border: 'none', background: `linear-gradient(135deg,${RED},${LIGHT_RED})`, color: '#fff', fontFamily: 'Barlow Condensed,sans-serif', fontWeight: 700, fontSize: 17, letterSpacing: 2, cursor: 'pointer' }}>
+      <button onClick={() => (isLast ? onFinish() : setStep((s) => s + 1))} style={{ width: '100%', maxWidth: 320, padding: '14px', borderRadius: 10, border: 'none', background: `linear-gradient(135deg,#253B59,#345C85)`, color: '#fff', fontFamily: 'Barlow Condensed,sans-serif', fontWeight: 700, fontSize: 17, letterSpacing: 2, cursor: 'pointer' }}>
         {isLast ? "LOS GEHT'S 🥊" : 'WEITER'}
       </button>
       {step > 0 && (

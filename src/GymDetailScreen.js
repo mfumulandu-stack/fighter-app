@@ -241,7 +241,7 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           <div style={{fontFamily:'Barlow Condensed,sans-serif',color:text,fontSize:13,letterSpacing:2,marginBottom:12}}>KONTAKT & ADRESSE</div>
           <div style={{display:'flex',flexDirection:'column',gap:10}}>
             <div style={{display:'flex',alignItems:'flex-start',gap:12}}>
-              <div style={{width:34,height:34,borderRadius:8,background:'#c0392b18',border:'1px solid #c0392b33',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>📍</div>
+              <div style={{width:34,height:34,borderRadius:8,background:'#345C8518',border:'1px solid #345C8533',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>📍</div>
               <div>
                 <div style={{color:sub,fontSize:10,letterSpacing:1,marginBottom:2}}>ADRESSE</div>
                 <div style={{color:text,fontSize:13,fontWeight:600}}>{gym.street}</div>

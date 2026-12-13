@@ -408,7 +408,7 @@ export default function AdminPanel({
                   const invalid=dbGyms.filter(g=>!g.name||g.name.trim().length<=1);
                   if(dupes.length===0&&invalid.length===0)return null;
                   return(
-                    <div style={{background:'#2a1010',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid #c0392b44'}}>
+                    <div style={{background:'#2a1010',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid #345C8544'}}>
                       <div style={{color:'#C94C4C',fontWeight:700,fontSize:13,marginBottom:8}}>⚠️ {dupes.length} Duplikate · {invalid.length} ungültige Namen</div>
                       {dupes.length>0&&(()=>{
                         // Aus jeder Gruppe wird der ERSTE behalten - genau der,
@@ -673,7 +673,7 @@ export default function AdminPanel({
                       setAdminTab('gyms');
                     }catch(e){showMsg('Fehler: '+e.message);}
                     setAdminSaving(false);
-                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},#C94C4C)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
+                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
                 </div>
               </div>
             )}
@@ -782,7 +782,7 @@ export default function AdminPanel({
                       showMsg('Fehler: '+err);
                     }
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#C94C4C)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
               </div>
             )}
 
@@ -1623,7 +1623,7 @@ export default function AdminPanel({
                     setAdminBroadcast('');
                   }catch(e){showMsg('Fehler: '+e.message);}
                   setAdminSaving(false);
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#89919D':`linear-gradient(135deg,${RED},#C94C4C)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#89919D':`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
 
                 <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#29394B':'#D5DCE5')}}>
                   <div className='rj' style={{color:darkMode?'#fff':'#101E35',fontSize:13,letterSpacing:2,marginBottom:6}}>✉️ BESTÄTIGUNGS-MAILS ERNEUT SENDEN</div>

@@ -441,7 +441,7 @@ Bist du dabei?`;
             const ort=lines.find(l=>l.startsWith('Ort:'))?.replace('Ort: ','');
             return(
               <div key={m.id} style={{display:'flex',justifyContent:'center',margin:'6px 0'}}>
-                <div style={{width:'90%',maxWidth:320,background:C.surf,borderRadius:14,border:'2px solid #c0392b33',boxShadow:'0 2px 12px rgba(52,92,133,0.1)',overflow:'hidden'}}>
+                <div style={{width:'90%',maxWidth:320,background:C.surf,borderRadius:14,border:'2px solid #345C8533',boxShadow:'0 2px 12px rgba(52,92,133,0.1)',overflow:'hidden'}}>
                   <div style={{background:'linear-gradient(135deg,#101E35,#345C85)',padding:'10px 14px',display:'flex',alignItems:'center',gap:8}}>
                     <span style={{fontSize:20}}>⚔️</span>
                     <div className='rj' style={{color:'#fff',fontSize:16,letterSpacing:2,flex:1}}>FIGHT REQUEST</div>
