@@ -13,6 +13,21 @@ export function gymDestination(g){
 }
 export function mapsSearchUrl(dest){return dest?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dest):'';}
 export function mapsRouteUrl(dest){return dest?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest):'';}
+// Apple Karten: maps.apple.com oeffnet auf iPhone/iPad/Mac direkt die Karten-App.
+export function appleMapsRouteUrl(dest){return dest?'https://maps.apple.com/?daddr='+encodeURIComponent(dest)+'&dirflg=d':'';}
+export function isAppleDevice(ua,platform,touchPoints){
+  const u=String(ua||'');
+  if(/iPhone|iPad|iPod|Macintosh|Mac OS X/.test(u))return true;
+  return platform==='MacIntel'&&Number(touchPoints)>1;
+}
+// Welche Karten-Apps zur Auswahl stehen. Apple Karten ist auf Apple-Geraeten
+// immer installiert; der Google-Maps-Link oeffnet die Google-Maps-App, wenn sie
+// installiert ist, sonst Google Maps im Browser.
+export function routeOptions(dest,apple){
+  if(!dest)return [];
+  const g={key:'google',label:'Google Maps',url:mapsRouteUrl(dest)};
+  return apple?[{key:'apple',label:'Apple Karten',url:appleMapsRouteUrl(dest)},g]:[g];
+}
 
 // Verteilung 1..5 aus allen Bewertungs-Zeilen (stars). Index 0 = 1 Stern.
 export function ratingDistribution(rows){

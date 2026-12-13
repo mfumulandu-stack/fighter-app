@@ -11,7 +11,7 @@
 
 import { useState, useEffect } from 'react';
 import { shareLink, inviteUrl } from './growth';
-import { gymDestination, mapsSearchUrl, mapsRouteUrl, ratingDistribution } from './gymDetailHelpers';
+import { gymDestination, routeOptions, isAppleDevice, ratingDistribution } from './gymDetailHelpers';
 /* GYM-DETAIL-2 */
 
 function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfile,onGymUpdate,rateGym,onClose,darkMode}){
@@ -105,6 +105,11 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
     return()=>{cancelled=true;};
   },[gymKey,distKey]);
   const destination=gymDestination(gym);
+  /* ROUTE-CHOICE */
+  const [routeSheet,setRouteSheet]=useState(false);
+  const routeOpts=routeOptions(destination,typeof navigator!=='undefined'&&isAppleDevice(navigator.userAgent,navigator.platform,navigator.maxTouchPoints));
+  const openRoute=(url)=>{setRouteSheet(false);try{const w=window.open(url,'_blank');if(!w)window.location.href=url;}catch(e){window.location.href=url;}};
+  const startRoute=()=>{if(routeOpts.length===1)openRoute(routeOpts[0].url);else if(routeOpts.length>1)setRouteSheet(true);};
   const r=gymRatings[gymKey];
   const userRating=r?.userRating||0;
   const avgRating=r&&r.count>0?(r.total/r.count):gym.rating;
@@ -299,11 +304,18 @@ function GymDetailScreen({gym,gymKey,gymRatings,gymLogos,isAdmin,session,myProfi
           {destination?(
             <>
               <div style={{color:sub,fontSize:12,marginBottom:12,overflowWrap:'anywhere'}}>{[gym.street||gym.address,[gym.zip,gym.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')||gym.city}</div>
-              <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-                <a href={mapsRouteUrl(destination)} target='_blank' rel='noopener noreferrer' style={{...{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 14px',borderRadius:10,fontSize:13,fontWeight:700,textDecoration:'none',flex:1},background:'linear-gradient(135deg,#253B59,#345C85)',color:'#fff'}}>Route planen ↗</a>
-                <a href={mapsSearchUrl(destination)} target='_blank' rel='noopener noreferrer' style={{...{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 14px',borderRadius:10,fontSize:13,fontWeight:700,textDecoration:'none',flex:1},background:isDark?'#182637':'#fff',border:'1px solid '+border,color:text}}>Google Maps ↗</a>
-              </div>
-              <div style={{color:sub,fontSize:10,marginTop:8}}>Die Karte öffnet sich in Google Maps. Es wird keine Karte von Dritten in der App geladen.</div>
+              <button onClick={startRoute} style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 14px',borderRadius:10,fontSize:14,fontWeight:700,border:'none',cursor:'pointer',background:'linear-gradient(135deg,#253B59,#345C85)',color:'#fff'}}>Route planen ↗</button>
+              {routeSheet&&(
+                <div onClick={()=>setRouteSheet(false)} style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.5)',zIndex:400,display:'flex',alignItems:'flex-end',justifyContent:'center'}}>
+                  <div role='dialog' aria-label='Route öffnen mit' onClick={e=>e.stopPropagation()} style={{width:'100%',maxWidth:480,background:card,borderRadius:'20px 20px 0 0',padding:'16px 16px calc(16px + env(safe-area-inset-bottom))',borderTop:'1px solid '+border}}>
+                    <div style={{fontFamily:'Barlow Condensed,sans-serif',color:text,fontSize:13,letterSpacing:2,textAlign:'center',marginBottom:12}}>ROUTE ÖFFNEN MIT</div>
+                    {routeOpts.map(o=>(
+                      <button key={o.key} onClick={()=>openRoute(o.url)} style={{width:'100%',minHeight:48,marginBottom:8,borderRadius:12,border:'1px solid '+border,background:isDark?'#182637':'#F3F5F7',color:text,fontSize:15,fontWeight:600,cursor:'pointer'}}>{o.label}</button>
+                    ))}
+                    <button onClick={()=>setRouteSheet(false)} style={{width:'100%',minHeight:44,borderRadius:12,border:'none',background:'transparent',color:sub,fontSize:14,cursor:'pointer'}}>Abbrechen</button>
+                  </div>
+                </div>
+              )}
             </>
           ):(<div style={{color:sub,fontSize:12}}>Kein Standort hinterlegt.</div>)}
         </div>
