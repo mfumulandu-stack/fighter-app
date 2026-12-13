@@ -6,6 +6,9 @@
 // wurden). Wird nach jeder Aenderung an Sieg/Niederlage-Werten aufgerufen.
 
 import { create, getNumericDate } from "https://deno.land/x/djwt@v3.0.2/mod.ts";
+import { identifyCaller, clip } from "../_shared/callerAuth.js";
+/* STUFE0-AUTH */
+const __AUTH = () => ({ supaUrl: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, anonKey: Deno.env.get("SUPABASE_ANON_KEY") || "" });
 
 const SUPA_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPA_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -72,6 +75,8 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const caller = await identifyCaller(req, __AUTH());
+    if (!caller) { return new Response(JSON.stringify({ error: "Login erforderlich" }), { status: 401, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
     // Alle nicht gesperrten Profile mit Kampfstatistik + letztem Rang holen
     const profRes = await fetch(
       `${SUPA_URL}/rest/v1/profiles?select=id,name,wins,losses,draws,push_token,last_rank_position&banned=neq.true`,

@@ -14,6 +14,9 @@ const SUPA_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BATCH_SIZE = 8;
 const MAX_DIMENSION = 800;
 
+import { identifyCaller, clip } from "../_shared/callerAuth.js";
+/* STUFE0-AUTH */
+const __AUTH = () => ({ supaUrl: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, anonKey: Deno.env.get("SUPABASE_ANON_KEY") || "" });
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", {
@@ -26,6 +29,9 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const caller = await identifyCaller(req, __AUTH());
+    if (!caller) { return new Response(JSON.stringify({ error: "Login erforderlich" }), { status: 401, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
+    if (caller.kind === "user" && !caller.isAdmin) { return new Response(JSON.stringify({ error: "Kein Admin-Zugriff" }), { status: 403, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
     // Naechste Portion Profile mit unkomprimiertem Foto holen
     const profRes = await fetch(
       `${SUPA_URL}/rest/v1/profiles?avatar_url=not.is.null&avatar_compressed=eq.false&select=id,avatar_url&limit=${BATCH_SIZE}`,

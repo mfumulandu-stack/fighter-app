@@ -1350,7 +1350,7 @@ export default function AdminPanel({
                         // Alle Nutzer per Push benachrichtigen
                         fetch(SUPA_URL+'/functions/v1/broadcast-push',{
                           method:'POST',
-                          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+                          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
                           body:JSON.stringify({title:savedType==='supplement'?'💊 Neues Supplement!':'🥊 Neues Equipment!',body:savedBrand+' '+savedProduct+' ist jetzt im Shop verfügbar',data:{type:savedType==='supplement'?'supplement':'equipment'}})
                         }).catch(err=>console.error('broadcast push',err));
                       }else if(data&&data.code==='42P01'){
@@ -1539,7 +1539,7 @@ export default function AdminPanel({
                     try{
                       const pushResp=await fetch(SUPA_URL+'/functions/v1/broadcast-push',{
                         method:'POST',
-                        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+                        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
                         body:JSON.stringify({title:'⭐ Gefällt dir Fighter?',body:'Tippe hier und bewerte uns im App Store 🥊',data:{type:'rate'}})
                       });
                       const pd=await pushResp.json().catch(()=>({}));
@@ -1600,7 +1600,7 @@ export default function AdminPanel({
                     try{
                       const pushResp=await fetch(SUPA_URL+'/functions/v1/broadcast-push',{
                         method:'POST',
-                        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+                        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
                         // type:'news' sorgt dafür, dass ein Tipp auf die Push-
                         // Benachrichtigung direkt die News-Ansicht öffnet,
                         // wo die komplette Nachricht nochmal lesbar ist
@@ -1801,7 +1801,7 @@ export default function AdminPanel({
                         round++;
                         const r=await fetch(SUPA_URL+'/functions/v1/compress-existing-photos',{
                           method:'POST',
-                          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
+                          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)}
                         });
                         const d=await r.json();
                         if(d.error){showMsg('❌ Fehler: '+d.error);break;}

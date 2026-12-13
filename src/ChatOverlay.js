@@ -134,7 +134,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
     try{
       const r=await fetch(SUPA_URL+'/functions/v1/send-push',{
         method:'POST',
-        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+        headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(token||SUPA_KEY)},
         body:JSON.stringify({recipientUserId,title,body})
       });
       const d=await r.json().catch(()=>({}));

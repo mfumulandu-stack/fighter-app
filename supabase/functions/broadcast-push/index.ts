@@ -4,6 +4,9 @@
 // Nutzt dieselben APNS_* Secrets wie send-push.
 
 import { create, getNumericDate } from "https://deno.land/x/djwt@v3.0.2/mod.ts";
+import { identifyCaller, clip } from "../_shared/callerAuth.js";
+/* STUFE0-AUTH */
+const __AUTH = () => ({ supaUrl: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, anonKey: Deno.env.get("SUPABASE_ANON_KEY") || "" });
 
 const APNS_KEY_ID = Deno.env.get("APNS_KEY_ID")!;
 const APNS_TEAM_ID = Deno.env.get("APNS_TEAM_ID")!;
@@ -68,6 +71,9 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const caller = await identifyCaller(req, __AUTH());
+    if (!caller) { return new Response(JSON.stringify({ error: "Login erforderlich" }), { status: 401, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
+    if (caller.kind === "user" && !caller.isAdmin) { return new Response(JSON.stringify({ error: "Kein Admin-Zugriff" }), { status: 403, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
     const { title, body, data } = await req.json();
     if (!title || !body) {
       return new Response(JSON.stringify({ error: "title und body erforderlich" }), {

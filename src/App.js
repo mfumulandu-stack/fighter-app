@@ -1809,7 +1809,7 @@ function MainApp(){
         const raterName=(myProfile&&myProfile.name)||'Jemand';
         fetch(SUPA_URL+'/functions/v1/send-push',{
           method:'POST',
-          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+          headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
           body:JSON.stringify({recipientUserId:target.user_id,title:'Neue Bewertung!',body:raterName+' hat dich mit '+stars+' Sternen bewertet',data:{type:'coach_rating'}})
         }).catch(err=>console.error('coach rating push',err));
 
@@ -1817,7 +1817,7 @@ function MainApp(){
         if(oldIndex!==-1&&newIndex!==-1&&newIndex<oldIndex){
           fetch(SUPA_URL+'/functions/v1/send-push',{
             method:'POST',
-            headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+            headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
             body:JSON.stringify({recipientUserId:target.user_id,title:'Du bist aufgestiegen!',body:'Du stehst jetzt auf Platz '+(newIndex+1)+' in der Trainer-Rangliste',data:{type:'coach_rank_up'}})
           }).catch(err=>console.error('coach rank push',err));
         }
@@ -2153,7 +2153,7 @@ function MainApp(){
         if(statsChanged){
           fetch(SUPA_URL+'/functions/v1/rank-check',{
             method:'POST',
-            headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
+            headers:{apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)}
           }).catch(err=>console.error('rank-check',err));
         }
       }else{
@@ -2684,7 +2684,7 @@ function MainApp(){
                   const myName=(myProfile&&myProfile.name)||'Jemand';
                   const r=await fetch(SUPA_URL+'/functions/v1/send-push',{
                     method:'POST',
-                    headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+                    headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
                     body:JSON.stringify({recipientUserId:top.user_id,title:'Neues Match!',body:myName+' hat dich auch geliket!'})
                   });
                   const d=await r.json().catch(()=>({}));
@@ -2704,7 +2704,7 @@ function MainApp(){
                 if(top.user_id){
                   await fetch(SUPA_URL+'/functions/v1/send-push',{
                     method:'POST',
-                    headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},
+                    headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},
                     body:JSON.stringify({recipientUserId:top.user_id,title:'Jemand interessiert sich für dich!',body:'Schau nach, wer dich geliket hat',data:{type:'like'}})
                   });
                 }
