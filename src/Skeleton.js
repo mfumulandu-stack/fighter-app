@@ -24,7 +24,7 @@ export function SkeletonRank({ darkMode, rows = 8 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-hidden='true'>
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12, background: darkMode ? '#1a1a1a' : '#fff' }}>
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12, background: darkMode ? '#141416' : '#fff' }}>
           <div className={cls} style={{ width: 26, height: 14, borderRadius: 6 }} />
           <div className={cls} style={{ width: 40, height: 40, borderRadius: '50%' }} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>

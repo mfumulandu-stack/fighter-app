@@ -13,7 +13,7 @@ function Lbl({children}){return <div style={{color:'#555',fontSize:11,fontWeight
 function Inp({placeholder,value,onChange,type='text',onKeyDown,autoComplete,name}){
   return(<input type={type} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} onKeyDown={onKeyDown}
     autoComplete={autoComplete} name={name||autoComplete}
-    style={{width:'100%',background:'#fff',border:'1px solid #e0e0e0',borderRadius:8,padding:'12px 13px',color:'#1a1a1a',fontSize:15,fontFamily:'DM Sans,sans-serif',transition:'border-color 0.2s'}}
+    style={{width:'100%',background:'#fff',border:'1px solid #e0e0e0',borderRadius:8,padding:'12px 13px',color:'#141416',fontSize:15,fontFamily:'Inter,sans-serif',transition:'border-color 0.2s'}}
     onFocus={e=>e.target.style.borderColor=RED} onBlur={e=>e.target.style.borderColor='#e0e0e0'}/>);
 }
 function Tag({text,accent}){return <div style={{padding:'2px 7px',borderRadius:3,background:accent?accent+'12':'#f5f5f5',color:accent||'#888',fontSize:10,fontWeight:600,border:accent?'1px solid '+accent+'22':'none'}}>{text}</div>;}
@@ -21,7 +21,7 @@ function Btn({onClick,color,icon,size,primary,label}){
   const [h,setH]=useState(false);
   return(<button onClick={onClick} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)}
     style={{width:size,height:size,borderRadius:primary?11:'50%',background:primary?`linear-gradient(135deg,${color}cc,${color})`:color+'12',border:primary?'none':'2px solid '+color+'33',fontSize:primary?21:18,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:1,transform:h?'scale(1.1)':'scale(1)',transition:'all 0.2s',boxShadow:primary?`0 5px 16px ${color}44`:'none'}}>
-    {icon}{primary&&<div style={{color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:9,letterSpacing:2}}>{label}</div>}
+    {icon}{primary&&<div style={{color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:9,letterSpacing:2}}>{label}</div>}
   </button>);
 }
 

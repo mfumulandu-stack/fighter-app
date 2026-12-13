@@ -27,15 +27,15 @@ class ErrorBoundary extends React.Component {
   render(){
     if(this.state.hasError){
       return(
-        <div style={{minHeight:'100vh',background:'#0d0d0d',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'20px',fontFamily:'DM Sans,sans-serif'}}>
+        <div style={{minHeight:'100vh',background:'#09090B',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'20px',fontFamily:'Inter,sans-serif'}}>
           <div style={{fontSize:48,marginBottom:16}}>🥊</div>
-          <div style={{fontFamily:'Rajdhani,sans-serif',color:'#fff',fontSize:24,letterSpacing:3,marginBottom:8}}>KURZE PAUSE</div>
+          <div style={{fontFamily:'Barlow Condensed,sans-serif',color:'#fff',fontSize:24,letterSpacing:3,marginBottom:8}}>KURZE PAUSE</div>
           {/* Browser-Sprache statt appLang: appLang existiert in dieser Klasse nicht —
               der Zugriff darauf ließ den Notfallbildschirm selbst abstürzen,
               sodass statt "KURZE PAUSE" nur ein schwarzer Bildschirm erschien */}
-          <div style={{color:'#aaa',fontSize:13,textAlign:'center',marginBottom:24,lineHeight:1.6}}>{(navigator.language||'').startsWith('fr')?'Quelque chose a mal tourné. Rechargez l\'application.':(navigator.language||'').startsWith('en')?'Something went wrong. Please reload the app.':'Etwas ist schiefgelaufen. Bitte lade die App neu.'}</div>
+          <div style={{color:'#A1A1AA',fontSize:13,textAlign:'center',marginBottom:24,lineHeight:1.6}}>{(navigator.language||'').startsWith('fr')?'Quelque chose a mal tourné. Rechargez l\'application.':(navigator.language||'').startsWith('en')?'Something went wrong. Please reload the app.':'Etwas ist schiefgelaufen. Bitte lade die App neu.'}</div>
           <button onClick={()=>{this.setState({hasError:false,error:null});window.location.reload();}}
-            style={{background:'#c0392b',border:'none',borderRadius:10,padding:'14px 32px',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
+            style={{background:'#C83227',border:'none',borderRadius:10,padding:'14px 32px',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
             APP NEU LADEN 🔄
           </button>
         </div>

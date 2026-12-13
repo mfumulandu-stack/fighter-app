@@ -77,9 +77,9 @@ export default function AdminPanel({
     return(
       <div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>
         {templates.map(t=>(
-          <div key={t.id} style={{display:'flex',alignItems:'center',gap:4,padding:'4px 4px 4px 10px',borderRadius:14,background:darkMode?'#1a1a1a':'#f0f0f0',border:'1px solid '+(darkMode?'#2a2a2a':'#ddd')}}>
-            <span onClick={()=>onPick(t.text)} style={{color:darkMode?'#ccc':'#333',fontSize:11,cursor:'pointer'}}>{t.name}</span>
-            <span onClick={()=>deleteTemplate(t.id)} style={{color:'#e74c3c',fontSize:11,cursor:'pointer',padding:'0 4px'}}>×</span>
+          <div key={t.id} style={{display:'flex',alignItems:'center',gap:4,padding:'4px 4px 4px 10px',borderRadius:14,background:darkMode?'#141416':'#f0f0f0',border:'1px solid '+(darkMode?'#2C2C30':'#ddd')}}>
+            <span onClick={()=>onPick(t.text)} style={{color:darkMode?'#ccc':'#2C2C30',fontSize:11,cursor:'pointer'}}>{t.name}</span>
+            <span onClick={()=>deleteTemplate(t.id)} style={{color:'#EF4438',fontSize:11,cursor:'pointer',padding:'0 4px'}}>×</span>
           </div>
         ))}
       </div>
@@ -227,7 +227,7 @@ export default function AdminPanel({
     };
   },[dashData]);
   return (
-        <div style={{position:'fixed',inset:0,background:darkMode?'#0d0d0d':'#f5f5f7',zIndex:600,display:'flex',flexDirection:'column',overflow:'hidden'}}>
+        <div style={{position:'fixed',inset:0,background:darkMode?'#09090B':'#f5f5f7',zIndex:600,display:'flex',flexDirection:'column',overflow:'hidden'}}>
           <div style={{background:RED,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',display:'flex',alignItems:'center',justifyContent:'space-between',flexShrink:0}}>
             <div className='rj' style={{color:'#fff',fontSize:18,letterSpacing:3}}>⚙️ ADMIN</div>
             <div style={{display:'flex',alignItems:'center',gap:14}}>
@@ -245,7 +245,7 @@ export default function AdminPanel({
                 {label:'SONSTIGES',items:[['events','📅','Events'],['stats','📊','Statistiken'],['scanner','🔍','Scanner']]},
               ].map(group=>(
                 <div key={group.label} style={{marginBottom:14}}>
-                  <div style={{color:darkMode?'#555':'#999',fontSize:9,letterSpacing:1,padding:'0 12px',marginBottom:4,whiteSpace:'nowrap'}}>{group.label}</div>
+                  <div style={{color:darkMode?'#555':'#A1A1AA',fontSize:9,letterSpacing:1,padding:'0 12px',marginBottom:4,whiteSpace:'nowrap'}}>{group.label}</div>
                   {group.items.map(([id,icon,name])=>{
                     // "Supplements" nutzt denselben Tab wie Equipment, nur mit
                     // anderem Filter - so wird kein Code dupliziert.
@@ -256,7 +256,7 @@ export default function AdminPanel({
                         setAdminTab(targetTab);
                         if(id==='supplements')setEquipmentTypeFilter('supplement');
                         if(id==='equipment')setEquipmentTypeFilter('equipment');
-                      }} style={{display:'flex',alignItems:'center',gap:7,padding:'7px 12px',cursor:'pointer',background:isActive?RED+'18':'transparent',borderLeft:'2px solid '+(isActive?RED:'transparent'),color:isActive?RED:(darkMode?'#999':'#666'),fontSize:12,fontWeight:isActive?700:400}}>
+                      }} style={{display:'flex',alignItems:'center',gap:7,padding:'7px 12px',cursor:'pointer',background:isActive?RED+'18':'transparent',borderLeft:'2px solid '+(isActive?RED:'transparent'),color:isActive?RED:(darkMode?'#A1A1AA':'#71717A'),fontSize:12,fontWeight:isActive?700:400}}>
                         <span style={{fontSize:13,flexShrink:0}}>{icon}</span>
                         <span>{name}</span>
                       </div>
@@ -269,14 +269,14 @@ export default function AdminPanel({
 
             {/* ── ANALYTICS DASHBOARD ── */}
             {adminTab==='dashboard'&&(()=>{
-              const cardBg=darkMode?'#1a1a1a':'#fff';
-              const cardBorder='1px solid '+(darkMode?'#2a2a2a':'#eee');
-              const subCol=darkMode?'#aaa':'#888';
+              const cardBg=darkMode?'#141416':'#fff';
+              const cardBorder='1px solid '+(darkMode?'#2C2C30':'#eee');
+              const subCol=darkMode?'#A1A1AA':'#888';
               const SectionTitle=({children})=>(<div style={{color:subCol,fontSize:11,fontWeight:700,letterSpacing:1.5,margin:'18px 0 8px'}}>{children}</div>);
               const StatCard=({icon,label,val})=>(
                 <div style={{background:cardBg,borderRadius:12,padding:'12px 10px',border:cardBorder,textAlign:'center'}}>
                   <div style={{fontSize:18}}>{icon}</div>
-                  <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,lineHeight:1.1}}>{val}</div>
+                  <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,lineHeight:1.1}}>{val}</div>
                   <div style={{color:subCol,fontSize:9,marginTop:2}}>{label}</div>
                 </div>
               );
@@ -301,8 +301,8 @@ export default function AdminPanel({
               };
               return(
                 <div>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:16,letterSpacing:2,marginBottom:4}}>📈 ANALYTICS DASHBOARD</div>
-                  <button onClick={loadDashboard} disabled={dashLoading} style={{width:'100%',padding:'10px',borderRadius:8,background:dashLoading?'#888':RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:dashLoading?'default':'pointer',marginBottom:4}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:16,letterSpacing:2,marginBottom:4}}>📈 ANALYTICS DASHBOARD</div>
+                  <button onClick={loadDashboard} disabled={dashLoading} style={{width:'100%',padding:'10px',borderRadius:8,background:dashLoading?'#888':RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:dashLoading?'default':'pointer',marginBottom:4}}>
                     {dashLoading?'⏳ LÄDT…':(dashData?'🔄 AKTUALISIEREN':'📊 DATEN LADEN')}
                   </button>
                   {dashData&&<div style={{color:subCol,fontSize:10,textAlign:'center',marginBottom:4}}>Stand: {new Date(dashData.loadedAt).toLocaleTimeString('de-DE')}</div>}
@@ -326,9 +326,9 @@ export default function AdminPanel({
                     <MiniBars series={dashStats.regWeekSeries} accent='#2980b9'/>
 
                     <SectionTitle>💕 MATCHES — LETZTE 14 TAGE (gesamt {dashStats.totalMatches})</SectionTitle>
-                    <MiniBars series={dashStats.matchSeries} accent='#27ae60'/>
+                    <MiniBars series={dashStats.matchSeries} accent='#22C55E'/>
                     <SectionTitle>💬 NACHRICHTEN — LETZTE 14 TAGE (gesamt {dashStats.totalMessages})</SectionTitle>
-                    <MiniBars series={dashStats.msgSeries} accent='#d4a017'/>
+                    <MiniBars series={dashStats.msgSeries} accent='#D4AF37'/>
 
                     <SectionTitle>🛒 EQUIPMENT-KLICKS ({dashStats.totalClicks} gesamt)</SectionTitle>
                     <div style={{background:cardBg,borderRadius:12,padding:'8px',border:cardBorder}}>
@@ -338,12 +338,12 @@ export default function AdminPanel({
                         return(
                           <div key={i} style={{padding:'7px 6px',borderBottom:i<Math.min(14,dashStats.equipRanking.length-1)?('1px solid '+(darkMode?'#242424':'#f2f2f2')):'none'}}>
                             <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
-                              <span style={{color:i<3?RED:subCol,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,width:20,flexShrink:0}}>{i+1}</span>
+                              <span style={{color:i<3?RED:subCol,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,width:20,flexShrink:0}}>{i+1}</span>
                               <div style={{flex:1,minWidth:0}}>
-                                <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.brand} {e.product}</div>
+                                <div style={{color:darkMode?'#fff':'#141416',fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.brand} {e.product}</div>
                                 {e.category&&<div style={{color:subCol,fontSize:10}}>{e.category}{e.featured?' · ⭐ Featured':''}</div>}
                               </div>
-                              <span style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,flexShrink:0}}>{e.clicks}</span>
+                              <span style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,flexShrink:0}}>{e.clicks}</span>
                             </div>
                             <div style={{height:5,borderRadius:3,background:darkMode?'#242424':'#f0f0f0',overflow:'hidden'}}>
                               <div style={{height:'100%',width:Math.round((e.clicks/max)*100)+'%',background:RED,borderRadius:3}}/>
@@ -363,9 +363,9 @@ export default function AdminPanel({
                       {dashStats.revenue.perEvent.filter(e=>e.paidCount>0).length===0&&<div style={{color:subCol,fontSize:12,textAlign:'center',padding:'12px'}}>Noch keine verkauften Tickets.</div>}
                       {dashStats.revenue.perEvent.filter(e=>e.paidCount>0).slice(0,10).map((e,i)=>(
                         <div key={e.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px',borderBottom:i<9?('1px solid '+(darkMode?'#242424':'#f2f2f2')):'none'}}>
-                          <div style={{flex:1,minWidth:0,color:darkMode?'#fff':'#1a1a1a',fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.title||'(ohne Titel)'}</div>
+                          <div style={{flex:1,minWidth:0,color:darkMode?'#fff':'#141416',fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.title||'(ohne Titel)'}</div>
                           <div style={{color:subCol,fontSize:11}}>{e.paidCount}× · {e.price}€</div>
-                          <div style={{color:'#27ae60',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15}}>{e.revenue.toFixed(0)}€</div>
+                          <div style={{color:'#22C55E',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15}}>{e.revenue.toFixed(0)}€</div>
                         </div>
                       ))}
                     </div>
@@ -376,7 +376,7 @@ export default function AdminPanel({
                         const max=Math.max(1,dashStats.gyms.byCity[0].count);
                         return(
                           <div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'5px 6px'}}>
-                            <div style={{width:90,flexShrink:0,color:darkMode?'#fff':'#1a1a1a',fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{c.city}</div>
+                            <div style={{width:90,flexShrink:0,color:darkMode?'#fff':'#141416',fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{c.city}</div>
                             <div style={{flex:1,height:8,borderRadius:4,background:darkMode?'#242424':'#f0f0f0',overflow:'hidden'}}>
                               <div style={{height:'100%',width:Math.round((c.count/max)*100)+'%',background:'#2980b9',borderRadius:4}}/>
                             </div>
@@ -394,10 +394,10 @@ export default function AdminPanel({
             {/* ── GYM LOGOS ── */}
             {adminTab==='gyms'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:8}}>🏋️ GYM MANAGER</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:8}}>🏋️ GYM MANAGER</div>
                 <div style={{display:'flex',gap:8,marginBottom:8}}>
-                  <button style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>setAdminTab('addgym')}>➕ NEUES GYM</button>
-                  <button style={{flex:1,padding:'10px',borderRadius:8,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#1a1a1a',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>loadDbGyms(session)}>🔄 NEU LADEN</button>
+                  <button style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>setAdminTab('addgym')}>➕ NEUES GYM</button>
+                  <button style={{flex:1,padding:'10px',borderRadius:8,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#141416',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer'}} onClick={()=>loadDbGyms(session)}>🔄 NEU LADEN</button>
                 </div>
 
                 {/* DUPLIKATE ERKENNEN */}
@@ -409,7 +409,7 @@ export default function AdminPanel({
                   if(dupes.length===0&&invalid.length===0)return null;
                   return(
                     <div style={{background:'#2a1010',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid #c0392b44'}}>
-                      <div style={{color:'#e74c3c',fontWeight:700,fontSize:13,marginBottom:8}}>⚠️ {dupes.length} Duplikate · {invalid.length} ungültige Namen</div>
+                      <div style={{color:'#EF4438',fontWeight:700,fontSize:13,marginBottom:8}}>⚠️ {dupes.length} Duplikate · {invalid.length} ungültige Namen</div>
                       {dupes.length>0&&(()=>{
                         // Aus jeder Gruppe wird der ERSTE behalten - genau der,
                         // den die Liste darunter mit "✓ Behalten" markiert.
@@ -436,16 +436,16 @@ export default function AdminPanel({
                             showMsg(fehler.length===0
                               ? '✅ '+ok+' Duplikate geloescht'
                               : '⚠️ '+ok+' geloescht, '+fehler.length+' fehlgeschlagen: '+fehler.slice(0,3).join(', '));
-                          }} style={{width:'100%',marginBottom:10,padding:'9px',borderRadius:8,background:dupeCleanRunning?'#555':'#e74c3c',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:dupeCleanRunning?'default':'pointer'}}>
+                          }} style={{width:'100%',marginBottom:10,padding:'9px',borderRadius:8,background:dupeCleanRunning?'#555':'#EF4438',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1,cursor:dupeCleanRunning?'default':'pointer'}}>
                             {dupeCleanRunning?'⏳ LÖSCHE…':'🧹 ALLE '+zuLoeschen.length+' DUPLIKATE LÖSCHEN'}
                           </button>
                         );
                       })()}
                       {invalid.map(gym=>(
-                        <div key={gym.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 8px',background:'#1a1a1a',borderRadius:8,marginBottom:5,border:'1px solid #e74c3c44'}}>
+                        <div key={gym.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 8px',background:'#141416',borderRadius:8,marginBottom:5,border:'1px solid #e74c3c44'}}>
                           <div style={{flex:1}}>
-                            <span style={{color:'#e74c3c',fontSize:12,fontWeight:700}}>"{gym.name||'(leer)'}"</span>
-                            <span style={{color:'#666',fontSize:11}}> · {gym.city}</span>
+                            <span style={{color:'#EF4438',fontSize:12,fontWeight:700}}>"{gym.name||'(leer)'}"</span>
+                            <span style={{color:'#71717A',fontSize:11}}> · {gym.city}</span>
                           </div>
                           <button onClick={async()=>{
                             if(!window.confirm('Löschen: "'+gym.name+'"?'))return;
@@ -454,19 +454,19 @@ export default function AdminPanel({
                               if(!r.ok){const t=await r.text().catch(()=>'');showMsg('❌ Löschen fehlgeschlagen ('+r.status+'): '+t.slice(0,150));return;}
                               await loadDbGyms(session);showMsg('✅ Gelöscht');
                             }catch(e){showMsg('Fehler: '+e.message);}
-                          }} style={{padding:'4px 10px',borderRadius:6,background:'#e74c3c',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>{t.deleteBtn}</button>
+                          }} style={{padding:'4px 10px',borderRadius:6,background:'#EF4438',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>{t.deleteBtn}</button>
                         </div>
                       ))}
                       {dupes.map(arr=>(
                         <div key={arr[0].name} style={{marginBottom:8}}>
-                          <div style={{color:'#d4a017',fontSize:11,fontWeight:700,marginBottom:4}}>📋 Duplikat: "{arr[0].name}" ({arr.length}x)</div>
+                          <div style={{color:'#D4AF37',fontSize:11,fontWeight:700,marginBottom:4}}>📋 Duplikat: "{arr[0].name}" ({arr.length}x)</div>
                           {arr.map((gym,i)=>(
-                            <div key={gym.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 8px',background:'#1a1a1a',borderRadius:8,marginBottom:4,border:'1px solid '+(i===0?'#27ae6044':'#e74c3c44')}}>
-                              <div style={{width:16,height:16,borderRadius:'50%',background:i===0?'#27ae60':'#e74c3c',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                            <div key={gym.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 8px',background:'#141416',borderRadius:8,marginBottom:4,border:'1px solid '+(i===0?'#27ae6044':'#e74c3c44')}}>
+                              <div style={{width:16,height:16,borderRadius:'50%',background:i===0?'#22C55E':'#EF4438',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                                 <span style={{color:'#fff',fontSize:9,fontWeight:700}}>{i===0?'✓':'×'}</span>
                               </div>
                               <div style={{flex:1,minWidth:0}}>
-                                <span style={{color:i===0?'#27ae60':'#aaa',fontSize:12,fontWeight:700}}>{gym.name}</span>
+                                <span style={{color:i===0?'#22C55E':'#A1A1AA',fontSize:12,fontWeight:700}}>{gym.name}</span>
                                 <span style={{color:'#555',fontSize:11}}> · {gym.city} · {gym.style||'kein Stil'}</span>
                               </div>
                               {i>0&&<button onClick={async()=>{
@@ -476,8 +476,8 @@ export default function AdminPanel({
                                   if(!r.ok){const t=await r.text().catch(()=>'');showMsg('❌ Löschen fehlgeschlagen ('+r.status+'): '+t.slice(0,150));return;}
                                   await loadDbGyms(session);showMsg('✅ Duplikat gelöscht');
                                 }catch(e){showMsg('Fehler: '+e.message);}
-                              }} style={{padding:'4px 10px',borderRadius:6,background:'#e74c3c',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer',flexShrink:0}}>{t.deleteBtn}</button>}
-                              {i===0&&<span style={{color:'#27ae60',fontSize:10,flexShrink:0}}>✓ Behalten</span>}
+                              }} style={{padding:'4px 10px',borderRadius:6,background:'#EF4438',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer',flexShrink:0}}>{t.deleteBtn}</button>}
+                              {i===0&&<span style={{color:'#22C55E',fontSize:10,flexShrink:0}}>✓ Behalten</span>}
                             </div>
                           ))}
                         </div>
@@ -489,33 +489,33 @@ export default function AdminPanel({
                 {/* SUCHE */}
                 <div style={{position:'relative',marginBottom:8}}>
                   <input placeholder='🔍 Gym suchen...' onChange={e=>setGymSearchQuery(e.target.value)} value={gymSearchQuery||''}
-                    style={{width:'100%',padding:'8px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box'}}/>
+                    style={{width:'100%',padding:'8px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,boxSizing:'border-box'}}/>
                 </div>
 
                 {dbGyms.filter(g=>g.verified===false).length>0&&(
-                  <button onClick={()=>setGymShowUnverifiedOnly(v=>!v)} style={{width:'100%',marginBottom:8,padding:'9px',borderRadius:8,background:gymShowUnverifiedOnly?'#d4a017':(darkMode?'#2a2a2a':'#fdf3d9'),border:'1px solid #d4a017',color:gymShowUnverifiedOnly?'#fff':'#d4a017',fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                  <button onClick={()=>setGymShowUnverifiedOnly(v=>!v)} style={{width:'100%',marginBottom:8,padding:'9px',borderRadius:8,background:gymShowUnverifiedOnly?'#D4AF37':(darkMode?'#2C2C30':'#fdf3d9'),border:'1px solid #D4AF37',color:gymShowUnverifiedOnly?'#fff':'#D4AF37',fontWeight:700,fontSize:12,cursor:'pointer'}}>
                     ⚠️ {dbGyms.filter(g=>g.verified===false).length} neue Gym-Anmeldung(en) zu prüfen {gymShowUnverifiedOnly?'— alle anzeigen':'— nur diese anzeigen'}
                   </button>
                 )}
 
-                <div style={{color:'#aaa',fontSize:11,marginBottom:8}}>{dbGyms.filter(g=>(!gymSearchQuery||(g.name||'').toLowerCase().includes(gymSearchQuery.toLowerCase())||(g.city||'').toLowerCase().includes(gymSearchQuery.toLowerCase()))&&(!gymShowUnverifiedOnly||g.verified===false)).length} / {dbGyms.length} Gyms</div>
+                <div style={{color:'#A1A1AA',fontSize:11,marginBottom:8}}>{dbGyms.filter(g=>(!gymSearchQuery||(g.name||'').toLowerCase().includes(gymSearchQuery.toLowerCase())||(g.city||'').toLowerCase().includes(gymSearchQuery.toLowerCase()))&&(!gymShowUnverifiedOnly||g.verified===false)).length} / {dbGyms.length} Gyms</div>
                 {dbGyms.filter(g=>(!gymSearchQuery||(g.name||'').toLowerCase().includes(gymSearchQuery.toLowerCase())||(g.city||'').toLowerCase().includes(gymSearchQuery.toLowerCase()))&&(!gymShowUnverifiedOnly||g.verified===false)).map((gym,i)=>(
-                  <div key={gym.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'10px 12px',marginBottom:8,border:'1px solid '+(gym.verified===false?'#d4a017':(darkMode?'#2a2a2a':'#eee'))}}>
+                  <div key={gym.id||i} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'10px 12px',marginBottom:8,border:'1px solid '+(gym.verified===false?'#D4AF37':(darkMode?'#2C2C30':'#eee'))}}>
                     {gym.verified===false&&(
-                      <div style={{display:'inline-block',background:'#d4a01722',color:'#d4a017',fontSize:10,fontWeight:700,padding:'2px 8px',borderRadius:6,marginBottom:6}}>⚠️ NEU — VON NUTZER ANGEMELDET, NOCH NICHT GEPRÜFT</div>
+                      <div style={{display:'inline-block',background:'#d4a01722',color:'#D4AF37',fontSize:10,fontWeight:700,padding:'2px 8px',borderRadius:6,marginBottom:6}}>⚠️ NEU — VON NUTZER ANGEMELDET, NOCH NICHT GEPRÜFT</div>
                     )}
                     {editGymId===gym.id?(
                       <div style={{display:'flex',flexDirection:'column',gap:6}}>
-                        <input defaultValue={gym.name} id={'gn'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #c0392b',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Name'/>
-                        <input defaultValue={gym.city} id={'gc'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Stadt'/>
-                        <input defaultValue={gym.address||''} id={'ga'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Adresse'/>
-                        <input defaultValue={gym.style||''} id={'gs'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Stil z.B. MMA, Boxing'/>
+                        <input defaultValue={gym.name} id={'gn'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #C83227',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Name'/>
+                        <input defaultValue={gym.city} id={'gc'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Stadt'/>
+                        <input defaultValue={gym.address||''} id={'ga'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Adresse'/>
+                        <input defaultValue={gym.style||''} id={'gs'+gym.id} style={{padding:'6px 8px',borderRadius:6,border:'1px solid #ddd',background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,width:'100%',boxSizing:'border-box'}} placeholder='Stil z.B. MMA, Boxing'/>
                         {/* Logo Upload */}
                         <div style={{marginBottom:6}}>
-                          <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>LOGO</div>
+                          <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:4}}>LOGO</div>
                           <div style={{display:'flex',alignItems:'center',gap:8}}>
                             {(gymLogos[gym.code]?.logo_url||gym.logo_url)&&<img loading="lazy" src={gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:36,height:36,borderRadius:6,objectFit:'cover',border:'1px solid #ddd'}} alt=''/>}
-                            <label style={{flex:1,padding:'6px 10px',borderRadius:8,border:'2px dashed '+(darkMode?'#333':'#ddd'),color:'#aaa',fontSize:11,cursor:'pointer',textAlign:'center'}}>
+                            <label style={{flex:1,padding:'6px 10px',borderRadius:8,border:'2px dashed '+(darkMode?'#2C2C30':'#ddd'),color:'#A1A1AA',fontSize:11,cursor:'pointer',textAlign:'center'}}>
                               📷 Logo hochladen
                               <input type='file' accept='image/*' style={{display:'none'}} onChange={async(e)=>{
                                 const file=e.target.files?.[0];if(!file)return;
@@ -557,8 +557,8 @@ export default function AdminPanel({
                               setEditGymId(null);
                               showMsg('✅ Gespeichert — sofort in App aktiv');
                             }catch(e){showMsg('Fehler: '+e.message);}
-                          }} style={{flex:1,padding:'7px',borderRadius:8,background:'#27ae60',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>✓ SPEICHERN</button>
-                          <button onClick={()=>setEditGymId(null)} style={{flex:1,padding:'7px',borderRadius:8,background:darkMode?'#2a2a2a':'#eee',border:'none',color:darkMode?'#fff':'#666',fontWeight:700,fontSize:12,cursor:'pointer'}}>✕ ABBRECHEN</button>
+                          }} style={{flex:1,padding:'7px',borderRadius:8,background:'#22C55E',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>✓ SPEICHERN</button>
+                          <button onClick={()=>setEditGymId(null)} style={{flex:1,padding:'7px',borderRadius:8,background:darkMode?'#2C2C30':'#eee',border:'none',color:darkMode?'#fff':'#71717A',fontWeight:700,fontSize:12,cursor:'pointer'}}>✕ ABBRECHEN</button>
                           <button onClick={async()=>{
                             if(!window.confirm('Gym löschen?'))return;
                             try{
@@ -568,16 +568,16 @@ export default function AdminPanel({
                               setEditGymId(null);
                               showMsg('✅ Gelöscht');
                             }catch(e){showMsg('Fehler: '+e.message);}
-                          }} style={{padding:'7px 10px',borderRadius:8,background:'#e74c3c',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>🗑️</button>
+                          }} style={{padding:'7px 10px',borderRadius:8,background:'#EF4438',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>🗑️</button>
                         </div>
                       </div>
                     ):(
                       <div style={{display:'flex',alignItems:'center',gap:8}}>
-                        <div style={{width:36,height:36,borderRadius:8,background:darkMode?'#2a2a2a':'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden',fontSize:14}}>
+                        <div style={{width:36,height:36,borderRadius:8,background:darkMode?'#2C2C30':'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,overflow:'hidden',fontSize:14}}>
                           {(gymLogos[gym.code]?.logo_url||gym.logo_url)?<img loading="lazy" src={gymLogos[gym.code]?.logo_url||gym.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>:(gym.name||'?').slice(0,2).toUpperCase()}
                         </div>
                         <div style={{flex:1,minWidth:0}}>
-                          <div style={{fontWeight:700,fontSize:13,color:darkMode?'#fff':'#1a1a1a',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{gym.name||'(kein Name)'}</div>
+                          <div style={{fontWeight:700,fontSize:13,color:darkMode?'#fff':'#141416',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{gym.name||'(kein Name)'}</div>
                           <div style={{fontSize:11,color:'#888'}}>{gym.city}{gym.style?' · '+gym.style:''}</div>
                         </div>
                         {gym.verified===false&&(
@@ -587,9 +587,9 @@ export default function AdminPanel({
                               if(!r.ok){const t=await r.text().catch(()=>'');showMsg('❌ Fehler ('+r.status+'): '+t.slice(0,150));return;}
                               await loadDbGyms(session);showMsg('✅ Gym als geprüft markiert');
                             }catch(e){showMsg('Fehler: '+e.message);}
-                          }} style={{padding:'5px 8px',borderRadius:6,background:'#27ae6022',border:'1px solid #27ae6044',color:'#27ae60',fontSize:11,cursor:'pointer'}}>✅ Geprüft</button>
+                          }} style={{padding:'5px 8px',borderRadius:6,background:'#27ae6022',border:'1px solid #27ae6044',color:'#22C55E',fontSize:11,cursor:'pointer'}}>✅ Geprüft</button>
                         )}
-                        <button onClick={()=>setEditGymId(gym.id)} style={{padding:'5px 8px',borderRadius:6,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontSize:11,cursor:'pointer'}}>✏️</button>
+                        <button onClick={()=>setEditGymId(gym.id)} style={{padding:'5px 8px',borderRadius:6,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#71717A',fontSize:11,cursor:'pointer'}}>✏️</button>
                         <button onClick={async()=>{
                           if(!window.confirm('Gym löschen: "'+gym.name+'"?'))return;
                           try{
@@ -597,7 +597,7 @@ export default function AdminPanel({
                             if(!r.ok){const t=await r.text().catch(()=>'');showMsg('❌ Löschen fehlgeschlagen ('+r.status+'): '+t.slice(0,150));return;}
                             await loadDbGyms(session);showMsg('✅ Gelöscht');
                           }catch(e){showMsg('Fehler: '+e.message);}
-                        }} style={{padding:'5px 8px',borderRadius:6,background:'#e74c3c22',border:'1px solid #e74c3c44',color:'#e74c3c',fontSize:11,cursor:'pointer'}}>🗑️</button>
+                        }} style={{padding:'5px 8px',borderRadius:6,background:'#e74c3c22',border:'1px solid #e74c3c44',color:'#EF4438',fontSize:11,cursor:'pointer'}}>🗑️</button>
                       </div>
                     )}
                   </div>
@@ -607,13 +607,13 @@ export default function AdminPanel({
 
                         {adminTab==='addgym'&&(
               <div>
-                <button onClick={()=>setAdminTab('gyms')} style={{background:'none',border:'none',color:darkMode?'#999':'#666',fontSize:12,cursor:'pointer',marginBottom:10,padding:0}}>← Zurück zu Gyms</button>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:8}}>➕ NEUES GYM</div>
+                <button onClick={()=>setAdminTab('gyms')} style={{background:'none',border:'none',color:darkMode?'#A1A1AA':'#71717A',fontSize:12,cursor:'pointer',marginBottom:10,padding:0}}>← Zurück zu Gyms</button>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:8}}>➕ NEUES GYM</div>
                 {/* KI Suche */}
                 <div style={{background:darkMode?'#111d2a':'#e8f4fd',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid #2980b944'}}>
                   <div style={{color:'#2980b9',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>🤖 KI SUCHE — Gym-Infos automatisch laden</div>
                   <div style={{display:'flex',gap:8}}>
-                    <input value={gymSearchQuery||''} onChange={e=>setGymSearchQuery(e.target.value)} placeholder='z.B. Triple One Gym Düsseldorf' style={{flex:1,padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,outline:'none'}} onKeyDown={e=>{if(e.key==='Enter')document.getElementById('gymAIBtn')?.click();}}/>
+                    <input value={gymSearchQuery||''} onChange={e=>setGymSearchQuery(e.target.value)} placeholder='z.B. Triple One Gym Düsseldorf' style={{flex:1,padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:13,outline:'none'}} onKeyDown={e=>{if(e.key==='Enter')document.getElementById('gymAIBtn')?.click();}}/>
                     <button id='gymAIBtn' onClick={async()=>{
                       if(!gymSearchQuery?.trim())return;
                       setGymSearchLoading(true);
@@ -653,11 +653,11 @@ export default function AdminPanel({
                 </div>
                 <div style={{display:'flex',flexDirection:'column',gap:8}}>
                   {[['GYM NAME *',adminGymName,setAdminGymName,'z.B. Tiger Gym Berlin'],['STADT *',adminGymCity,setAdminGymCity,'z.B. Berlin'],['ADRESSE',adminGymAddress||'',setAdminGymAddress,'z.B. Hauptstr. 1, 40000 Düsseldorf'],['KAMPFSTILE',adminGymStyles,setAdminGymStyles,'z.B. Boxing, MMA, BJJ'],['TELEFON',adminGymPhone,setAdminGymPhone,'+49 ...'],['ÖFFNUNGSZEITEN',adminGymHours,setAdminGymHours,'Mo-Fr 17:00-22:00']].map(([lbl,val,set,ph])=>(
-                    <div key={lbl}><div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>{lbl}</div>
-                    <input value={val} onChange={e=>set(e.target.value)} placeholder={ph} style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box'}}/></div>
+                    <div key={lbl}><div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:4}}>{lbl}</div>
+                    <input value={val} onChange={e=>set(e.target.value)} placeholder={ph} style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:13,boxSizing:'border-box'}}/></div>
                   ))}
-                  <div><div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>BESCHREIBUNG</div>
-                  <textarea value={adminGymDesc} onChange={e=>setAdminGymDesc(e.target.value)} placeholder="Kurze Beschreibung des Gyms..." rows={3} style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box',resize:'none'}}/></div>
+                  <div><div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:4}}>BESCHREIBUNG</div>
+                  <textarea value={adminGymDesc} onChange={e=>setAdminGymDesc(e.target.value)} placeholder="Kurze Beschreibung des Gyms..." rows={3} style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:13,boxSizing:'border-box',resize:'none'}}/></div>
                   <button onClick={async()=>{
                     if(!adminGymName||!adminGymCity){showMsg('Name + Stadt eingeben');return;}
                     const code=adminGymName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,3)+'-'+Math.floor(1000+Math.random()*9000);
@@ -673,7 +673,7 @@ export default function AdminPanel({
                       setAdminTab('gyms');
                     }catch(e){showMsg('Fehler: '+e.message);}
                     setAdminSaving(false);
-                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
+                  }} style={{padding:'11px',borderRadius:10,background:`linear-gradient(135deg,${RED},#EF4438)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>GYM HINZUFÜGEN</button>
                 </div>
               </div>
             )}
@@ -682,9 +682,9 @@ export default function AdminPanel({
             {/* ── GYM VERIFIZIERUNGS-CODES (nur fuer Junior sichtbar) ── */}
             {adminTab==='gymcodes'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:4}}>🔑 GYM-VERIFIZIERUNGSCODES</div>
-                <div style={{color:darkMode?'#aaa':'#888',fontSize:12,marginBottom:12,lineHeight:1.5}}>Diese Codes gibst du persönlich an die Gyms weiter (z.B. an der Rezeption). Nutzer geben den Code in der App ein, um sich als Mitglied zu verifizieren.</div>
-                <button style={{width:'100%',marginBottom:14,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}} onClick={async()=>{
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:4}}>🔑 GYM-VERIFIZIERUNGSCODES</div>
+                <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:12,marginBottom:12,lineHeight:1.5}}>Diese Codes gibst du persönlich an die Gyms weiter (z.B. an der Rezeption). Nutzer geben den Code in der App ein, um sich als Mitglied zu verifizieren.</div>
+                <button style={{width:'100%',marginBottom:14,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}} onClick={async()=>{
                   setGymCodesLoading(true);
                   try{
                     const r=await fetch(SUPA_URL+'/rest/v1/rpc/admin_list_gym_codes',{
@@ -698,10 +698,10 @@ export default function AdminPanel({
                   setGymCodesLoading(false);
                 }}>{gymCodesLoading?'Lade...':'🔄 CODES LADEN'}</button>
                 {gymCodesList===null&&!gymCodesLoading&&(
-                  <div style={{color:darkMode?'#666':'#aaa',fontSize:13,textAlign:'center',padding:'20px'}}>Klick auf "Codes laden", um die Liste anzuzeigen.</div>
+                  <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:13,textAlign:'center',padding:'20px'}}>Klick auf "Codes laden", um die Liste anzuzeigen.</div>
                 )}
                 {gymCodesList!==null&&gymCodesList.length===0&&(
-                  <div style={{color:darkMode?'#666':'#aaa',fontSize:13,textAlign:'center',padding:'20px'}}>Keine Codes gefunden.</div>
+                  <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:13,textAlign:'center',padding:'20px'}}>Keine Codes gefunden.</div>
                 )}
                 {gymCodesList!==null&&gymCodesList.length>0&&(()=>{
                   // Alphabetisch nach Gym-Name sortieren. localeCompare mit 'de'
@@ -724,26 +724,26 @@ export default function AdminPanel({
                     <div style={{position:'relative',marginBottom:8}}>
                       <input placeholder='🔍 Gym, Stadt oder Code suchen...' value={gymCodeSearch}
                         onChange={e=>setGymCodeSearch(e.target.value)}
-                        style={{width:'100%',padding:'8px 12px',paddingRight:gymCodeSearch?32:12,borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box'}}/>
+                        style={{width:'100%',padding:'8px 12px',paddingRight:gymCodeSearch?32:12,borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:13,boxSizing:'border-box'}}/>
                       {gymCodeSearch&&(
                         <div onClick={()=>setGymCodeSearch('')}
-                          style={{position:'absolute',right:10,top:'50%',transform:'translateY(-50%)',color:'#aaa',cursor:'pointer',fontSize:14}}>✕</div>
+                          style={{position:'absolute',right:10,top:'50%',transform:'translateY(-50%)',color:'#A1A1AA',cursor:'pointer',fontSize:14}}>✕</div>
                       )}
                     </div>
-                    <div style={{color:darkMode?'#888':'#999',fontSize:11,marginBottom:8}}>
+                    <div style={{color:darkMode?'#888':'#A1A1AA',fontSize:11,marginBottom:8}}>
                       {gefiltert.length} von {sortiert.length} Gyms
                     </div>
                     {gefiltert.length===0&&(
-                      <div style={{color:darkMode?'#666':'#aaa',fontSize:13,textAlign:'center',padding:'20px'}}>Kein Gym gefunden für „{gymCodeSearch}".</div>
+                      <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:13,textAlign:'center',padding:'20px'}}>Kein Gym gefunden für „{gymCodeSearch}".</div>
                     )}
                   <div style={{display:'flex',flexDirection:'column',gap:6}}>
                     {gefiltert.map((g,i)=>(
-                      <div key={i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'10px 14px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                      <div key={i} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'10px 14px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),display:'flex',justifyContent:'space-between',alignItems:'center'}}>
                         <div>
-                          <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13}}>{g.gym_name}</div>
-                          <div style={{color:darkMode?'#888':'#999',fontSize:11}}>{g.gym_city}</div>
+                          <div style={{color:darkMode?'#fff':'#141416',fontWeight:700,fontSize:13}}>{g.gym_name}</div>
+                          <div style={{color:darkMode?'#888':'#A1A1AA',fontSize:11}}>{g.gym_city}</div>
                         </div>
-                        <div style={{fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,color:RED,background:darkMode?'#2a1515':'#fdf0ef',padding:'6px 10px',borderRadius:6}}>{g.gym_code}</div>
+                        <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,color:RED,background:darkMode?'#2a1515':'#fdf0ef',padding:'6px 10px',borderRadius:6}}>{g.gym_code}</div>
                       </div>
                     ))}
                   </div>
@@ -755,13 +755,13 @@ export default function AdminPanel({
 
             {adminTab==='addcity'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:8}}>🌍 NEUE STADT + GYM</div>
-                <div style={{color:'#aaa',fontSize:11,marginBottom:12}}>{appLang==='FR'?'La ville sera visible immédiatement.':appLang==='EN'?'City will be immediately visible.':'Stadt wird sofort im Gym-Reiter sichtbar.'}</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:8}}>🌍 NEUE STADT + GYM</div>
+                <div style={{color:'#A1A1AA',fontSize:11,marginBottom:12}}>{appLang==='FR'?'La ville sera visible immédiatement.':appLang==='EN'?'City will be immediately visible.':'Stadt wird sofort im Gym-Reiter sichtbar.'}</div>
                 <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:12}}>
-                  <div><div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>STADTNAME *</div>
-                  <input value={adminCityName||''} onChange={e=>setAdminCityName(e.target.value)} placeholder='z.B. Neuss' style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:14,boxSizing:'border-box'}}/></div>
-                  <div><div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:4}}>GYM NAME (optional)</div>
-                  <input value={adminCityGymName||''} onChange={e=>setAdminCityGymName(e.target.value)} placeholder='z.B. Kampfsport Neuss' style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:14,boxSizing:'border-box'}}/></div>
+                  <div><div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:4}}>STADTNAME *</div>
+                  <input value={adminCityName||''} onChange={e=>setAdminCityName(e.target.value)} placeholder='z.B. Neuss' style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:14,boxSizing:'border-box'}}/></div>
+                  <div><div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:4}}>GYM NAME (optional)</div>
+                  <input value={adminCityGymName||''} onChange={e=>setAdminCityGymName(e.target.value)} placeholder='z.B. Kampfsport Neuss' style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:14,boxSizing:'border-box'}}/></div>
                 </div>
                 <button onClick={async()=>{
                   const city=(adminCityName||'').trim();
@@ -782,14 +782,14 @@ export default function AdminPanel({
                       showMsg('Fehler: '+err);
                     }
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:`linear-gradient(135deg,${RED},#EF4438)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer',letterSpacing:2}}>STADT HINZUFÜGEN</button>
               </div>
             )}
 
 
             {adminTab==='events'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>📅 EVENTS VERWALTEN</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>📅 EVENTS VERWALTEN</div>
                 {events.length>0&&(()=>{
                   const alleTeilnahmen=events.flatMap(ev=>(eventParticipants[ev.id]||[]).map(p=>({...p,eventPrice:Number(ev.price)||0})));
                   const gesamtAngemeldet=alleTeilnahmen.length;
@@ -803,31 +803,31 @@ export default function AdminPanel({
                   return(
                     <>
                     <div style={{display:'flex',gap:8,marginBottom:12}}>
-                      <div style={{flex:1,background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
-                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{gesamtAngemeldet}</div>
+                      <div style={{flex:1,background:darkMode?'#141416':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),textAlign:'center'}}>
+                        <div style={{color:darkMode?'#fff':'#141416',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{gesamtAngemeldet}</div>
                         <div style={{color:'#888',fontSize:9}}>ANMELDUNGEN GESAMT</div>
                       </div>
-                      <div style={{flex:1,background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
-                        <div style={{color:'#27ae60',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{gesamtUmsatz.toFixed(2)}€</div>
+                      <div style={{flex:1,background:darkMode?'#141416':'#f9f9f9',borderRadius:10,padding:'10px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),textAlign:'center'}}>
+                        <div style={{color:'#22C55E',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{gesamtUmsatz.toFixed(2)}€</div>
                         <div style={{color:'#888',fontSize:9}}>EINGENOMMEN</div>
                       </div>
                       {offeneZahlungen>0&&(
-                        <div onClick={()=>setPayListView(payListView==='offen'?null:'offen')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1515':'#fdf0ef',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='offen'?'#e74c3c':'#e74c3c33'),textAlign:'center'}}>
-                          <div style={{color:'#e74c3c',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{offeneZahlungen}</div>
+                        <div onClick={()=>setPayListView(payListView==='offen'?null:'offen')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1515':'#fdf0ef',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='offen'?'#EF4438':'#e74c3c33'),textAlign:'center'}}>
+                          <div style={{color:'#EF4438',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{offeneZahlungen}</div>
                           <div style={{color:'#888',fontSize:9}}>OFFEN {payListView==='offen'?'▲':'▼'}</div>
                         </div>
                       )}
                       {wartendAufFreund>0&&(
-                        <div onClick={()=>setPayListView(payListView==='warten'?null:'warten')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1f10':'#fff8e8',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='warten'?'#d4a017':'#d4a01733'),textAlign:'center'}}>
-                          <div style={{color:'#d4a017',fontSize:18,fontWeight:700,fontFamily:'Rajdhani,sans-serif'}}>{wartendAufFreund}</div>
+                        <div onClick={()=>setPayListView(payListView==='warten'?null:'warten')} style={{flex:1,cursor:'pointer',background:darkMode?'#2a1f10':'#fff8e8',borderRadius:10,padding:'10px',border:'1px solid '+(payListView==='warten'?'#D4AF37':'#d4a01733'),textAlign:'center'}}>
+                          <div style={{color:'#D4AF37',fontSize:18,fontWeight:700,fontFamily:'Barlow Condensed,sans-serif'}}>{wartendAufFreund}</div>
                           <div style={{color:'#888',fontSize:9}}>WARTEN AUF FREUND {payListView==='warten'?'▲':'▼'}</div>
                         </div>
                       )}
                     </div>
                     {zeigListe.length>0&&(
-                      <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,border:'1px solid '+(payListView==='warten'?'#d4a01744':'#e74c3c44'),padding:'10px 12px',marginBottom:12}}>
+                      <div style={{background:darkMode?'#141416':'#fff',borderRadius:10,border:'1px solid '+(payListView==='warten'?'#d4a01744':'#e74c3c44'),padding:'10px 12px',marginBottom:12}}>
                         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
-                          <div style={{color:payListView==='warten'?'#d4a017':'#e74c3c',fontSize:11,fontWeight:700,letterSpacing:1}}>{payListView==='warten'?'WARTEN AUF IHREN FREUND':'NOCH NICHT BEZAHLT'} ({zeigListe.length})</div>
+                          <div style={{color:payListView==='warten'?'#D4AF37':'#EF4438',fontSize:11,fontWeight:700,letterSpacing:1}}>{payListView==='warten'?'WARTEN AUF IHREN FREUND':'NOCH NICHT BEZAHLT'} ({zeigListe.length})</div>
                           <button onClick={()=>setPayListView(null)} style={{background:'transparent',border:'none',color:'#888',fontSize:16,cursor:'pointer',padding:'0 4px'}}>✕</button>
                         </div>
                         <div style={{display:'flex',flexDirection:'column',gap:6}}>
@@ -835,9 +835,9 @@ export default function AdminPanel({
                             const lb=adminStatusLabel(r.status);
                             const freund=r.p.brought_friend_id?adminNames[r.p.brought_friend_id]:null;
                             return(
-                              <div key={r.p.id||i} style={{background:darkMode?'#2a2a2a':'#f5f5f5',borderRadius:8,padding:'8px 10px',opacity:r.past?0.65:1}}>
+                              <div key={r.p.id||i} style={{background:darkMode?'#2C2C30':'#f5f5f5',borderRadius:8,padding:'8px 10px',opacity:r.past?0.65:1}}>
                                 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
-                                  <span style={{fontSize:13,fontWeight:700,color:darkMode?'#fff':'#1a1a1a'}}>{r.p.profiles?.name||String(r.p.user_id||'').slice(0,8)+'...'}</span>
+                                  <span style={{fontSize:13,fontWeight:700,color:darkMode?'#fff':'#141416'}}>{r.p.profiles?.name||String(r.p.user_id||'').slice(0,8)+'...'}</span>
                                   <span style={{fontSize:12,fontWeight:700,color:lb.color,whiteSpace:'nowrap'}}>{r.due.toFixed(2)} €{r.status==='waiting_friend'?' nach Freund':' offen'}</span>
                                 </div>
                                 <div style={{color:'#888',fontSize:11,marginTop:2}}>{r.ev.title}{r.ev.event_date?' · '+new Date(r.ev.event_date).toLocaleDateString('de-DE'):''}{r.past?' · vergangen':''}</div>
@@ -851,27 +851,27 @@ export default function AdminPanel({
                     </>
                   );
                 })()}
-                <button onClick={()=>loadEvents(session)} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>🔄 EVENTS LADEN</button>
+                <button onClick={()=>loadEvents(session)} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>🔄 EVENTS LADEN</button>
                 {events.length===0?(
-                  <div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noEvents}</div>
+                  <div style={{color:'#A1A1AA',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noEvents}</div>
                 ):(
                   <div style={{display:'flex',flexDirection:'column',gap:8}}>
                     {sortEventsForAdmin(events).map(ev=>{
                       const parts=eventParticipants[ev.id]||[];
-                      const typeColors={'Sparring':RED,'Community Training':'#27ae60','Wettkampf':'#d4a017','Open Mat':'#2980b9','Seminar':'#8e44ad'};
+                      const typeColors={'Sparring':RED,'Community Training':'#22C55E','Wettkampf':'#D4AF37','Open Mat':'#2980b9','Seminar':'#8e44ad'};
                       const color=typeColors[ev.event_type]||RED;
                       const isPast=ev.event_date&&new Date(ev.event_date)<new Date(new Date().toDateString());
                       return(
-                        <div key={ev.id} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,border:'1px solid '+(isPast?(darkMode?'#2a2a2a':'#eee'):color+'33'),padding:'12px',opacity:isPast?0.6:1}}>
+                        <div key={ev.id} style={{background:darkMode?'#141416':'#fff',borderRadius:10,border:'1px solid '+(isPast?(darkMode?'#2C2C30':'#eee'):color+'33'),padding:'12px',opacity:isPast?0.6:1}}>
                           <div style={{display:'flex',alignItems:'flex-start',gap:10}}>
                             <div style={{flex:1,minWidth:0}}>
                               <div style={{display:'flex',gap:5,alignItems:'center',flexWrap:'wrap',marginBottom:4}}>
                                 <div style={{background:color+'18',border:'1px solid '+color+'33',borderRadius:20,padding:'1px 7px',color:color,fontSize:9,fontWeight:700}}>{ev.event_type}</div>
                                 {isPast&&<div style={{background:'#88888818',borderRadius:20,padding:'1px 7px',color:'#888',fontSize:9,fontWeight:700}}>VERGANGEN</div>}
                               </div>
-                              <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ev.title}</div>
-                              <div style={{color:'#aaa',fontSize:11,marginTop:2}}>📍 {ev.city}{ev.address?' · '+ev.address:''}</div>
-                              <div style={{color:'#aaa',fontSize:11,marginTop:1}}>
+                              <div style={{color:darkMode?'#fff':'#141416',fontWeight:700,fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ev.title}</div>
+                              <div style={{color:'#A1A1AA',fontSize:11,marginTop:2}}>📍 {ev.city}{ev.address?' · '+ev.address:''}</div>
+                              <div style={{color:'#A1A1AA',fontSize:11,marginTop:1}}>
                                 📅 {ev.event_date?new Date(ev.event_date+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):''}{ev.event_time?' · 🕐 '+ev.event_time+' Uhr':''}
                               </div>
                               <div style={{color:'#888',fontSize:11,marginTop:2}}>👥 {capacityCount(parts,ev)}/{ev.max_participants||10} Teilnehmer{(()=>{const n=activeMembersFor(adminMemberships,ev).length;return n>0?' · 📅 '+n+(n>1?' Mitglieder':' Mitglied'):'';})()}</div>
@@ -885,27 +885,27 @@ export default function AdminPanel({
                                   await loadEvents(session);
                                   showMsg('Event gelöscht ✅');
                                 }catch(e){showMsg('Fehler: '+e.message);}
-                              }} style={{padding:'5px 10px',borderRadius:6,background:'#e74c3c22',border:'1px solid #e74c3c44',color:'#e74c3c',fontSize:11,fontWeight:700,cursor:'pointer'}}>{t.deleteBtn}</button>
+                              }} style={{padding:'5px 10px',borderRadius:6,background:'#e74c3c22',border:'1px solid #e74c3c44',color:'#EF4438',fontSize:11,fontWeight:700,cursor:'pointer'}}>{t.deleteBtn}</button>
                               <button onClick={()=>openEventEditor(ev)}
-                                style={{padding:'5px 10px',borderRadius:6,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontSize:11,cursor:'pointer'}}>✏️ Bearbeiten</button>
+                                style={{padding:'5px 10px',borderRadius:6,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#71717A',fontSize:11,cursor:'pointer'}}>✏️ Bearbeiten</button>
                               <button onClick={()=>duplicateEvent(ev)}
-                                style={{padding:'5px 10px',borderRadius:6,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontSize:11,cursor:'pointer'}}>📋 Als Vorlage</button>
+                                style={{padding:'5px 10px',borderRadius:6,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#71717A',fontSize:11,cursor:'pointer'}}>📋 Als Vorlage</button>
                             </div>
                           </div>
                           {parts.length>0&&(
-                            <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#f0f0f0')}}>
+                            <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid '+(darkMode?'#2C2C30':'#f0f0f0')}}>
                               <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
-                                <div style={{color:'#aaa',fontSize:9,letterSpacing:1}}>ANGEMELDETE TEILNEHMER ({parts.length})</div>
+                                <div style={{color:'#A1A1AA',fontSize:9,letterSpacing:1}}>ANGEMELDETE TEILNEHMER ({parts.length})</div>
                                 {ev.price>0&&(()=>{
                                   const bezahltCount=paidCount(parts);
                                   const summe=revenueOf(parts,ev);
-                                  return <div style={{color:'#27ae60',fontSize:9,fontWeight:700}}>{bezahltCount}/{parts.length} bezahlt · {summe.toFixed(2)} €</div>;
+                                  return <div style={{color:'#22C55E',fontSize:9,fontWeight:700}}>{bezahltCount}/{parts.length} bezahlt · {summe.toFixed(2)} €</div>;
                                 })()}
                               </div>
                               <div style={{display:'flex',flexDirection:'column',gap:4}}>
                                 {parts.map((p,i)=>(
-                                  <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:darkMode?'#2a2a2a':'#f5f5f5',borderRadius:6,padding:'5px 9px'}}>
-                                    <span style={{fontSize:11,color:darkMode?'#ddd':'#333'}}>{p.profiles?.name||p.user_id?.slice(0,8)+'...'}</span>
+                                  <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:darkMode?'#2C2C30':'#f5f5f5',borderRadius:6,padding:'5px 9px'}}>
+                                    <span style={{fontSize:11,color:darkMode?'#ddd':'#2C2C30'}}>{p.profiles?.name||p.user_id?.slice(0,8)+'...'}</span>
                                     {(()=>{
                                       const st=participantStatus(p,ev);
                                       const lb=adminStatusLabel(st);
@@ -921,12 +921,12 @@ export default function AdminPanel({
                             const ms=activeMembersFor(adminMemberships,ev);
                             if(ms.length===0)return null;
                             return(
-                              <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#f0f0f0')}}>
-                                <div style={{color:'#aaa',fontSize:9,letterSpacing:1,marginBottom:6}}>MONATSMITGLIEDER ({ms.length}) — gelten für alle Termine dieses Veranstalters</div>
+                              <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid '+(darkMode?'#2C2C30':'#f0f0f0')}}>
+                                <div style={{color:'#A1A1AA',fontSize:9,letterSpacing:1,marginBottom:6}}>MONATSMITGLIEDER ({ms.length}) — gelten für alle Termine dieses Veranstalters</div>
                                 <div style={{display:'flex',flexDirection:'column',gap:4}}>
                                   {ms.map((m,i)=>(
-                                    <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:darkMode?'#2a2a2a':'#f5f5f5',borderRadius:6,padding:'5px 9px'}}>
-                                      <span style={{fontSize:11,color:darkMode?'#ddd':'#333'}}>{adminNames[m.user_id]||String(m.user_id||'').slice(0,8)+'...'}</span>
+                                    <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',background:darkMode?'#2C2C30':'#f5f5f5',borderRadius:6,padding:'5px 9px'}}>
+                                      <span style={{fontSize:11,color:darkMode?'#ddd':'#2C2C30'}}>{adminNames[m.user_id]||String(m.user_id||'').slice(0,8)+'...'}</span>
                                       <span style={{fontSize:10,fontWeight:700,color:'#2980b9'}}>📅 bis {new Date(m.valid_until).toLocaleDateString('de-DE')}{m.amount_paid!=null?' · '+Number(m.amount_paid).toFixed(2)+' €':''}</span>
                                     </div>
                                   ))}
@@ -945,7 +945,7 @@ export default function AdminPanel({
                         {/* ── USER VERWALTEN ── */}
             {adminTab==='users'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>👤 USER ({adminUsers.length})</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>👤 USER ({adminUsers.length})</div>
                 <button onClick={async()=>{
                   const log=[];
                   log.push('Klick erkannt, session='+!!session+', token='+!!session?.token);
@@ -964,14 +964,14 @@ export default function AdminPanel({
                   // sich gegenseitig ueberschreiben wuerden, bevor man sie
                   // lesen kann) und laenger stehen lassen.
                   showMsg('🔧 '+log.join(' → '));
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>{adminUsersLoaded?'🔄 AKTUALISIEREN':'USER LADEN'}</button>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>{adminUsersLoaded?'🔄 AKTUALISIEREN':'USER LADEN'}</button>
                 {adminUsersLoaded&&(
                   <input
                     type='text'
                     value={adminUserSearch}
                     onChange={e=>setAdminUserSearch(e.target.value)}
                     placeholder='🔍 Suche nach Name oder Stadt...'
-                    style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#1a1a1a':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:14,marginBottom:12,boxSizing:'border-box'}}
+                    style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#141416':'#fff',color:darkMode?'#fff':'#141416',fontSize:14,marginBottom:12,boxSizing:'border-box'}}
                   />
                 )}
                 {adminUsers.filter(u=>{
@@ -980,11 +980,11 @@ export default function AdminPanel({
                   return (u.name||'').toLowerCase().includes(q)||(u.city||'').toLowerCase().includes(q);
                 }).map(u=>(
                   <React.Fragment key={u.id}>
-                  <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 10px',background:darkMode?'#1a1a1a':'#fff',borderRadius:8,border:'1px solid '+(u.banned?'#e74c3c44':(darkMode?'#2a2a2a':'#eee')),marginBottom:5}}>
+                  <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 10px',background:darkMode?'#141416':'#fff',borderRadius:8,border:'1px solid '+(u.banned?'#e74c3c44':(darkMode?'#2C2C30':'#eee')),marginBottom:5}}>
                     {u.avatar_url?<img loading="lazy" src={u.avatar_url} style={{width:34,height:34,borderRadius:'50%',objectFit:'cover',opacity:u.banned?0.4:1}} alt=''/>:<div style={{width:34,height:34,borderRadius:'50%',background:'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14}}>👤</div>}
                     <div style={{flex:1,minWidth:0}}>
-                      <div style={{color:u.banned?'#e74c3c':(darkMode?'#fff':'#1a1a1a'),fontSize:12,fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{u.name||'?'} {u.banned&&'🚫'}</div>
-                      <div style={{color:'#aaa',fontSize:10}}>{u.city} · {u.style} · {new Date(u.created_at).toLocaleDateString('de')}</div>
+                      <div style={{color:u.banned?'#EF4438':(darkMode?'#fff':'#141416'),fontSize:12,fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{u.name||'?'} {u.banned&&'🚫'}</div>
+                      <div style={{color:'#A1A1AA',fontSize:10}}>{u.city} · {u.style} · {new Date(u.created_at).toLocaleDateString('de')}</div>
                     </div>
                     <div style={{display:'flex',gap:4}}>
                       <button onClick={async()=>{
@@ -993,7 +993,7 @@ export default function AdminPanel({
                         setAdminUsers(prev=>prev.map(x=>x.id===u.id?{...x,banned:ban}:x));
                         if(ban) setAllProfiles(prev=>prev.filter(x=>x.id!==u.id));
                         showMsg(ban?'User gesperrt 🚫':'User entsperrt ✅');
-                      }} style={{background:u.banned?'#27ae60':'#e74c3c',border:'none',borderRadius:6,padding:'4px 8px',color:'#fff',fontSize:10,fontWeight:700,cursor:'pointer'}}>{u.banned?'Freig.':'Sperren'}</button>
+                      }} style={{background:u.banned?'#22C55E':'#EF4438',border:'none',borderRadius:6,padding:'4px 8px',color:'#fff',fontSize:10,fontWeight:700,cursor:'pointer'}}>{u.banned?'Freig.':'Sperren'}</button>
                       <button onClick={()=>{
                         setMessagingUserId(prev=>prev===u.id?null:u.id);
                         setMessagingText('');
@@ -1009,7 +1009,7 @@ export default function AdminPanel({
                           setAdminUsers(prev=>prev.map(x=>x.id===u.id?{...x,wins:0,losses:0,draws:0,ko:0,record_verified:null}:x));
                           showMsg('✅ Kampfrekord zurückgesetzt');
                         }catch(e){showMsg('Fehler: '+e.message);}
-                      }} style={{background:'none',border:'1px solid #d4a017',borderRadius:6,padding:'4px 6px',color:'#d4a017',fontSize:10,cursor:'pointer'}}>🔄 Rekord</button>
+                      }} style={{background:'none',border:'1px solid #D4AF37',borderRadius:6,padding:'4px 6px',color:'#D4AF37',fontSize:10,cursor:'pointer'}}>🔄 Rekord</button>
                       <button onClick={async()=>{
                         if(!window.confirm('User '+u.name+' wirklich löschen? Das kann nicht rückgängig gemacht werden.'))return;
                         try{
@@ -1034,16 +1034,16 @@ export default function AdminPanel({
                         }catch(e){
                           showMsg('Fehler: '+e.message);
                         }
-                      }} style={{background:'none',border:'1px solid #e74c3c',borderRadius:6,padding:'4px 6px',color:'#e74c3c',fontSize:10,cursor:'pointer'}}>🗑️</button>
+                      }} style={{background:'none',border:'1px solid #EF4438',borderRadius:6,padding:'4px 6px',color:'#EF4438',fontSize:10,cursor:'pointer'}}>🗑️</button>
                     </div>
                   </div>
                   {messagingUserId===u.id&&(
-                    <div style={{background:darkMode?'#111':'#f5f5f7',borderRadius:8,padding:'10px',marginTop:-3,marginBottom:5,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd')}}>
+                    <div style={{background:darkMode?'#111':'#f5f5f7',borderRadius:8,padding:'10px',marginTop:-3,marginBottom:5,border:'1px solid '+(darkMode?'#2C2C30':'#ddd')}}>
                       {renderTemplateChips(text=>setMessagingText(text))}
                       <textarea value={messagingText} onChange={e=>setMessagingText(e.target.value)} placeholder={'Nachricht an '+(u.name||'User')+'...'} rows={2}
-                        style={{width:'100%',padding:'8px 10px',borderRadius:6,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#1a1a1a':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:12,boxSizing:'border-box',resize:'none',marginBottom:6}}/>
+                        style={{width:'100%',padding:'8px 10px',borderRadius:6,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#141416':'#fff',color:darkMode?'#fff':'#141416',fontSize:12,boxSizing:'border-box',resize:'none',marginBottom:6}}/>
                       <div style={{display:'flex',gap:6}}>
-                        <button onClick={()=>saveAsTemplate(messagingText)} style={{flex:1,padding:'7px',borderRadius:6,background:'none',border:'1px solid '+(darkMode?'#333':'#ccc'),color:darkMode?'#999':'#666',fontSize:11,fontWeight:700,cursor:'pointer'}}>💾 Als Vorlage</button>
+                        <button onClick={()=>saveAsTemplate(messagingText)} style={{flex:1,padding:'7px',borderRadius:6,background:'none',border:'1px solid '+(darkMode?'#2C2C30':'#ccc'),color:darkMode?'#A1A1AA':'#71717A',fontSize:11,fontWeight:700,cursor:'pointer'}}>💾 Als Vorlage</button>
                         <button onClick={async()=>{
                           if(!messagingText.trim())return;
                           // u.user_id (Anmelde-ID), nicht u.id (Profil-ID) -
@@ -1080,7 +1080,7 @@ export default function AdminPanel({
             {/* ── GEMELDETE USER ── */}
             {adminTab==='reports'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>🚨 MELDUNGEN</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>🚨 MELDUNGEN</div>
                 <button onClick={async()=>{
                   try{
                     const resp=await adminFetch(SUPA_URL+'/rest/v1/reports?order=created_at.desc&limit=50',{},session?.token);
@@ -1088,27 +1088,27 @@ export default function AdminPanel({
                     if(Array.isArray(data)){setAdminReports(data);showMsg('✅ '+data.length+' Meldung(en) geladen');}
                     else{setAdminReports([]);showMsg('❌ Fehler: '+((data&&data.error)||'unerwartete Antwort'));}
                   }catch(e){setAdminReports([]);showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>MELDUNGEN LADEN</button>
-                {adminReports.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noReports}</div>}
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>MELDUNGEN LADEN</button>
+                {adminReports.length===0&&<div style={{color:'#A1A1AA',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noReports}</div>}
                 {adminReports.map((r,i)=>(
-                  <div key={r.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',border:'1px solid #e74c3c44',marginBottom:8}}>
+                  <div key={r.id||i} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'12px',border:'1px solid #e74c3c44',marginBottom:8}}>
                     <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}>
                       <div style={{color:RED,fontSize:11,fontWeight:700}}>🚨 {r.reason||'Kein Grund angegeben'}</div>
                       <div style={{color:'#bbb',fontSize:10}}>{new Date(r.created_at).toLocaleDateString('de')}</div>
                     </div>
-                    <div style={{color:darkMode?'#aaa':'#666',fontSize:11}}>Gemeldet: <strong>{r.reported_name||r.reported_id}</strong></div>
+                    <div style={{color:darkMode?'#A1A1AA':'#71717A',fontSize:11}}>Gemeldet: <strong>{r.reported_name||r.reported_id}</strong></div>
                     <div style={{color:'#bbb',fontSize:10,marginTop:2}}>Von: {r.reporter_id?.slice(0,8)}...</div>
                     <div style={{display:'flex',gap:6,marginTop:8}}>
                       <button onClick={async()=>{
                         await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+r.reported_id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({banned:true})},session?.token);
                         showMsg('User gesperrt 🚫');
                         setAdminReports(prev=>prev.filter(x=>x.id!==r.id));
-                      }} style={{flex:1,padding:'7px',borderRadius:7,background:'#e74c3c',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>🚫 Sperren</button>
+                      }} style={{flex:1,padding:'7px',borderRadius:7,background:'#EF4438',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>🚫 Sperren</button>
                       <button onClick={async()=>{
                         await adminFetch(SUPA_URL+'/rest/v1/reports?id=eq.'+r.id,{method:'DELETE'},session?.token);
                         setAdminReports(prev=>prev.filter(x=>x.id!==r.id));
                         showMsg('Meldung ignoriert');
-                      }} style={{flex:1,padding:'7px',borderRadius:7,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#aaa':'#666',fontSize:11,fontWeight:700,cursor:'pointer'}}>✓ Ignorieren</button>
+                      }} style={{flex:1,padding:'7px',borderRadius:7,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#A1A1AA':'#71717A',fontSize:11,fontWeight:700,cursor:'pointer'}}>✓ Ignorieren</button>
                     </div>
                   </div>
                 ))}
@@ -1118,8 +1118,8 @@ export default function AdminPanel({
             {/* ── FOTO-PRÜFUNG (Duplikate, unzulässige Inhalte) ── */}
             {adminTab==='photos'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:6}}>🖼️ FOTO-PRÜFUNG</div>
-                <div style={{color:'#aaa',fontSize:11,lineHeight:1.5,marginBottom:12}}>Neue Fotos werden automatisch geprüft. Auffällige sind ausgeblendet (AUSGEBLENDET) oder bleiben bis zu deiner Entscheidung sichtbar (SICHTBAR, z. B. beim Bestand).</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:6}}>🖼️ FOTO-PRÜFUNG</div>
+                <div style={{color:'#A1A1AA',fontSize:11,lineHeight:1.5,marginBottom:12}}>Neue Fotos werden automatisch geprüft. Auffällige sind ausgeblendet (AUSGEBLENDET) oder bleiben bis zu deiner Entscheidung sichtbar (SICHTBAR, z. B. beim Bestand).</div>
                 <div style={{display:'flex',gap:8,marginBottom:10}}>
                   <button onClick={async()=>{
                     try{
@@ -1127,7 +1127,7 @@ export default function AdminPanel({
                       if(r.ok&&r.data&&Array.isArray(r.data.items)){setPhotoItems(r.data.items);setPhotoInfo(r.data.items.length+' offene Fälle'+(r.data.moderation?'':' · Inhaltsprüfung noch nicht eingerichtet (nur Duplikate)')+(r.data.enforce?'':' · Probephase: es wird nur markiert, nichts ausgeblendet'));}
                       else{setPhotoItems([]);setPhotoInfo('❌ '+((r.data&&r.data.error)||('Fehler '+r.status)));}
                     }catch(e){setPhotoItems([]);setPhotoInfo('❌ '+e.message);}
-                  }} style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>FÄLLE LADEN</button>
+                  }} style={{flex:1,padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>FÄLLE LADEN</button>
                   <button disabled={photoBusy} onClick={async()=>{
                     if(photoBusy)return;
                     setPhotoBusy(true);setPhotoInfo('Prüfung läuft …');
@@ -1142,33 +1142,33 @@ export default function AdminPanel({
                       }
                     }catch(e){setPhotoInfo('❌ '+e.message);}
                     setPhotoBusy(false);
-                  }} style={{flex:1,padding:'10px',borderRadius:8,background:photoBusy?'#888':(darkMode?'#2a2a2a':'#333'),border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:photoBusy?'not-allowed':'pointer'}}>{photoBusy?'PRÜFT …':'BESTAND PRÜFEN'}</button>
+                  }} style={{flex:1,padding:'10px',borderRadius:8,background:photoBusy?'#888':(darkMode?'#2C2C30':'#2C2C30'),border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:photoBusy?'not-allowed':'pointer'}}>{photoBusy?'PRÜFT …':'BESTAND PRÜFEN'}</button>
                 </div>
                 {photoInfo&&<div style={{color:darkMode?'#ccc':'#555',fontSize:12,marginBottom:12}}>{photoInfo}</div>}
-                {photoItems.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>Keine offenen Fälle</div>}
+                {photoItems.length===0&&<div style={{color:'#A1A1AA',fontSize:12,textAlign:'center',padding:'20px 0'}}>Keine offenen Fälle</div>}
                 {photoItems.map(it=>{
                   const dupP=it.dup_profile;
                   const done=(msg)=>{setPhotoItems(prev=>prev.filter(x=>x.id!==it.id));showMsg(msg);};
                   return(
-                    <div key={it.id} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:12,border:'1px solid '+(it.status==='hold'?'#e74c3c44':'#d4a01744'),marginBottom:8}}>
+                    <div key={it.id} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:12,border:'1px solid '+(it.status==='hold'?'#e74c3c44':'#d4a01744'),marginBottom:8}}>
                       <div style={{display:'flex',gap:10,marginBottom:8}}>
-                        <img loading='lazy' src={it.url} alt='' style={{width:110,height:110,objectFit:'cover',borderRadius:8,background:'#222',flexShrink:0}}/>
-                        {dupP&&dupP.avatar_url&&<img loading='lazy' src={dupP.avatar_url} alt='' style={{width:110,height:110,objectFit:'cover',borderRadius:8,background:'#222',flexShrink:0,opacity:0.85}}/>}
+                        <img loading='lazy' src={it.url} alt='' style={{width:110,height:110,objectFit:'cover',borderRadius:8,background:'#1C1C20',flexShrink:0}}/>
+                        {dupP&&dupP.avatar_url&&<img loading='lazy' src={dupP.avatar_url} alt='' style={{width:110,height:110,objectFit:'cover',borderRadius:8,background:'#1C1C20',flexShrink:0,opacity:0.85}}/>}
                         <div style={{flex:1,minWidth:0}}>
-                          <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{it.profile?it.profile.name:String(it.profile_id).slice(0,8)}</div>
-                          <div style={{color:'#aaa',fontSize:10,marginBottom:4}}>{it.profile&&it.profile.city?it.profile.city+' · ':''}{it.kind==='avatar'?'Profilbild':it.kind==='coach'?'Trainerfoto':'Galerie'}</div>
-                          <div style={{display:'inline-block',background:it.status==='hold'?'#e74c3c22':'#d4a01722',color:it.status==='hold'?'#e74c3c':'#d4a017',borderRadius:6,padding:'2px 7px',fontSize:10,fontWeight:700,marginBottom:4}}>{it.status==='hold'?'AUSGEBLENDET':'SICHTBAR'}</div>
+                          <div style={{color:darkMode?'#fff':'#141416',fontSize:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{it.profile?it.profile.name:String(it.profile_id).slice(0,8)}</div>
+                          <div style={{color:'#A1A1AA',fontSize:10,marginBottom:4}}>{it.profile&&it.profile.city?it.profile.city+' · ':''}{it.kind==='avatar'?'Profilbild':it.kind==='coach'?'Trainerfoto':'Galerie'}</div>
+                          <div style={{display:'inline-block',background:it.status==='hold'?'#e74c3c22':'#d4a01722',color:it.status==='hold'?'#EF4438':'#D4AF37',borderRadius:6,padding:'2px 7px',fontSize:10,fontWeight:700,marginBottom:4}}>{it.status==='hold'?'AUSGEBLENDET':'SICHTBAR'}</div>
                           <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
-                            {(it.reasons||[]).map(r=><span key={r} style={{background:darkMode?'#2a2a2a':'#f0f0f0',color:darkMode?'#ccc':'#555',borderRadius:6,padding:'2px 6px',fontSize:10}}>{REASON_LABEL[r]||r}</span>)}
+                            {(it.reasons||[]).map(r=><span key={r} style={{background:darkMode?'#2C2C30':'#f0f0f0',color:darkMode?'#ccc':'#555',borderRadius:6,padding:'2px 6px',fontSize:10}}>{REASON_LABEL[r]||r}</span>)}
                           </div>
-                          {dupP&&<div style={{color:'#aaa',fontSize:10,marginTop:4}}>Gleich wie: <strong style={{color:darkMode?'#ddd':'#333'}}>{dupP.name}</strong>{dupP.city?' ('+dupP.city+')':''} · rechts das Bild des anderen Profils</div>}
+                          {dupP&&<div style={{color:'#A1A1AA',fontSize:10,marginTop:4}}>Gleich wie: <strong style={{color:darkMode?'#ddd':'#2C2C30'}}>{dupP.name}</strong>{dupP.city?' ('+dupP.city+')':''} · rechts das Bild des anderen Profils</div>}
                         </div>
                       </div>
                       <div style={{display:'flex',gap:6}}>
                         <button onClick={async()=>{
                           const r=await photoFn('review',{id:it.id,decision:'approve'},session?.token);
                           if(r.ok)done('Foto behalten ✓');else showMsg('❌ '+((r.data&&r.data.error)||('Fehler '+r.status)));
-                        }} style={{flex:1,padding:'8px',borderRadius:7,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#ccc':'#555',fontSize:11,fontWeight:700,cursor:'pointer'}}>✓ Behalten</button>
+                        }} style={{flex:1,padding:'8px',borderRadius:7,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#ccc':'#555',fontSize:11,fontWeight:700,cursor:'pointer'}}>✓ Behalten</button>
                         <button onClick={async()=>{
                           const r=await photoFn('review',{id:it.id,decision:'reject'},session?.token);
                           if(r.ok)done('Foto gelöscht 🗑');else showMsg('❌ '+((r.data&&r.data.error)||('Fehler '+r.status)));
@@ -1178,7 +1178,7 @@ export default function AdminPanel({
                           if(!r.ok){showMsg('❌ '+((r.data&&r.data.error)||('Fehler '+r.status)));return;}
                           await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+it.profile_id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({banned:true})},session?.token);
                           done('Foto gelöscht, Nutzer gesperrt 🚫');
-                        }} style={{flex:1,padding:'8px',borderRadius:7,background:'#e74c3c',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>🚫 + Sperren</button>
+                        }} style={{flex:1,padding:'8px',borderRadius:7,background:'#EF4438',border:'none',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>🚫 + Sperren</button>
                       </div>
                     </div>
                   );
@@ -1189,7 +1189,7 @@ export default function AdminPanel({
             {/* ── KAMPFREKORD VERIFIZIEREN ── */}
             {adminTab==='records'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>🏅 REKORD-ANTRÄGE</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>🏅 REKORD-ANTRÄGE</div>
                 <button onClick={async()=>{
                   try{
                     const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?record_verified=eq.pending&select=id,name,city,style,record_proof_url,created_at&limit=30',{},session?.token);
@@ -1197,16 +1197,16 @@ export default function AdminPanel({
                     if(Array.isArray(data)){setAdminRecords(data);showMsg('✅ '+data.length+' Antrag/Anträge geladen');}
                     else{setAdminRecords([]);showMsg('❌ Fehler: '+((data&&data.error)||'unerwartete Antwort'));}
                   }catch(e){setAdminRecords([]);showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>ANTRÄGE LADEN</button>
-                {adminRecords.length===0&&<div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noRequests}</div>}
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>ANTRÄGE LADEN</button>
+                {adminRecords.length===0&&<div style={{color:'#A1A1AA',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noRequests}</div>}
                 {adminRecords.map((u,i)=>(
-                  <div key={u.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',border:'1px solid #d4a01744',marginBottom:8}}>
+                  <div key={u.id||i} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'12px',border:'1px solid #d4a01744',marginBottom:8}}>
                     <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
                       <div style={{flex:1}}>
-                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:700}}>{u.name}</div>
-                        <div style={{color:'#aaa',fontSize:10}}>{u.city} · {u.style}</div>
+                        <div style={{color:darkMode?'#fff':'#141416',fontSize:13,fontWeight:700}}>{u.name}</div>
+                        <div style={{color:'#A1A1AA',fontSize:10}}>{u.city} · {u.style}</div>
                       </div>
-                      <div style={{background:'#d4a01722',borderRadius:6,padding:'2px 7px',color:'#d4a017',fontSize:10,fontWeight:700}}>⏳ WARTEND</div>
+                      <div style={{background:'#d4a01722',borderRadius:6,padding:'2px 7px',color:'#D4AF37',fontSize:10,fontWeight:700}}>⏳ WARTEND</div>
                     </div>
                     {u.record_proof_url&&<img loading="lazy" src={u.record_proof_url} style={{width:'100%',borderRadius:8,marginBottom:8,maxHeight:200,objectFit:'contain',background:'#f0f0f0'}} alt='Nachweis'/>}
                     <div style={{display:'flex',gap:6}}>
@@ -1214,12 +1214,12 @@ export default function AdminPanel({
                         await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({record_verified:'verified'})},session?.token);
                         setAdminRecords(prev=>prev.filter(x=>x.id!==u.id));
                         showMsg('✅ Rekord verifiziert!');
-                      }} style={{flex:1,padding:'8px',borderRadius:7,background:'#27ae60',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>✅ Bestätigen</button>
+                      }} style={{flex:1,padding:'8px',borderRadius:7,background:'#22C55E',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>✅ Bestätigen</button>
                       <button onClick={async()=>{
                         await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({record_verified:'rejected'})},session?.token);
                         setAdminRecords(prev=>prev.filter(x=>x.id!==u.id));
                         showMsg('❌ Abgelehnt');
-                      }} style={{flex:1,padding:'8px',borderRadius:7,background:'#e74c3c',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>❌ Ablehnen</button>
+                      }} style={{flex:1,padding:'8px',borderRadius:7,background:'#EF4438',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>❌ Ablehnen</button>
                     </div>
                   </div>
                 ))}
@@ -1229,7 +1229,7 @@ export default function AdminPanel({
             {/* ── BROADCAST ── */}
             {adminTab==='feedback'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>💬 FEEDBACK & WÜNSCHE</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>💬 FEEDBACK & WÜNSCHE</div>
                 <button onClick={async()=>{
                   try{
                     const resp=await adminFetch(SUPA_URL+'/rest/v1/feedback?order=created_at.desc&limit=100',{},session?.token);
@@ -1237,38 +1237,38 @@ export default function AdminPanel({
                     if(Array.isArray(data))setAdminFeedback(data);
                     else setAdminFeedback([]);
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:12}}>
                   🔄 FEEDBACK LADEN
                 </button>
                 {/* Filter Tabs */}
                 <div style={{display:'flex',gap:6,marginBottom:12}}>
                   {[['alle','Alle'],['feedback','💬 Feedback'],['wunsch','⭐ Wünsche']].map(([type,label])=>(
                     <button key={type} onClick={()=>setFeedbackFilter(type)}
-                      style={{flex:1,padding:'7px',borderRadius:8,background:feedbackFilter===type?RED:'transparent',border:'1px solid '+(feedbackFilter===type?RED:(darkMode?'#333':'#ddd')),color:feedbackFilter===type?'#fff':(darkMode?'#aaa':'#666'),fontSize:11,fontWeight:700,cursor:'pointer'}}>
+                      style={{flex:1,padding:'7px',borderRadius:8,background:feedbackFilter===type?RED:'transparent',border:'1px solid '+(feedbackFilter===type?RED:(darkMode?'#2C2C30':'#ddd')),color:feedbackFilter===type?'#fff':(darkMode?'#A1A1AA':'#71717A'),fontSize:11,fontWeight:700,cursor:'pointer'}}>
                       {label}
                     </button>
                   ))}
                 </div>
                 {adminFeedback.length===0?(
-                  <div style={{color:'#aaa',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noFeedbackYet}</div>
+                  <div style={{color:'#A1A1AA',fontSize:12,textAlign:'center',padding:'20px 0'}}>{t.noFeedbackYet}</div>
                 ):(
                   <div style={{display:'flex',flexDirection:'column',gap:8}}>
                     {adminFeedback.filter(f=>feedbackFilter==='alle'||f.type===feedbackFilter).map((fb,i)=>(
-                      <div key={fb.id||i} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px 14px',border:'1px solid '+(fb.type==='wunsch'?'#d4a01744':(darkMode?'#2a2a2a':'#eee')),position:'relative'}}>
+                      <div key={fb.id||i} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'12px 14px',border:'1px solid '+(fb.type==='wunsch'?'#d4a01744':(darkMode?'#2C2C30':'#eee')),position:'relative'}}>
                         <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8}}>
                           <div style={{display:'flex',gap:6,alignItems:'center'}}>
-                            <div style={{background:fb.type==='wunsch'?'#d4a01722':'#2980b922',border:'1px solid '+(fb.type==='wunsch'?'#d4a01744':'#2980b944'),borderRadius:20,padding:'2px 8px',color:fb.type==='wunsch'?'#d4a017':'#2980b9',fontSize:10,fontWeight:700}}>
+                            <div style={{background:fb.type==='wunsch'?'#d4a01722':'#2980b922',border:'1px solid '+(fb.type==='wunsch'?'#d4a01744':'#2980b944'),borderRadius:20,padding:'2px 8px',color:fb.type==='wunsch'?'#D4AF37':'#2980b9',fontSize:10,fontWeight:700}}>
                               {fb.type==='wunsch'?'⭐ WUNSCH':'💬 FEEDBACK'}
                             </div>
                             {!fb.read&&<div style={{background:RED,borderRadius:20,padding:'2px 8px',color:'#fff',fontSize:9,fontWeight:700}}>NEU</div>}
                           </div>
-                          <div style={{color:'#aaa',fontSize:10}}>
+                          <div style={{color:'#A1A1AA',fontSize:10}}>
                             {fb.created_at?new Date(fb.created_at).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):''}
                           </div>
                         </div>
-                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,lineHeight:1.6,marginBottom:6}}>{fb.message}</div>
+                        <div style={{color:darkMode?'#fff':'#141416',fontSize:13,lineHeight:1.6,marginBottom:6}}>{fb.message}</div>
                         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                          <div style={{color:'#aaa',fontSize:11}}>👤 {fb.user_name||'Anonym'}</div>
+                          <div style={{color:'#A1A1AA',fontSize:11}}>👤 {fb.user_name||'Anonym'}</div>
                           <button onClick={async()=>{
                             try{
                               await adminFetch(SUPA_URL+'/rest/v1/feedback?id=eq.'+fb.id,{
@@ -1278,7 +1278,7 @@ export default function AdminPanel({
                               },session?.token);
                               setAdminFeedback(prev=>prev.map(f=>f.id===fb.id?{...f,read:true}:f));
                             }catch{}
-                          }} style={{background:'none',border:'1px solid '+(darkMode?'#333':'#ddd'),borderRadius:6,padding:'3px 8px',color:darkMode?'#666':'#aaa',fontSize:10,cursor:'pointer'}}>
+                          }} style={{background:'none',border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),borderRadius:6,padding:'3px 8px',color:darkMode?'#71717A':'#A1A1AA',fontSize:10,cursor:'pointer'}}>
                             {fb.read?'✓ Gelesen':'Als gelesen markieren'}
                           </button>
                         </div>
@@ -1291,10 +1291,10 @@ export default function AdminPanel({
 
             {adminTab==='equipment'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>{equipmentTypeFilter==='supplement'?'💊 SUPPLEMENTS VERWALTEN':'🥊 EQUIPMENT VERWALTEN'}</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>{equipmentTypeFilter==='supplement'?'💊 SUPPLEMENTS VERWALTEN':'🥊 EQUIPMENT VERWALTEN'}</div>
 
                 {/* NEUES PRODUKT HINZUFÜGEN */}
-                <div style={{background:darkMode?'#1a1a1a':'#f9f9f9',borderRadius:12,padding:'14px',marginBottom:16,border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
+                <div style={{background:darkMode?'#141416':'#f9f9f9',borderRadius:12,padding:'14px',marginBottom:16,border:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
                   <div style={{color:RED,fontSize:12,fontWeight:700,letterSpacing:1,marginBottom:10}}>➕ NEUES PRODUKT</div>
                   {[
                     ['Marke *','brand','z.B. Paffen Sport'],
@@ -1305,33 +1305,33 @@ export default function AdminPanel({
                     ['Rabattcode','discount_code','z.B. FIGHTER10 (optional)'],
                   ].map(([label,key,ph])=>(
                     <div key={key} style={{marginBottom:8}}>
-                      <div style={{color:'#aaa',fontSize:10,marginBottom:3}}>{label}</div>
+                      <div style={{color:'#A1A1AA',fontSize:10,marginBottom:3}}>{label}</div>
                       <input value={newEquip[key]} onChange={e=>setNewEquip(p=>({...p,[key]:e.target.value}))}
                         placeholder={ph}
-                        style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13,boxSizing:'border-box'}}/>
+                        style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:13,boxSizing:'border-box'}}/>
                     </div>
                   ))}
                   <div style={{marginBottom:8}}>
-                    <div style={{color:'#aaa',fontSize:10,marginBottom:3}}>Kategorie</div>
+                    <div style={{color:'#A1A1AA',fontSize:10,marginBottom:3}}>Kategorie</div>
                     <select value={newEquip.category} onChange={e=>setNewEquip(p=>({...p,category:e.target.value}))}
-                      style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:13}}>
+                      style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:13}}>
                       {['Boxen','Kickboxing','MMA','BJJ','Muay Thai','Grappling','Allgemein','Schutzausrüstung','Bekleidung','Supplements'].map(cat=>(
                         <option key={cat} value={cat}>{cat}</option>
                       ))}
                     </select>
                   </div>
                   <div style={{marginBottom:10}}>
-                    <div style={{color:'#aaa',fontSize:10,letterSpacing:1,marginBottom:5}}>BEREICH</div>
+                    <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:5}}>BEREICH</div>
                     <div style={{display:'flex',gap:8}}>
                       {[['equipment','🥊 Equipment'],['supplement','💊 Supplement']].map(([val,lbl])=>(
                         <button key={val} onClick={()=>setNewEquip(p=>({...p,item_type:val}))}
-                          style={{flex:1,padding:'8px',borderRadius:8,border:'1px solid '+(newEquip.item_type===val?RED:(darkMode?'#333':'#ddd')),background:newEquip.item_type===val?RED:'transparent',color:newEquip.item_type===val?'#fff':(darkMode?'#aaa':'#666'),fontSize:12,fontWeight:700,cursor:'pointer'}}>{lbl}</button>
+                          style={{flex:1,padding:'8px',borderRadius:8,border:'1px solid '+(newEquip.item_type===val?RED:(darkMode?'#2C2C30':'#ddd')),background:newEquip.item_type===val?RED:'transparent',color:newEquip.item_type===val?'#fff':(darkMode?'#A1A1AA':'#71717A'),fontSize:12,fontWeight:700,cursor:'pointer'}}>{lbl}</button>
                       ))}
                     </div>
                   </div>
                   <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10}}>
                     <input type='checkbox' checked={newEquip.featured} onChange={e=>setNewEquip(p=>({...p,featured:e.target.checked}))} id='featured_cb'/>
-                    <label htmlFor='featured_cb' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,cursor:'pointer'}}>⭐ Featured (oben anzeigen)</label>
+                    <label htmlFor='featured_cb' style={{color:darkMode?'#fff':'#141416',fontSize:13,cursor:'pointer'}}>⭐ Featured (oben anzeigen)</label>
                   </div>
                   <button onClick={async()=>{
                     if(!newEquip.brand||!newEquip.product){showMsg('Marke und Produkt sind Pflicht');return;}
@@ -1361,13 +1361,13 @@ export default function AdminPanel({
                         showMsg('Fehler: '+JSON.stringify(data).slice(0,100));
                       }
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>
+                  }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>
                     ➕ PRODUKT SPEICHERN
                   </button>
                 </div>
 
                 {/* LISTE LADEN */}
-                <button onClick={loadEquipmentList} style={{width:'100%',padding:'9px',borderRadius:8,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
+                <button onClick={loadEquipmentList} style={{width:'100%',padding:'9px',borderRadius:8,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#141416',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
                   {equipLoading?'Laden...':'🔄 ALLE PRODUKTE NEU LADEN'}
                 </button>
 
@@ -1413,8 +1413,8 @@ export default function AdminPanel({
                   }
 
                   return(
-                    <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                      <div style={{color:'#aaa',fontSize:10,letterSpacing:1,fontWeight:700,marginBottom:3}}>🔗 PARTNER-LINKS ({marken.length})</div>
+                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'12px',marginBottom:12,border:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                      <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,fontWeight:700,marginBottom:3}}>🔗 PARTNER-LINKS ({marken.length})</div>
                       <div style={{color:'#888',fontSize:11,marginBottom:9,lineHeight:1.5}}>
                         Login-freie Klick-Statistik für die Marke. Link kopieren und dem Partner schicken.
                       </div>
@@ -1422,11 +1422,11 @@ export default function AdminPanel({
                         {marken.map(m=>(
                           <div key={m.name} style={{display:'flex',alignItems:'center',gap:8,background:darkMode?'#111':'#f7f7f9',borderRadius:7,padding:'7px 9px'}}>
                             <div style={{flex:1,minWidth:0}}>
-                              <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{m.name}</div>
+                              <div style={{color:darkMode?'#fff':'#141416',fontSize:12,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{m.name}</div>
                               <div style={{color:'#888',fontSize:10}}>{m.produkte} {m.produkte===1?'Produkt':'Produkte'}</div>
                             </div>
                             <button onClick={()=>kopiere(m.name)}
-                              style={{flexShrink:0,padding:'6px 10px',borderRadius:6,background:darkMode?'#2a2a2a':'#eee',border:'none',color:darkMode?'#fff':'#333',fontSize:11,fontWeight:700,cursor:'pointer'}}>
+                              style={{flexShrink:0,padding:'6px 10px',borderRadius:6,background:darkMode?'#2C2C30':'#eee',border:'none',color:darkMode?'#fff':'#2C2C30',fontSize:11,fontWeight:700,cursor:'pointer'}}>
                               🔗 Kopieren
                             </button>
                           </div>
@@ -1438,7 +1438,7 @@ export default function AdminPanel({
 
                 {/* PRODUKT LISTE */}
                 {equipmentList.filter(eq=>(eq.item_type||'equipment')===equipmentTypeFilter).map(eq=>(
-                  <div key={eq.id} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:10,padding:'12px',marginBottom:8,border:'1px solid '+(eq.featured?'#d4a01744':(darkMode?'#2a2a2a':'#eee'))}}>
+                  <div key={eq.id} style={{background:darkMode?'#141416':'#fff',borderRadius:10,padding:'12px',marginBottom:8,border:'1px solid '+(eq.featured?'#d4a01744':(darkMode?'#2C2C30':'#eee'))}}>
                     {editingEquip===eq.id?(
                       <div>
                         {[
@@ -1446,15 +1446,15 @@ export default function AdminPanel({
                           ['Link / URL','url'],['Bild URL','image_url'],['Rabattcode','discount_code'],
                         ].map(([label,key])=>(
                           <div key={key} style={{marginBottom:6}}>
-                            <div style={{color:'#aaa',fontSize:10,marginBottom:2}}>{label}</div>
+                            <div style={{color:'#A1A1AA',fontSize:10,marginBottom:2}}>{label}</div>
                             <input value={editEquipForm[key]||''} onChange={e=>setEditEquipForm(p=>({...p,[key]:e.target.value}))}
-                              style={{width:'100%',padding:'7px 9px',borderRadius:7,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:12,boxSizing:'border-box'}}/>
+                              style={{width:'100%',padding:'7px 9px',borderRadius:7,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:12,boxSizing:'border-box'}}/>
                           </div>
                         ))}
                         <div style={{marginBottom:8}}>
-                          <div style={{color:'#aaa',fontSize:10,marginBottom:2}}>Kategorie</div>
+                          <div style={{color:'#A1A1AA',fontSize:10,marginBottom:2}}>Kategorie</div>
                           <select value={editEquipForm.category} onChange={e=>setEditEquipForm(p=>({...p,category:e.target.value}))}
-                            style={{width:'100%',padding:'7px 9px',borderRadius:7,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:12}}>
+                            style={{width:'100%',padding:'7px 9px',borderRadius:7,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:12}}>
                             {['Boxen','Kickboxing','MMA','BJJ','Muay Thai','Grappling','Allgemein','Schutzausrüstung','Bekleidung','Supplements'].map(cat=>(
                               <option key={cat} value={cat}>{cat}</option>
                             ))}
@@ -1462,14 +1462,14 @@ export default function AdminPanel({
                         </div>
                         <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:6}}>
                           <input type='checkbox' checked={!!editEquipForm.featured} onChange={e=>setEditEquipForm(p=>({...p,featured:e.target.checked}))} id={'feat_'+eq.id}/>
-                          <label htmlFor={'feat_'+eq.id} style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,cursor:'pointer'}}>⭐ Featured</label>
+                          <label htmlFor={'feat_'+eq.id} style={{color:darkMode?'#fff':'#141416',fontSize:12,cursor:'pointer'}}>⭐ Featured</label>
                         </div>
                         <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10}}>
                           <input type='checkbox' checked={!!editEquipForm.sponsored} onChange={e=>setEditEquipForm(p=>({...p,sponsored:e.target.checked}))} id={'spon_'+eq.id}/>
-                          <label htmlFor={'spon_'+eq.id} style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,cursor:'pointer'}}>💰 Bezahlte Platzierung (zeigt "ANZEIGE")</label>
+                          <label htmlFor={'spon_'+eq.id} style={{color:darkMode?'#fff':'#141416',fontSize:12,cursor:'pointer'}}>💰 Bezahlte Platzierung (zeigt "ANZEIGE")</label>
                         </div>
                         <div style={{display:'flex',gap:8}}>
-                          <button onClick={()=>{setEditingEquip(null);setEditEquipForm(null);}} style={{flex:1,padding:'8px',borderRadius:7,background:darkMode?'#2a2a2a':'#f0f0f0',border:'none',color:darkMode?'#fff':'#666',fontWeight:700,fontSize:12,cursor:'pointer'}}>ABBRECHEN</button>
+                          <button onClick={()=>{setEditingEquip(null);setEditEquipForm(null);}} style={{flex:1,padding:'8px',borderRadius:7,background:darkMode?'#2C2C30':'#f0f0f0',border:'none',color:darkMode?'#fff':'#71717A',fontWeight:700,fontSize:12,cursor:'pointer'}}>ABBRECHEN</button>
                           <button onClick={async()=>{
                             try{
                               const resp=await adminFetch(SUPA_URL+'/rest/v1/equipment?id=eq.'+eq.id,{
@@ -1486,20 +1486,20 @@ export default function AdminPanel({
                                 showMsg('❌ Fehler: '+JSON.stringify(data).slice(0,100));
                               }
                             }catch(err){showMsg('Fehler: '+err.message);}
-                          }} style={{flex:1,padding:'8px',borderRadius:7,background:'#27ae60',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>✓ SPEICHERN</button>
+                          }} style={{flex:1,padding:'8px',borderRadius:7,background:'#22C55E',border:'none',color:'#fff',fontWeight:700,fontSize:12,cursor:'pointer'}}>✓ SPEICHERN</button>
                         </div>
                       </div>
                     ):(
                     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
                       <div style={{flex:1}}>
                         <div style={{display:'flex',gap:6,alignItems:'center',marginBottom:4}}>
-                          {eq.featured&&<span style={{background:'#d4a01722',border:'1px solid #d4a01744',borderRadius:20,padding:'1px 7px',color:'#d4a017',fontSize:10,fontWeight:700}}>⭐ FEATURED</span>}
+                          {eq.featured&&<span style={{background:'#d4a01722',border:'1px solid #d4a01744',borderRadius:20,padding:'1px 7px',color:'#D4AF37',fontSize:10,fontWeight:700}}>⭐ FEATURED</span>}
                           <span style={{background:RED+'22',border:'1px solid '+RED+'44',borderRadius:20,padding:'1px 7px',color:RED,fontSize:10,fontWeight:700}}>{eq.category}</span>
                         </div>
-                        <div style={{color:darkMode?'#fff':'#1a1a1a',fontWeight:700,fontSize:14}}>{eq.brand} — {eq.product}</div>
-                        {eq.description&&<div style={{color:'#aaa',fontSize:11,marginTop:2}}>{eq.description}</div>}
+                        <div style={{color:darkMode?'#fff':'#141416',fontWeight:700,fontSize:14}}>{eq.brand} — {eq.product}</div>
+                        {eq.description&&<div style={{color:'#A1A1AA',fontSize:11,marginTop:2}}>{eq.description}</div>}
                         {eq.url&&<div style={{color:'#2980b9',fontSize:11,marginTop:2}}>🔗 {eq.url.replace('https://','').slice(0,50)}</div>}
-                        {eq.discount_code&&<div style={{color:'#27ae60',fontSize:11,marginTop:2}}>🏷️ Code: {eq.discount_code}</div>}
+                        {eq.discount_code&&<div style={{color:'#22C55E',fontSize:11,marginTop:2}}>🏷️ Code: {eq.discount_code}</div>}
                       </div>
                       <div style={{display:'flex',gap:6,flexShrink:0,marginLeft:8}}>
                         <button onClick={()=>{setEditingEquip(eq.id);setEditEquipForm({brand:eq.brand||'',product:eq.product||'',description:eq.description||'',url:eq.url||'',image_url:eq.image_url||'',discount_code:eq.discount_code||'',category:eq.category||'Boxen',featured:!!eq.featured,sponsored:!!eq.sponsored});}} style={{background:'none',border:'1px solid #2980b944',borderRadius:6,padding:'4px 8px',color:'#2980b9',fontSize:11,cursor:'pointer'}}>
@@ -1516,7 +1516,7 @@ export default function AdminPanel({
                               showMsg('❌ Löschen fehlgeschlagen ('+delRes.status+')');
                             }
                           }catch(err){showMsg('Fehler: '+err.message);}
-                        }} style={{background:'none',border:'1px solid #e74c3c44',borderRadius:6,padding:'4px 8px',color:'#e74c3c',fontSize:11,cursor:'pointer'}}>
+                        }} style={{background:'none',border:'1px solid #e74c3c44',borderRadius:6,padding:'4px 8px',color:'#EF4438',fontSize:11,cursor:'pointer'}}>
                           🗑️
                         </button>
                       </div>
@@ -1530,9 +1530,9 @@ export default function AdminPanel({
             {adminTab==='broadcast'&&(
               <div>
                 {/* BEWERTUNGS-PUSH */}
-                <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',marginBottom:16,border:'1px solid '+RED+'44'}}>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:6}}>⭐ BEWERTUNGS-PUSH</div>
-                  <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>Schickt allen die Frage „Gefällt dir die Fighter App?". Ein Tipp auf die Benachrichtigung öffnet direkt die App-Store-Bewertung.{!APP_STORE_ID&&<span style={{color:'#e74c3c'}}> ⚠️ App-Store-ID fehlt noch — Push kommt an, öffnet aber noch nicht den Store.</span>}</div>
+                <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px',marginBottom:16,border:'1px solid '+RED+'44'}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:6}}>⭐ BEWERTUNGS-PUSH</div>
+                  <div style={{color:'#A1A1AA',fontSize:11,marginBottom:10,lineHeight:1.6}}>Schickt allen die Frage „Gefällt dir die Fighter App?". Ein Tipp auf die Benachrichtigung öffnet direkt die App-Store-Bewertung.{!APP_STORE_ID&&<span style={{color:'#EF4438'}}> ⚠️ App-Store-ID fehlt noch — Push kommt an, öffnet aber noch nicht den Store.</span>}</div>
                   <button onClick={async()=>{
                     if(!window.confirm('Bewertungs-Push an ALLE Nutzer senden?'))return;
                     setAdminSaving(true);
@@ -1547,13 +1547,13 @@ export default function AdminPanel({
                       else showMsg('Antwort: '+JSON.stringify(pd).slice(0,120));
                     }catch(e){showMsg('Fehler: '+e.message);}
                     setAdminSaving(false);
-                  }} disabled={adminSaving} style={{width:'100%',padding:'11px',borderRadius:8,background:adminSaving?'#888':RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:adminSaving?'default':'pointer'}}>⭐ BEWERTUNGS-PUSH SENDEN</button>
+                  }} disabled={adminSaving} style={{width:'100%',padding:'11px',borderRadius:8,background:adminSaving?'#888':RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:adminSaving?'default':'pointer'}}>⭐ BEWERTUNGS-PUSH SENDEN</button>
                 </div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>📢 NACHRICHT AN ALLE</div>
-                <div style={{color:'#aaa',fontSize:11,marginBottom:12,lineHeight:1.6}}>Sende eine Systemnachricht die alle User beim nächsten Öffnen der App sehen.</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>📢 NACHRICHT AN ALLE</div>
+                <div style={{color:'#A1A1AA',fontSize:11,marginBottom:12,lineHeight:1.6}}>Sende eine Systemnachricht die alle User beim nächsten Öffnen der App sehen.</div>
                 {renderTemplateChips(text=>setAdminBroadcast(text))}
-                <textarea value={adminBroadcast} onChange={e=>setAdminBroadcast(e.target.value)} placeholder="z.B. Neues Feature: Jetzt Gym-Seiten besuchen! 🏋️" rows={4} style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid '+(darkMode?'#2a2a2a':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#1a1a1a',fontSize:14,boxSizing:'border-box',resize:'none',marginBottom:10}}/>
-                <button onClick={()=>saveAsTemplate(adminBroadcast)} style={{width:'100%',padding:'9px',borderRadius:8,background:'none',border:'1px solid '+(darkMode?'#333':'#ccc'),color:darkMode?'#999':'#666',fontSize:12,fontWeight:700,cursor:'pointer',marginBottom:10}}>💾 ALS VORLAGE SPEICHERN</button>
+                <textarea value={adminBroadcast} onChange={e=>setAdminBroadcast(e.target.value)} placeholder="z.B. Neues Feature: Jetzt Gym-Seiten besuchen! 🏋️" rows={4} style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#fff',color:darkMode?'#fff':'#141416',fontSize:14,boxSizing:'border-box',resize:'none',marginBottom:10}}/>
+                <button onClick={()=>saveAsTemplate(adminBroadcast)} style={{width:'100%',padding:'9px',borderRadius:8,background:'none',border:'1px solid '+(darkMode?'#2C2C30':'#ccc'),color:darkMode?'#A1A1AA':'#71717A',fontSize:12,fontWeight:700,cursor:'pointer',marginBottom:10}}>💾 ALS VORLAGE SPEICHERN</button>
                 <button onClick={async()=>{
                   if(!adminBroadcast.trim()){showMsg('Nachricht eingeben');return;}
                   setAdminSaving(true);
@@ -1623,11 +1623,11 @@ export default function AdminPanel({
                     setAdminBroadcast('');
                   }catch(e){showMsg('Fehler: '+e.message);}
                   setAdminSaving(false);
-                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#aaa':`linear-gradient(135deg,${RED},#e74c3c)`,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
+                }} style={{width:'100%',padding:'12px',borderRadius:10,background:adminSaving?'#A1A1AA':`linear-gradient(135deg,${RED},#EF4438)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,cursor:adminSaving?'not-allowed':'pointer',letterSpacing:2}}>{adminSaving?'Sende...':'📢 AN ALLE SENDEN'}</button>
 
-                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:6}}>✉️ BESTÄTIGUNGS-MAILS ERNEUT SENDEN</div>
-                  <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verschickt den ECHTEN Bestätigungslink erneut an alle User, die sich noch nicht bestätigt haben (prüft wirklich ALLE User, nicht nur die ersten 100).</div>
+                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:13,letterSpacing:2,marginBottom:6}}>✉️ BESTÄTIGUNGS-MAILS ERNEUT SENDEN</div>
+                  <div style={{color:'#A1A1AA',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verschickt den ECHTEN Bestätigungslink erneut an alle User, die sich noch nicht bestätigt haben (prüft wirklich ALLE User, nicht nur die ersten 100).</div>
                   <button onClick={async()=>{
                     if(!window.confirm('Echten Bestätigungslink erneut an alle unbestätigten User senden?'))return;
                     showMsg('Lade alle User...');
@@ -1674,12 +1674,12 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+unconfirmed.length+' gesendet.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#2980b9',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>✉️ BESTÄTIGUNGSLINK ERNEUT SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#2980b9',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>✉️ BESTÄTIGUNGSLINK ERNEUT SENDEN</button>
                 </div>
 
-                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:6}}>📋 PROFIL-EINRICHTUNG ERINNERN</div>
-                  <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>Erinnert User, die zwar bestätigt sind, aber ihr Profil (Foto, Gewicht, Stil) nie fertig eingerichtet haben, per E-Mail daran, die Registrierung abzuschließen.</div>
+                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:13,letterSpacing:2,marginBottom:6}}>📋 PROFIL-EINRICHTUNG ERINNERN</div>
+                  <div style={{color:'#A1A1AA',fontSize:11,marginBottom:10,lineHeight:1.6}}>Erinnert User, die zwar bestätigt sind, aber ihr Profil (Foto, Gewicht, Stil) nie fertig eingerichtet haben, per E-Mail daran, die Registrierung abzuschließen.</div>
                   <button onClick={async()=>{
                     if(!window.confirm('Erinnerungs-Mail an alle User mit unvollständiger Registrierung senden?'))return;
                     showMsg('Lade alle User...');
@@ -1715,7 +1715,7 @@ export default function AdminPanel({
                               userToken:session?.token,
                               to:u.email,
                               subject:'Fast geschafft — schließ dein Fighter-Profil ab 🥊',
-                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#0d0d0d;color:#fff;border-radius:12px"><h1 style="color:#c0392b;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>du hast dich bei Fighter registriert, aber dein Profil noch nicht fertig eingerichtet. Nur noch ein paar Schritte (Foto, Gewichtsklasse, Kampfstil) und du kannst loslegen!</p><a href="https://fighterapp.de" style="display:inline-block;background:#c0392b;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">👊 Jetzt fertig einrichten</a><p style="color:#888;font-size:13px;margin-top:16px">Finde Sparringpartner & Gegner in deiner Nähe.<br>Swipe. Match. Fight.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #222;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
+                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#09090B;color:#fff;border-radius:12px"><h1 style="color:#C83227;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>du hast dich bei Fighter registriert, aber dein Profil noch nicht fertig eingerichtet. Nur noch ein paar Schritte (Foto, Gewichtsklasse, Kampfstil) und du kannst loslegen!</p><a href="https://fighterapp.de" style="display:inline-block;background:#C83227;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">👊 Jetzt fertig einrichten</a><p style="color:#888;font-size:13px;margin-top:16px">Finde Sparringpartner & Gegner in deiner Nähe.<br>Swipe. Match. Fight.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #1C1C20;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
                             })
                           });
                           if(r.ok)sent++;
@@ -1732,12 +1732,12 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+incomplete.length+' Erinnerungs-Mails.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#8e44ad',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>📋 ERINNERUNG SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#8e44ad',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>📋 ERINNERUNG SENDEN</button>
                 </div>
 
-                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:6}}>🛍️ EQUIPMENT-BEREICH BEWERBEN</div>
-                  <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verschickt eine E-Mail an ALLE bestätigten Nutzer, die auf den Equipment-Bereich und echte Rabattcodes hinweist. Der Link erkennt automatisch, ob jemand vom Handy (→ öffnet direkt die App) oder vom Computer (→ öffnet die Website) aus klickt.</div>
+                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:13,letterSpacing:2,marginBottom:6}}>🛍️ EQUIPMENT-BEREICH BEWERBEN</div>
+                  <div style={{color:'#A1A1AA',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verschickt eine E-Mail an ALLE bestätigten Nutzer, die auf den Equipment-Bereich und echte Rabattcodes hinweist. Der Link erkennt automatisch, ob jemand vom Handy (→ öffnet direkt die App) oder vom Computer (→ öffnet die Website) aus klickt.</div>
                   <button onClick={async()=>{
                     if(!window.confirm('Equipment-Werbe-Mail an ALLE bestätigten Nutzer senden? Das kann nicht rückgängig gemacht werden.'))return;
                     showMsg('Lade alle User...');
@@ -1769,7 +1769,7 @@ export default function AdminPanel({
                               userToken:session?.token,
                               to:u.email,
                               subject:'🥊 Exklusive Rabatte auf Kampfsport-Equipment warten auf dich',
-                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#0d0d0d;color:#fff;border-radius:12px"><h1 style="color:#c0392b;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>im Equipment-Bereich von Fighter warten <strong style="color:#d4a017">echte Rabattcodes</strong> von unseren Partnermarken auf dich — Handschuhe, Schutzausrüstung und mehr, ausgewählt für Kampfsportler.</p><a href="'+smartLink+'" style="display:inline-block;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">🛍️ Jetzt Rabatte entdecken</a><p style="color:#888;font-size:13px;margin-top:16px">Öffnet sich automatisch in der App, falls du gerade auf dem Handy bist.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #222;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
+                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#09090B;color:#fff;border-radius:12px"><h1 style="color:#C83227;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>im Equipment-Bereich von Fighter warten <strong style="color:#D4AF37">echte Rabattcodes</strong> von unseren Partnermarken auf dich — Handschuhe, Schutzausrüstung und mehr, ausgewählt für Kampfsportler.</p><a href="'+smartLink+'" style="display:inline-block;background:linear-gradient(135deg,#C83227,#EF4438);color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">🛍️ Jetzt Rabatte entdecken</a><p style="color:#888;font-size:13px;margin-top:16px">Öffnet sich automatisch in der App, falls du gerade auf dem Handy bist.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #1C1C20;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
                             })
                           });
                           if(r.ok)sent++;
@@ -1786,12 +1786,12 @@ export default function AdminPanel({
                       }
                       showMsg('✅ '+sent+'/'+confirmedUsers.length+' Equipment-Mails versendet.'+(firstError?' Fehler: '+firstError:''));
                     }catch(e){showMsg('Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'linear-gradient(135deg,#c0392b,#e74c3c)',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🛍️ EQUIPMENT-MAIL AN ALLE SENDEN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'linear-gradient(135deg,#C83227,#EF4438)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🛍️ EQUIPMENT-MAIL AN ALLE SENDEN</button>
                 </div>
 
-                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                  <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,letterSpacing:2,marginBottom:6}}>🖼️ ALTE FOTOS KOMPRIMIEREN</div>
-                  <div style={{color:'#aaa',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verkleinert nachträglich alle Profilfotos, die vor der automatischen Komprimierung hochgeladen wurden. Läuft in kleinen Portionen (8 auf einmal) und zeigt den Fortschritt live an - kann jederzeit erneut gestartet werden, macht dann einfach dort weiter, wo es aufgehört hat.</div>
+                <div style={{marginTop:20,paddingTop:16,borderTop:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                  <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:13,letterSpacing:2,marginBottom:6}}>🖼️ ALTE FOTOS KOMPRIMIEREN</div>
+                  <div style={{color:'#A1A1AA',fontSize:11,marginBottom:10,lineHeight:1.6}}>Verkleinert nachträglich alle Profilfotos, die vor der automatischen Komprimierung hochgeladen wurden. Läuft in kleinen Portionen (8 auf einmal) und zeigt den Fortschritt live an - kann jederzeit erneut gestartet werden, macht dann einfach dort weiter, wo es aufgehört hat.</div>
                   <button onClick={async()=>{
                     if(!window.confirm('Alte Profilfotos jetzt komprimieren? Läuft im Hintergrund in mehreren Schritten.'))return;
                     let totalProcessed=0,totalFailed=0,round=0;
@@ -1814,7 +1814,7 @@ export default function AdminPanel({
                       }
                       showMsg('✅ Fertig! '+totalProcessed+' Fotos komprimiert'+(totalFailed>0?', '+totalFailed+' übersprungen (fehlerhaft)':''));
                     }catch(e){showMsg('❌ Fehler: '+e.message);}
-                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#16a085',border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🖼️ FOTOS JETZT KOMPRIMIEREN</button>
+                  }} style={{width:'100%',padding:'12px',borderRadius:10,background:'#16a085',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',letterSpacing:1}}>🖼️ FOTOS JETZT KOMPRIMIEREN</button>
                 </div>
               </div>
             )}
@@ -1822,7 +1822,7 @@ export default function AdminPanel({
             {/* ── STATISTIKEN ── */}
             {adminTab==='scanner'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>🔍 STÄDTE & GYMS SCANNER</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>🔍 STÄDTE & GYMS SCANNER</div>
                 <button onClick={async()=>{
                   showMsg('Scanne alle Profile...');
                   try{
@@ -1852,7 +1852,7 @@ export default function AdminPanel({
                     setScanResult({cities:Object.entries(newCities).sort((a,b)=>b[1]-a[1]),gyms:Object.entries(newGyms).sort((a,b)=>b[1].count-a[1].count)});
                     showMsg('Scan abgeschlossen!');
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:16}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer',marginBottom:16}}>
                   🔍 JETZT SCANNEN
                 </button>
                 {scanResult&&(
@@ -1860,12 +1860,12 @@ export default function AdminPanel({
                     {/* Fehlende Städte */}
                     {scanResult.cities.length>0&&(
                       <div style={{marginBottom:16}}>
-                        <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>FEHLENDE STÄDTE ({scanResult.cities.length})</div>
+                        <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>FEHLENDE STÄDTE ({scanResult.cities.length})</div>
                         {scanResult.cities.map(([city,count])=>(
-                          <div key={city} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',background:darkMode?'#1a1a1a':'#fff',borderRadius:8,marginBottom:6,border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
+                          <div key={city} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',background:darkMode?'#141416':'#fff',borderRadius:8,marginBottom:6,border:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
                             <div style={{flex:1}}>
-                              <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:600}}>{city}</div>
-                              <div style={{color:'#aaa',fontSize:11}}>{count} User</div>
+                              <div style={{color:darkMode?'#fff':'#141416',fontSize:13,fontWeight:600}}>{city}</div>
+                              <div style={{color:'#A1A1AA',fontSize:11}}>{count} User</div>
                             </div>
                             <button onClick={async()=>{
                               try{
@@ -1881,7 +1881,7 @@ export default function AdminPanel({
                                 await loadDbGyms(session);
                                 showMsg('✅ '+city+' hinzugefügt');
                               }catch(e){showMsg('Fehler: '+e.message);}
-                            }} style={{background:'#27ae60',border:'none',borderRadius:6,padding:'6px 10px',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>+ Hinzufügen</button>
+                            }} style={{background:'#22C55E',border:'none',borderRadius:6,padding:'6px 10px',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>+ Hinzufügen</button>
                           </div>
                         ))}
                       </div>
@@ -1889,12 +1889,12 @@ export default function AdminPanel({
                     {/* Fehlende Gyms */}
                     {scanResult.gyms.length>0&&(
                       <div>
-                        <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>FEHLENDE GYMS ({scanResult.gyms.length})</div>
+                        <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>FEHLENDE GYMS ({scanResult.gyms.length})</div>
                         {scanResult.gyms.map(([gym,data])=>(
-                          <div key={gym} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',background:darkMode?'#1a1a1a':'#fff',borderRadius:8,marginBottom:6,border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
+                          <div key={gym} style={{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',background:darkMode?'#141416':'#fff',borderRadius:8,marginBottom:6,border:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
                             <div style={{flex:1}}>
-                              <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13,fontWeight:600}}>{gym}</div>
-                              <div style={{color:'#aaa',fontSize:11}}>{data.city||'?'} · {data.count} User</div>
+                              <div style={{color:darkMode?'#fff':'#141416',fontSize:13,fontWeight:600}}>{gym}</div>
+                              <div style={{color:'#A1A1AA',fontSize:11}}>{data.city||'?'} · {data.count} User</div>
                             </div>
                             <button onClick={async()=>{
                               try{
@@ -1904,7 +1904,7 @@ export default function AdminPanel({
                                 await loadDbGyms(session);
                                 showMsg('✅ '+gym+' hinzugefügt');
                               }catch(e){showMsg('Fehler: '+e.message);}
-                            }} style={{background:'#27ae60',border:'none',borderRadius:6,padding:'6px 10px',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>+ Hinzufügen</button>
+                            }} style={{background:'#22C55E',border:'none',borderRadius:6,padding:'6px 10px',color:'#fff',fontSize:11,fontWeight:700,cursor:'pointer'}}>+ Hinzufügen</button>
                           </div>
                         ))}
                       </div>
@@ -1922,7 +1922,7 @@ export default function AdminPanel({
 
             {adminTab==='stats'&&(
               <div>
-                <div className='rj' style={{color:darkMode?'#fff':'#1a1a1a',fontSize:14,letterSpacing:2,marginBottom:12}}>📊 ECHTZEIT STATISTIKEN</div>
+                <div className='rj' style={{color:darkMode?'#fff':'#141416',fontSize:14,letterSpacing:2,marginBottom:12}}>📊 ECHTZEIT STATISTIKEN</div>
                 <button onClick={async()=>{
                   try{
                     const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?order=created_at.desc&limit=1000',{},session?.token);
@@ -1951,7 +1951,7 @@ export default function AdminPanel({
                     if(Array.isArray(msgData))setAdminChatMsgs(msgData);
                     setAdminMatchStatsLoaded(true);
                   }catch(e){showMsg('Fehler: '+e.message);}
-                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
+                }} style={{width:'100%',padding:'10px',borderRadius:8,background:RED,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
                   🔄 STATS AKTUALISIEREN
                 </button>
                 {adminMatchStatsLoaded&&(()=>{
@@ -1967,7 +1967,7 @@ export default function AdminPanel({
                   const msgPerMatch=adminMatches.length>0?(adminChatMsgs.length/adminMatches.length).toFixed(1):'0.0';
                   return(
                     <div style={{marginBottom:12}}>
-                      <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>🥊 MATCHING & ENGAGEMENT</div>
+                      <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>🥊 MATCHING & ENGAGEMENT</div>
                       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:8}}>
                         {[
                           ['💕','Matches gesamt',adminMatches.length],
@@ -1979,14 +1979,14 @@ export default function AdminPanel({
                           ['💬','Nachrichten gesamt',adminChatMsgs.length],
                           ['✉️','Nachrichten heute',msgsToday],
                         ].map(([icon,label,val])=>(
-                          <div key={label} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'12px 10px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
+                          <div key={label} style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'12px 10px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),textAlign:'center'}}>
                             <div style={{fontSize:18}}>{icon}</div>
-                            <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:22,lineHeight:1}}>{val}</div>
-                            <div style={{color:darkMode?'#aaa':'#888',fontSize:9,marginTop:2}}>{label}</div>
+                            <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,lineHeight:1}}>{val}</div>
+                            <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:9,marginTop:2}}>{label}</div>
                           </div>
                         ))}
                       </div>
-                      <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'10px 12px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),fontSize:11,color:darkMode?'#888':'#999'}}>
+                      <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'10px 12px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),fontSize:11,color:darkMode?'#888':'#A1A1AA'}}>
                         Ø {msgPerMatch} Nachrichten pro Match · {totalSwipes} Swipes insgesamt erfasst
                       </div>
                     </div>
@@ -2002,24 +2002,24 @@ export default function AdminPanel({
                         ['⚡','Diese Woche',adminUsers.filter(u=>u.last_seen&&(Date.now()-new Date(u.last_seen).getTime())<604800000).length],
                         ['🚫','Gesperrt',adminUsers.filter(u=>u.banned).length],
                       ].map(([icon,label,val])=>(
-                        <div key={label} style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px 12px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),textAlign:'center'}}>
+                        <div key={label} style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px 12px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),textAlign:'center'}}>
                           <div style={{fontSize:22}}>{icon}</div>
-                          <div style={{color:RED,fontFamily:'Rajdhani,sans-serif',fontWeight:700,fontSize:28,lineHeight:1}}>{val}</div>
-                          <div style={{color:darkMode?'#aaa':'#888',fontSize:10,marginTop:2}}>{label}</div>
+                          <div style={{color:RED,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:28,lineHeight:1}}>{val}</div>
+                          <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:10,marginTop:2}}>{label}</div>
                         </div>
                       ))}
                     </div>
                     {/* Neue User heute */}
-                    <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:8}}>
-                      <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>NEUE USER HEUTE</div>
+                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),marginBottom:8}}>
+                      <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>NEUE USER HEUTE</div>
                       {adminUsers.filter(u=>u.created_at&&(Date.now()-new Date(u.created_at).getTime())<86400000).length===0
                         ?<div style={{color:darkMode?'#555':'#bbb',fontSize:12,textAlign:'center',padding:'8px 0'}}>{appLang==='FR'?"Pas encore de nouveaux utilisateurs aujourd'hui":appLang==='EN'?'No new users today':'Noch keine neuen User heute'}</div>
                         :adminUsers.filter(u=>u.created_at&&(Date.now()-new Date(u.created_at).getTime())<86400000).map((u,i)=>(
-                          <div key={i} onClick={()=>{setShowAdmin(false);setViewProfile(u);}} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#f0f0f0'),cursor:'pointer'}}>
+                          <div key={i} onClick={()=>{setShowAdmin(false);setViewProfile(u);}} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid '+(darkMode?'#2C2C30':'#f0f0f0'),cursor:'pointer'}}>
                             {u.avatar_url?<img loading="lazy" src={u.avatar_url} style={{width:28,height:28,borderRadius:'50%',objectFit:'cover',flexShrink:0}} alt=''/>:<div style={{width:28,height:28,borderRadius:'50%',background:RED,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,color:'#fff',fontWeight:700,flexShrink:0}}>{u.name?u.name[0].toUpperCase():'?'}</div>}
                             <div style={{flex:1}}>
-                              <div style={{color:darkMode?'#fff':'#1a1a1a',fontSize:12,fontWeight:600}}>{u.name||'Unbekannt'}</div>
-                              <div style={{color:darkMode?'#666':'#aaa',fontSize:10}}>{u.style||'?'} · {u.city||'?'}</div>
+                              <div style={{color:darkMode?'#fff':'#141416',fontSize:12,fontWeight:600}}>{u.name||'Unbekannt'}</div>
+                              <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:10}}>{u.style||'?'} · {u.city||'?'}</div>
                             </div>
                             <div style={{color:darkMode?'#555':'#bbb',fontSize:10}}>{u.created_at?new Date(u.created_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'?'}</div>
                           </div>
@@ -2027,20 +2027,20 @@ export default function AdminPanel({
                       }
                     </div>
                     {/* Alle User */}
-                    <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:8}}>
-                      <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>ALLE USER ({adminUsers.length})</div>
+                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),marginBottom:8}}>
+                      <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>ALLE USER ({adminUsers.length})</div>
                       <input value={adminCityFilter} onChange={e=>setAdminCityFilter(e.target.value)} placeholder='🔍 Nach Stadt filtern...'
-                        style={{width:'100%',padding:'8px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#333':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#1a1a1a',fontSize:12,boxSizing:'border-box',marginBottom:10}}/>
+                        style={{width:'100%',padding:'8px 12px',borderRadius:8,border:'1px solid '+(darkMode?'#2C2C30':'#ddd'),background:darkMode?'#111':'#f9f9f9',color:darkMode?'#fff':'#141416',fontSize:12,boxSizing:'border-box',marginBottom:10}}/>
                       {adminCityFilter.trim()&&(
                         <div style={{color:'#8e44ad',fontSize:11,fontWeight:700,marginBottom:8}}>{adminUsers.filter(u=>(u.city||'').toLowerCase().includes(adminCityFilter.trim().toLowerCase())).length} Kämpfer in "{adminCityFilter.trim()}"</div>
                       )}
                       {adminUsers.filter(u=>!adminCityFilter.trim()||(u.city||'').toLowerCase().includes(adminCityFilter.trim().toLowerCase())).map((u,i)=>(
-                        <div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'7px 0',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#f0f0f0')}}>
+                        <div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'7px 0',borderBottom:'1px solid '+(darkMode?'#2C2C30':'#f0f0f0')}}>
                           <div onClick={()=>{setShowAdmin(false);setViewProfile(u);}} style={{display:'flex',alignItems:'center',gap:8,flex:1,minWidth:0,cursor:'pointer'}}>
                             {u.avatar_url?<img loading="lazy" src={u.avatar_url} style={{width:32,height:32,borderRadius:'50%',objectFit:'cover',flexShrink:0,opacity:u.banned?0.4:1}} alt=''/>:<div style={{width:32,height:32,borderRadius:'50%',background:u.banned?'#555':RED,display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,color:'#fff',fontWeight:700,flexShrink:0}}>{u.name?u.name[0].toUpperCase():'?'}</div>}
                             <div style={{flex:1,minWidth:0}}>
-                              <div style={{color:u.banned?'#e74c3c':(darkMode?'#fff':'#1a1a1a'),fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{u.name||'Unbekannt'} {u.banned&&'🚫'}</div>
-                              <div style={{color:darkMode?'#666':'#aaa',fontSize:10}}>{u.style||'?'} · {u.city||'?'}</div>
+                              <div style={{color:u.banned?'#EF4438':(darkMode?'#fff':'#141416'),fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{u.name||'Unbekannt'} {u.banned&&'🚫'}</div>
+                              <div style={{color:darkMode?'#71717A':'#A1A1AA',fontSize:10}}>{u.style||'?'} · {u.city||'?'}</div>
                             </div>
                           </div>
                           <button onClick={()=>startAdminChat(u)} title='Chat starten' style={{background:RED,border:'none',borderRadius:6,padding:'4px 8px',color:'#fff',fontSize:10,fontWeight:700,cursor:'pointer',flexShrink:0,whiteSpace:'nowrap'}}>🗨️ CHAT</button>
@@ -2049,21 +2049,21 @@ export default function AdminPanel({
                       ))}
                     </div>
                     {/* Top Städte */}
-                    <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee'),marginBottom:8}}>
-                      <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>TOP STÄDTE</div>
+                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2C2C30':'#eee'),marginBottom:8}}>
+                      <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>TOP STÄDTE</div>
                       {(()=>{const cnt={};const norm=s=>(s||'').trim().toLowerCase().replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ä/g,'ae').replace(/ß/g,'ss');const normMap={};adminUsers.forEach(u=>{if(u.city){const k=norm(u.city);if(!normMap[k])normMap[k]=u.city.trim();cnt[normMap[k]]=(cnt[normMap[k]]||0)+1;}});return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([city,count],i)=>(
-                        <div key={city} style={{display:'flex',justifyContent:'space-between',padding:'4px 0',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#f5f5f5')}}>
-                          <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13}}>{i===0?'🥇':i===1?'🥈':i===2?'🥉':'  '} {city}</span>
+                        <div key={city} style={{display:'flex',justifyContent:'space-between',padding:'4px 0',borderBottom:'1px solid '+(darkMode?'#2C2C30':'#f5f5f5')}}>
+                          <span style={{color:darkMode?'#fff':'#141416',fontSize:13}}>{i===0?'🥇':i===1?'🥈':i===2?'🥉':'  '} {city}</span>
                           <span style={{color:RED,fontWeight:700,fontSize:13}}>{count}</span>
                         </div>
                       ))})()}
                     </div>
                     {/* Top Kampfstile */}
-                    <div style={{background:darkMode?'#1a1a1a':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2a2a2a':'#eee')}}>
-                      <div style={{color:darkMode?'#aaa':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>TOP KAMPFSTILE</div>
+                    <div style={{background:darkMode?'#141416':'#fff',borderRadius:12,padding:'14px',border:'1px solid '+(darkMode?'#2C2C30':'#eee')}}>
+                      <div style={{color:darkMode?'#A1A1AA':'#888',fontSize:11,fontWeight:700,letterSpacing:1,marginBottom:8}}>TOP KAMPFSTILE</div>
                       {(()=>{const cnt={};adminUsers.forEach(u=>{if(u.style)cnt[u.style]=(cnt[u.style]||0)+1;});return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([style,count],i)=>(
-                        <div key={style} style={{display:'flex',justifyContent:'space-between',padding:'4px 0',borderBottom:'1px solid '+(darkMode?'#2a2a2a':'#f5f5f5')}}>
-                          <span style={{color:darkMode?'#fff':'#1a1a1a',fontSize:13}}>{style}</span>
+                        <div key={style} style={{display:'flex',justifyContent:'space-between',padding:'4px 0',borderBottom:'1px solid '+(darkMode?'#2C2C30':'#f5f5f5')}}>
+                          <span style={{color:darkMode?'#fff':'#141416',fontSize:13}}>{style}</span>
                           <span style={{color:RED,fontWeight:700,fontSize:13}}>{count}</span>
                         </div>
                       ))})()}

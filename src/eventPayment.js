@@ -103,11 +103,11 @@ export function activeMembersFor(memberships, ev, now = Date.now()) {
 // Darstellung fuer das Admin-Panel (deutsch, nur der Admin sieht sie).
 export function adminStatusLabel(status) {
   switch (status) {
-    case 'paid': return { text: '✅ Bezahlt', color: '#27ae60' };
+    case 'paid': return { text: '✅ Bezahlt', color: '#22C55E' };
     case 'free': return { text: 'Kostenlos', color: '#888' };
-    case 'waiting_friend': return { text: '⏳ Wartet auf Freund', color: '#d4a017' };
+    case 'waiting_friend': return { text: '⏳ Wartet auf Freund', color: '#D4AF37' };
     case 'discount_open': return { text: '🎟️ Rabatt frei – Zahlung offen', color: '#2980b9' };
-    default: return { text: '❌ Nicht bezahlt', color: '#e74c3c' };
+    default: return { text: '❌ Nicht bezahlt', color: '#EF4438' };
   }
 }
 

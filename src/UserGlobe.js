@@ -33,7 +33,7 @@ class GlobeErrorBoundary extends React.Component{
   render(){
     if(this.state.hasError){
       return(
-        <div style={{color:'rgba(255,255,255,0.7)',fontFamily:'Rajdhani,sans-serif',fontSize:16,textAlign:'center',padding:24}}>
+        <div style={{color:'rgba(255,255,255,0.7)',fontFamily:'Barlow Condensed,sans-serif',fontSize:16,textAlign:'center',padding:24}}>
           Der Globus konnte auf diesem Gerät nicht geladen werden.<br/>
           <span style={{fontSize:13,color:'rgba(255,255,255,0.4)'}}>Tippe oben rechts auf ✕ zum Schließen.</span>
         </div>
@@ -158,7 +158,7 @@ function UserGlobe({darkMode,onClose,SUPA_URL,SUPA_KEY}){
       <div style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',right:16,zIndex:10}}>
         <button onClick={onClose} style={{width:38,height:38,borderRadius:19,background:'rgba(255,255,255,0.12)',border:'none',color:'#fff',fontSize:18,cursor:'pointer'}}>✕</button>
       </div>
-      <div style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',left:16,zIndex:10,color:'#fff',fontFamily:'Rajdhani,sans-serif'}}>
+      <div style={{position:'absolute',top:'calc(16px + env(safe-area-inset-top))',left:16,zIndex:10,color:'#fff',fontFamily:'Barlow Condensed,sans-serif'}}>
         <div style={{fontSize:13,letterSpacing:2,color:'rgba(255,255,255,0.6)'}}>FIGHTER WELTWEIT</div>
         <div style={{fontSize:22,fontWeight:700,color:'#f5a623'}}>{totalCount} FIGHTER</div>
         {(()=>{const located=points.reduce((s,p)=>s+p.count,0);return located<totalCount?(
@@ -167,7 +167,7 @@ function UserGlobe({darkMode,onClose,SUPA_URL,SUPA_KEY}){
       </div>
       <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center'}}>
         {loading?(
-          <div style={{color:'rgba(255,255,255,0.5)',fontFamily:'Rajdhani,sans-serif',fontSize:16}}>Lädt Globus...</div>
+          <div style={{color:'rgba(255,255,255,0.5)',fontFamily:'Barlow Condensed,sans-serif',fontSize:16}}>Lädt Globus...</div>
         ):(
           <GlobeErrorBoundary>
           <Suspense fallback={<div style={{color:'rgba(255,255,255,0.5)'}}>Lädt...</div>}>

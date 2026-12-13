@@ -18,13 +18,13 @@ function OnboardingTour({ onFinish, darkMode }) {
   return (
     <div style={{
       position: 'fixed', inset: 0, zIndex: 999,
-      background: darkMode ? '#0d0d0d' : '#1a1a1a',
+      background: darkMode ? '#09090B' : '#141416',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       padding: '32px 24px',
     }}>
       <div style={{ position: 'absolute', top: 20, right: 20 }}>
-        <button onClick={onFinish} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif' }}>
+        <button onClick={onFinish} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>
           Überspringen
         </button>
       </div>
@@ -40,11 +40,11 @@ function OnboardingTour({ onFinish, darkMode }) {
           <div key={i} style={{ width: i === step ? 20 : 6, height: 6, borderRadius: 3, background: i === step ? RED : 'rgba(255,255,255,0.25)', transition: 'all 0.2s ease' }} />
         ))}
       </div>
-      <button onClick={() => (isLast ? onFinish() : setStep((s) => s + 1))} style={{ width: '100%', maxWidth: 320, padding: '14px', borderRadius: 10, border: 'none', background: `linear-gradient(135deg,${RED},${LIGHT_RED})`, color: '#fff', fontFamily: 'Rajdhani,sans-serif', fontWeight: 700, fontSize: 17, letterSpacing: 2, cursor: 'pointer' }}>
+      <button onClick={() => (isLast ? onFinish() : setStep((s) => s + 1))} style={{ width: '100%', maxWidth: 320, padding: '14px', borderRadius: 10, border: 'none', background: `linear-gradient(135deg,${RED},${LIGHT_RED})`, color: '#fff', fontFamily: 'Barlow Condensed,sans-serif', fontWeight: 700, fontSize: 17, letterSpacing: 2, cursor: 'pointer' }}>
         {isLast ? "LOS GEHT'S 🥊" : 'WEITER'}
       </button>
       {step > 0 && (
-        <button onClick={() => setStep((s) => s - 1)} style={{ marginTop: 12, background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, cursor: 'pointer', fontFamily: 'DM Sans,sans-serif' }}>
+        <button onClick={() => setStep((s) => s - 1)} style={{ marginTop: 12, background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', fontSize: 13, cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>
           Zurück
         </button>
       )}

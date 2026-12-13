@@ -27,8 +27,8 @@ export const CURRENT_APP_VERSION = '1.23';
 // ── Darstellung ──
 // SW = Schwellwert in Pixeln, ab dem ein Wisch als Swipe zaehlt
 export const SW = 60;
-export const RED = '#c0392b';
-export const LIGHT_RED = '#e74c3c';
+export const RED = '#C83227';
+export const LIGHT_RED = '#EF4438';
 
 // Freunde-einladen-Rabatt: welche Marken-Rabattcodes (Equipment/
 // Supplements) in welcher Reihenfolge freigeschaltet werden, wird NICHT

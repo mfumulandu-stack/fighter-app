@@ -29,7 +29,7 @@ export function InviteLanding({ refId }) {
     try { navigator.clipboard && navigator.clipboard.writeText(code); setCopied(true); } catch (e) {}
     window.location.href = APP_STORE_URL;
   };
-  const wrap = { minHeight: '100vh', background: '#0d0d0d', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center', fontFamily: 'Rajdhani, sans-serif' };
+  const wrap = { minHeight: '100vh', background: '#09090B', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', textAlign: 'center', fontFamily: 'Barlow Condensed, sans-serif' };
   return (
     <div style={wrap}>
       <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 8, marginBottom: 6 }}>FIGHTER</div>
@@ -38,7 +38,7 @@ export function InviteLanding({ refId }) {
       </div>
       <div style={{ color: '#888', fontSize: 12, letterSpacing: 2, marginBottom: 6 }}>{L('EINLADUNGSCODE', 'INVITE CODE', 'CODE D\'INVITATION', 'CÓDIGO DE INVITACIÓN')}</div>
       <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 6, border: '1px dashed #555', borderRadius: 12, padding: '10px 22px', marginBottom: 28 }}>{code}</div>
-      <button onClick={go} style={{ background: '#c0392b', color: '#fff', border: 'none', borderRadius: 14, padding: '16px 34px', fontFamily: 'inherit', fontWeight: 700, fontSize: 20, letterSpacing: 1, cursor: 'pointer' }}>
+      <button onClick={go} style={{ background: '#C83227', color: '#fff', border: 'none', borderRadius: 14, padding: '16px 34px', fontFamily: 'inherit', fontWeight: 700, fontSize: 20, letterSpacing: 1, cursor: 'pointer' }}>
         {L('Im App Store laden', 'Get it on the App Store', 'Télécharger sur l\'App Store', 'Descargar en App Store')}
       </button>
       <div style={{ color: '#777', fontSize: 12, marginTop: 10, minHeight: 16 }}>
