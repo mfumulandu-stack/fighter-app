@@ -58,7 +58,7 @@ function SwipeableChatRow({ children, onDelete, darkMode, confirmText, radius, b
         }}
         style={{
           position: 'absolute', right: 0, top: 0, bottom: 0, width: DELETE_WIDTH,
-          background: 'linear-gradient(135deg,#EF4438,#C83227)', display: 'flex',
+          background: 'linear-gradient(135deg,#EF4438,#3A5F8F)', display: 'flex',
           alignItems: 'center', justifyContent: 'center', color: '#fff',
           fontSize: 22, cursor: 'pointer',
         }}
@@ -75,7 +75,7 @@ function SwipeableChatRow({ children, onDelete, darkMode, confirmText, radius, b
           transition: dragging.current ? 'none' : 'transform 0.2s ease',
           position: 'relative',
           width: '100%',
-          background: bg || (darkMode ? '#09090B' : '#f5f5f7'),
+          background: bg || (darkMode ? '#080F1B' : '#F5F6F8'),
         }}
       >
         {children}

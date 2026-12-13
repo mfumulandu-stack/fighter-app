@@ -11,22 +11,23 @@
 
 export const css=`
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f5f7;font-family:'Inter',sans-serif}
+body{background:#F5F6F8;font-family:'Inter',sans-serif}
 .rj{font-family:'Barlow Condensed',sans-serif!important;font-weight:700}
 .rjlogo{font-family:'Rajdhani',sans-serif!important;font-weight:700}
+.fwm{font-family:'Barlow Condensed',sans-serif!important;font-style:italic;font-weight:800;letter-spacing:2px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .fadeUp{animation:fadeUp 0.4s ease both}
 .spin{animation:spin 0.8s linear infinite}
 input,select,textarea{outline:none;font-family:'Inter',sans-serif}
-input::placeholder,textarea::placeholder{color:#A1A1AA}
-body.dark{background:#09090B!important;color:#fff}
-body.dark .dm-bg{background:#09090B!important}
-body.dark .dm-card{background:#141416!important;border-color:#2C2C30!important}
+input::placeholder,textarea::placeholder{color:#A9B7C9}
+body.dark{background:#080F1B!important;color:#fff}
+body.dark .dm-bg{background:#080F1B!important}
+body.dark .dm-card{background:#101E35!important;border-color:#22324A!important}
 body.dark .dm-text{color:#fff!important}
-body.dark .dm-sub{color:#A1A1AA!important}
-body.dark input,body.dark select,body.dark textarea{background:#111!important;color:#fff!important;border-color:#2C2C30!important}
+body.dark .dm-sub{color:#A9B7C9!important}
+body.dark input,body.dark select,body.dark textarea{background:#111!important;color:#fff!important;border-color:#22324A!important}
 body.dark input::placeholder{color:#555!important}
 ::-webkit-scrollbar{display:none}
 textarea{resize:none}

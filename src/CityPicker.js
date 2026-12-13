@@ -73,7 +73,7 @@ export default function CityPicker({ value, onType, onPick, L, placeholder, show
     );
   };
 
-  const btn = { padding: '9px 12px', borderRadius: 10, border: '1px solid #ddd', background: '#fff', color: '#141416', fontSize: 13, fontWeight: 600, cursor: 'pointer', textAlign: 'left' };
+  const btn = { padding: '9px 12px', borderRadius: 10, border: '1px solid #ddd', background: '#fff', color: '#101E35', fontSize: 13, fontWeight: 600, cursor: 'pointer', textAlign: 'left' };
 
   return (
     <div onFocus={() => setOpen(true)} onBlur={onBlurWrap} style={{ position: 'relative' }}>
@@ -84,8 +84,8 @@ export default function CityPicker({ value, onType, onPick, L, placeholder, show
           {matches.map((c, i) => (
             <button key={c.name + c.region + i} type='button' onMouseDown={(e) => e.preventDefault()} onClick={() => pick(c)}
               style={{ display: 'block', width: '100%', textAlign: 'left', padding: '10px 13px', background: 'none', border: 'none', borderBottom: '1px solid #f0f0f0', cursor: 'pointer' }}>
-              <span style={{ color: '#141416', fontSize: 14, fontWeight: 600 }}>{c.name}</span>
-              <span style={{ color: '#A1A1AA', fontSize: 12, marginLeft: 8 }}>{sub(c)}</span>
+              <span style={{ color: '#101E35', fontSize: 14, fontWeight: 600 }}>{c.name}</span>
+              <span style={{ color: '#A9B7C9', fontSize: 12, marginLeft: 8 }}>{sub(c)}</span>
             </button>
           ))}
           {!exact && (

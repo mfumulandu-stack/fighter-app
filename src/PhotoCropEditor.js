@@ -7,7 +7,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { CROP_ASPECT, MAX_ZOOM, cropRect, clampCenter, panCenter, subRect, outputSize } from './cropMath';
 
-const RED = '#C83227';
+const RED = '#3A5F8F';
 const CARD_ASPECT = 9 / 16; // so schmal ist die Swipe-Karte auf dem Handy etwa
 
 function drawPart(canvas, img, rect, w, h) {
@@ -118,7 +118,7 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
       <div style={{ color: '#fff', fontFamily: 'Barlow Condensed,sans-serif', fontSize: 18, fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>
         {L('BILDAUSSCHNITT', 'PHOTO CROP', 'CADRAGE DE LA PHOTO', 'ENCUADRE DE LA FOTO')}
       </div>
-      <div style={{ color: '#A1A1AA', fontSize: 12, marginBottom: 12, textAlign: 'center', maxWidth: 320, lineHeight: 1.45 }}>
+      <div style={{ color: '#A9B7C9', fontSize: 12, marginBottom: 12, textAlign: 'center', maxWidth: 320, lineHeight: 1.45 }}>
         {L('Ziehe das Bild, bis dein Gesicht in der Mitte sitzt. Zoomen mit zwei Fingern oder dem Regler.',
           'Drag the photo until your face sits in the middle. Zoom with two fingers or the slider.',
           'Fais glisser la photo jusqu’à ce que ton visage soit au centre. Zoom à deux doigts ou avec le curseur.',
@@ -149,18 +149,18 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, width: fw, marginTop: 12 }}>
-        <span style={{ color: '#A1A1AA', fontSize: 11, fontWeight: 700 }}>{L('Zoom', 'Zoom', 'Zoom', 'Zoom')}</span>
+        <span style={{ color: '#A9B7C9', fontSize: 11, fontWeight: 700 }}>{L('Zoom', 'Zoom', 'Zoom', 'Zoom')}</span>
         <input type='range' min={1} max={MAX_ZOOM} step={0.01} value={view.zoom} onChange={(e) => setZoom(parseFloat(e.target.value))}
           aria-label='Zoom' style={{ flex: 1, accentColor: RED }} />
       </div>
 
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 22, marginTop: 12 }}>
         <div style={{ textAlign: 'center' }}>
-          <canvas ref={cardRef} width={54} height={96} style={{ width: 54, height: 96, borderRadius: 6, background: '#1C1C20', border: '1px solid #444', display: 'block' }} />
+          <canvas ref={cardRef} width={54} height={96} style={{ width: 54, height: 96, borderRadius: 6, background: '#1B2C45', border: '1px solid #444', display: 'block' }} />
           <div style={{ color: '#888', fontSize: 10, marginTop: 4 }}>{L('Karte', 'Card', 'Carte', 'Tarjeta')}</div>
         </div>
         <div style={{ textAlign: 'center' }}>
-          <canvas ref={roundRef} width={72} height={72} style={{ width: 72, height: 72, borderRadius: '50%', background: '#1C1C20', border: '2px solid ' + RED, display: 'block' }} />
+          <canvas ref={roundRef} width={72} height={72} style={{ width: 72, height: 72, borderRadius: '50%', background: '#1B2C45', border: '2px solid ' + RED, display: 'block' }} />
           <div style={{ color: '#888', fontSize: 10, marginTop: 4 }}>{L('Rund', 'Round', 'Rond', 'Redondo')}</div>
         </div>
       </div>

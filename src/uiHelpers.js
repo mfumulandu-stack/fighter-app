@@ -13,7 +13,7 @@ function Lbl({children}){return <div style={{color:'#555',fontSize:11,fontWeight
 function Inp({placeholder,value,onChange,type='text',onKeyDown,autoComplete,name}){
   return(<input type={type} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} onKeyDown={onKeyDown}
     autoComplete={autoComplete} name={name||autoComplete}
-    style={{width:'100%',background:'#fff',border:'1px solid #e0e0e0',borderRadius:8,padding:'12px 13px',color:'#141416',fontSize:15,fontFamily:'Inter,sans-serif',transition:'border-color 0.2s'}}
+    style={{width:'100%',background:'#fff',border:'1px solid #e0e0e0',borderRadius:8,padding:'12px 13px',color:'#101E35',fontSize:15,fontFamily:'Inter,sans-serif',transition:'border-color 0.2s'}}
     onFocus={e=>e.target.style.borderColor=RED} onBlur={e=>e.target.style.borderColor='#e0e0e0'}/>);
 }
 function Tag({text,accent}){return <div style={{padding:'2px 7px',borderRadius:3,background:accent?accent+'12':'#f5f5f5',color:accent||'#888',fontSize:10,fontWeight:600,border:accent?'1px solid '+accent+'22':'none'}}>{text}</div>;}

@@ -39,9 +39,9 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
   // das EIGENE Profil zurueck, wodurch man sich selbst eine Push-
   // Benachrichtigung fuer die eigene, gerade gesendete Nachricht schickte.
   const other=match.profile_a_id===myProfileId?match.profile_b:match.profile_a;
-  const accent=other?.style==='Boxing'?'#C83227':other?.style==='MMA'?'#2980b9':other?.style==='Muay Thai'?'#d35400':'#22C55E';
+  const accent=other?.style==='Boxing'?'#3A5F8F':other?.style==='MMA'?'#2980b9':other?.style==='Muay Thai'?'#d35400':'#22C55E';
   // Safety: if other is completely null, show loading
-  if(!other)return(<div style={{position:'fixed',inset:0,background:'#f5f5f7',zIndex:200,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:12}}><div style={{fontSize:32}} className='spin'>⏳</div><div style={{color:'#A1A1AA',fontSize:13}}>{appLang==='FR'?'Chargement...':appLang==='EN'?'Loading...':'Laden...'}</div><button onClick={onClose} style={{marginTop:8,background:'#C83227',border:'none',borderRadius:8,padding:'10px 20px',color:'#fff',fontWeight:700,cursor:'pointer'}}>{t.back}</button></div>);
+  if(!other)return(<div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:200,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:12}}><div style={{fontSize:32}} className='spin'>⏳</div><div style={{color:'#A9B7C9',fontSize:13}}>{appLang==='FR'?'Chargement...':appLang==='EN'?'Loading...':'Laden...'}</div><button onClick={onClose} style={{marginTop:8,background:'#3A5F8F',border:'none',borderRadius:8,padding:'10px 20px',color:'#fff',fontWeight:700,cursor:'pointer'}}>{t.back}</button></div>);
 
   async function markAsRead(){
     try{
@@ -137,7 +137,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
       if(isAdmin&&typeof window!=='undefined'){
         const el=document.createElement('div');
         el.textContent='🔔 Push-Diagnose (Nachricht): '+JSON.stringify(d).slice(0,200);
-        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#141416;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
+        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#101E35;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
         document.body.appendChild(el);
         setTimeout(()=>el.remove(),6000);
       }
@@ -146,7 +146,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
       if(isAdmin&&typeof window!=='undefined'){
         const el=document.createElement('div');
         el.textContent='❌ Push-Fehler (Nachricht): '+err.message;
-        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#C83227;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
+        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#3A5F8F;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
         document.body.appendChild(el);
         setTimeout(()=>el.remove(),6000);
       }
@@ -223,11 +223,11 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
   const wins=other?.wins||0;const losses=other?.losses||0;const draws=other?.draws||0;const ko=other?.ko||0;
   const totalFights=wins+losses+draws;const winRate=totalFights>0?Math.round((wins/totalFights)*100):0;
   return(
-    <div style={{position:'fixed',inset:0,background:'#f5f5f7',zIndex:200,display:'flex',flexDirection:'column'}}>
+    <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:200,display:'flex',flexDirection:'column'}}>
 
       {/* PROFIL-PANEL — slide in von oben */}
       {showProfilePanel&&(
-        <div style={{position:'absolute',inset:0,zIndex:10,background:'#f5f5f7',overflowY:'auto',display:'flex',flexDirection:'column'}}>
+        <div style={{position:'absolute',inset:0,zIndex:10,background:'#F5F6F8',overflowY:'auto',display:'flex',flexDirection:'column'}}>
           {/* Hero-Bild */}
           <div style={{position:'relative',height:280,flexShrink:0,background:'#111'}}>
             {other?.avatar_url
@@ -273,7 +273,7 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
 
             {/* Kampfrekord */}
             <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:6,marginBottom:10}}>
-              {[['SIEGE',wins,'#22C55E'],['NIEDER',losses,RED],['UNENTSCH',draws,'#D4AF37'],['KOs',ko,RED]].map(([label,val,color])=>(
+              {[['SIEGE',wins,'#22C55E'],['NIEDER',losses,RED],['UNENTSCH',draws,'#D6A62A'],['KOs',ko,RED]].map(([label,val,color])=>(
                 <div key={label} style={{background:'#fff',borderRadius:11,padding:'11px 4px',textAlign:'center',border:'1px solid '+color+'33',boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
                   <div className='rj' style={{color:color,fontSize:26,lineHeight:1}}>{val}</div>
                   <div style={{color:'#bbb',fontSize:8,letterSpacing:1,marginTop:3}}>{label}</div>
@@ -327,8 +327,8 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
 
       {/* FIGHT REQUEST PANEL */}
       {showFightRequest&&(
-        <div style={{position:'absolute',inset:0,zIndex:11,background:'#f5f5f7',overflowY:'auto',display:'flex',flexDirection:'column'}}>
-          <div style={{background:'linear-gradient(135deg,#141416,#C83227)',padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',flexShrink:0,display:'flex',alignItems:'center',gap:10}}>
+        <div style={{position:'absolute',inset:0,zIndex:11,background:'#F5F6F8',overflowY:'auto',display:'flex',flexDirection:'column'}}>
+          <div style={{background:'linear-gradient(135deg,#101E35,#3A5F8F)',padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',flexShrink:0,display:'flex',alignItems:'center',gap:10}}>
             <button onClick={()=>setShowFightRequest(false)} style={{background:'rgba(255,255,255,0.15)',border:'none',color:'#fff',fontSize:18,cursor:'pointer',borderRadius:8,padding:'5px 12px',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
             <div className='rj' style={{color:'#fff',fontSize:20,letterSpacing:2,flex:1}}>{t.fightRequest}</div>
             <div style={{fontSize:22}}>⚔️</div>
@@ -336,28 +336,28 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
           <div style={{padding:'16px',maxWidth:480,margin:'0 auto',width:'100%',display:'flex',flexDirection:'column',gap:12}}>
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee',textAlign:'center'}}>
               <div style={{fontSize:40,marginBottom:6}}>{other?.emoji||''}</div>
-              <div className='rj' style={{color:'#141416',fontSize:18,letterSpacing:1}}>{other?.name}</div>
+              <div className='rj' style={{color:'#101E35',fontSize:18,letterSpacing:1}}>{other?.name}</div>
               <div style={{color:'#888',fontSize:12,marginTop:2}}>{other?.style} · {other?.weight_class||other?.weightClass||''}</div>
             </div>
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee'}}>
-              <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:10}}>{t.fightType}</div>
+              <div style={{color:'#A9B7C9',fontSize:10,letterSpacing:1,marginBottom:10}}>{t.fightType}</div>
               <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
                 {['Sparring','Amateur Wettkampf','Profi Wettkampf','Freundschaftskampf'].map(t=>(
-                  <button key={t} onClick={()=>setFightType(t)} style={{padding:'7px 12px',borderRadius:20,background:fightType===t?'#C83227':'#f5f5f5',border:'1px solid '+(fightType===t?'#C83227':'#ddd'),color:fightType===t?'#fff':'#71717A',fontSize:12,fontWeight:700,cursor:'pointer'}}>
+                  <button key={t} onClick={()=>setFightType(t)} style={{padding:'7px 12px',borderRadius:20,background:fightType===t?'#3A5F8F':'#f5f5f5',border:'1px solid '+(fightType===t?'#3A5F8F':'#ddd'),color:fightType===t?'#fff':'#89919D',fontSize:12,fontWeight:700,cursor:'pointer'}}>
                     {t}
                   </button>
                 ))}
               </div>
             </div>
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee'}}>
-              <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.date}</div>
+              <div style={{color:'#A9B7C9',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.date}</div>
               <input type='date' value={fightDate} onChange={e=>setFightDate(e.target.value)}
-                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#141416',fontFamily:'Inter,sans-serif'}}/>
+                style={{width:'100%',background:'#F5F6F8',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#101E35',fontFamily:'Inter,sans-serif'}}/>
             </div>
             <div style={{background:'#fff',borderRadius:12,padding:'14px',border:'1px solid #eee'}}>
-              <div style={{color:'#A1A1AA',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.placeGym}</div>
+              <div style={{color:'#A9B7C9',fontSize:10,letterSpacing:1,marginBottom:8}}>{t.placeGym}</div>
               <input type='text' value={fightLocation} onChange={e=>setFightLocation(e.target.value)} placeholder={t.placePlaceholder}
-                style={{width:'100%',background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#141416',fontFamily:'Inter,sans-serif'}}/>
+                style={{width:'100%',background:'#F5F6F8',border:'1px solid #e0e0e0',borderRadius:8,padding:'10px 12px',fontSize:14,color:'#101E35',fontFamily:'Inter,sans-serif'}}/>
             </div>
             {fightSent?(
               <div style={{background:'#f0faf0',border:'1px solid #27ae6044',borderRadius:12,padding:'16px',textAlign:'center'}}>
@@ -387,7 +387,7 @@ Bist du dabei?`;
                   setTimeout(()=>{setShowFightRequest(false);setFightSent(false);},2000);
                 }catch{}
               }} disabled={!fightDate||!fightLocation}
-                style={{width:'100%',padding:'14px',borderRadius:10,background:fightDate&&fightLocation?'linear-gradient(135deg,#C83227,#EF4438)':'#eee',border:'none',color:fightDate&&fightLocation?'#fff':'#A1A1AA',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:fightDate&&fightLocation?'pointer':'not-allowed'}}>
+                style={{width:'100%',padding:'14px',borderRadius:10,background:fightDate&&fightLocation?'linear-gradient(135deg,#3A5F8F,#EF4438)':'#eee',border:'none',color:fightDate&&fightLocation?'#fff':'#A9B7C9',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:fightDate&&fightLocation?'pointer':'not-allowed'}}>
                 ⚔️ FIGHT REQUEST SENDEN
               </button>
             )}
@@ -407,7 +407,7 @@ Bist du dabei?`;
           )}
         </div>
         <div style={{flex:1,minWidth:0}}>
-          <div className='rj' style={{color:'#141416',fontSize:18,letterSpacing:1,lineHeight:1}}>{other?.name}</div>
+          <div className='rj' style={{color:'#101E35',fontSize:18,letterSpacing:1,lineHeight:1}}>{other?.name}</div>
           <div style={{color:accent,fontSize:10,fontWeight:700,marginTop:2}}>
             {other?.last_seen&&(Date.now()-new Date(other.last_seen).getTime())<300000
               ?'Online'
@@ -437,8 +437,8 @@ Bist du dabei?`;
             const ort=lines.find(l=>l.startsWith('Ort:'))?.replace('Ort: ','');
             return(
               <div key={m.id} style={{display:'flex',justifyContent:'center',margin:'6px 0'}}>
-                <div style={{width:'90%',maxWidth:320,background:'#fff',borderRadius:14,border:'2px solid #c0392b33',boxShadow:'0 2px 12px rgba(200,50,39,0.1)',overflow:'hidden'}}>
-                  <div style={{background:'linear-gradient(135deg,#141416,#C83227)',padding:'10px 14px',display:'flex',alignItems:'center',gap:8}}>
+                <div style={{width:'90%',maxWidth:320,background:'#fff',borderRadius:14,border:'2px solid #c0392b33',boxShadow:'0 2px 12px rgba(58,95,143,0.1)',overflow:'hidden'}}>
+                  <div style={{background:'linear-gradient(135deg,#101E35,#3A5F8F)',padding:'10px 14px',display:'flex',alignItems:'center',gap:8}}>
                     <span style={{fontSize:20}}>⚔️</span>
                     <div className='rj' style={{color:'#fff',fontSize:16,letterSpacing:2,flex:1}}>FIGHT REQUEST</div>
                     <div style={{color:'rgba(255,255,255,0.6)',fontSize:10}}>{isMe?'Von dir':'Von '+other?.name?.split(' ')[0]}</div>
@@ -446,8 +446,8 @@ Bist du dabei?`;
                   <div style={{padding:'12px 14px'}}>
                     {[['🥊 Typ',typ],['📅 Datum',datum],['📍 Ort',ort]].map(([label,val])=>val&&(
                       <div key={label} style={{display:'flex',gap:8,marginBottom:6,alignItems:'center'}}>
-                        <div style={{color:'#A1A1AA',fontSize:11,width:60,flexShrink:0}}>{label}</div>
-                        <div style={{color:'#141416',fontSize:13,fontWeight:600}}>{val}</div>
+                        <div style={{color:'#A9B7C9',fontSize:11,width:60,flexShrink:0}}>{label}</div>
+                        <div style={{color:'#101E35',fontSize:13,fontWeight:600}}>{val}</div>
                       </div>
                     ))}
                     {!isMe&&(
@@ -494,7 +494,7 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
                         </button>
                       </div>
                     )}
-                    {isMe&&<div style={{color:'#A1A1AA',fontSize:11,textAlign:'center',marginTop:6}}>{t.waitingResponse}</div>}
+                    {isMe&&<div style={{color:'#A9B7C9',fontSize:11,textAlign:'center',marginTop:6}}>{t.waitingResponse}</div>}
                   </div>
                   <div style={{padding:'4px 14px 8px',textAlign:'right'}}>
                     <span style={{color:'#ccc',fontSize:9}}>{new Date(m.created_at).toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'})}</span>
@@ -534,7 +534,7 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
                     :<div style={{width:26,height:26,borderRadius:'50%',background:accent+'22',border:'1px solid '+accent+'44',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12}}>🥊</div>}
                 </div>
               )}
-              <div style={{maxWidth:'72%',padding:m.image_url?'6px':'9px 13px',borderRadius:isMe?'14px 14px 3px 14px':'14px 14px 14px 3px',background:isMe?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#fff',color:isMe?'#fff':'#141416',fontSize:14,boxShadow:'0 1px 4px rgba(0,0,0,0.08)',overflow:'hidden'}}>
+              <div style={{maxWidth:'72%',padding:m.image_url?'6px':'9px 13px',borderRadius:isMe?'14px 14px 3px 14px':'14px 14px 14px 3px',background:isMe?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#fff',color:isMe?'#fff':'#101E35',fontSize:14,boxShadow:'0 1px 4px rgba(0,0,0,0.08)',overflow:'hidden'}}>
                 {m.image_url&&(
                   <img loading="lazy" src={m.image_url} onClick={()=>setLightboxImg(m.image_url)} style={{width:'100%',maxWidth:220,borderRadius:10,display:'block',cursor:'zoom-in',marginBottom:m.content?6:0}} alt=''/>
                 )}
@@ -568,12 +568,12 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
         <div ref={endRef}/>
       </div>
       <div style={{padding:'6px 12px 0',background:'#fff',borderTop:'1px solid #eee'}}> 
-        <button onClick={()=>setShowFightRequest(true)} style={{width:'100%',padding:'7px',borderRadius:8,background:'linear-gradient(135deg,#141416,#C83227)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1.5,cursor:'pointer',marginBottom:6}}>
+        <button onClick={()=>setShowFightRequest(true)} style={{width:'100%',padding:'7px',borderRadius:8,background:'linear-gradient(135deg,#101E35,#3A5F8F)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13,letterSpacing:1.5,cursor:'pointer',marginBottom:6}}>
           ⚔️ FIGHT REQUEST SENDEN
         </button>
       </div>
       <div style={{padding:'6px 12px 10px',background:'#fff',display:'flex',gap:8,alignItems:'flex-end'}}>
-        <label style={{width:42,height:42,borderRadius:'50%',background:'#f5f5f7',border:'1px solid #e0e0e0',color:'#71717A',fontSize:18,cursor:sendingPhoto?'not-allowed':'pointer',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,opacity:sendingPhoto?0.5:1}}>
+        <label style={{width:42,height:42,borderRadius:'50%',background:'#F5F6F8',border:'1px solid #e0e0e0',color:'#89919D',fontSize:18,cursor:sendingPhoto?'not-allowed':'pointer',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,opacity:sendingPhoto?0.5:1}}>
           {sendingPhoto?'…':'📷'}
           <input type='file' accept='image/*' disabled={sendingPhoto} onChange={e=>{const f=e.target.files[0];if(f)sendPhoto(f);e.target.value='';}} style={{display:'none'}}/>
         </label>
@@ -587,9 +587,9 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
               }}
           onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}}}
           placeholder={t.message} rows={1}
-          style={{flex:1,background:'#f5f5f7',border:'1px solid #e0e0e0',borderRadius:20,padding:'10px 14px',fontSize:14,color:'#141416',maxHeight:80}}/>
+          style={{flex:1,background:'#F5F6F8',border:'1px solid #e0e0e0',borderRadius:20,padding:'10px 14px',fontSize:14,color:'#101E35',maxHeight:80}}/>
         <button onClick={send} disabled={!input.trim()}
-          style={{width:42,height:42,borderRadius:'50%',background:input.trim()?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#eee',border:'none',color:input.trim()?'#fff':'#A1A1AA',fontSize:17,cursor:input.trim()?'pointer':'not-allowed',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+          style={{width:42,height:42,borderRadius:'50%',background:input.trim()?`linear-gradient(135deg,${RED},${LIGHT_RED})`:'#eee',border:'none',color:input.trim()?'#fff':'#A9B7C9',fontSize:17,cursor:input.trim()?'pointer':'not-allowed',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
           ➤
         </button>
       </div>

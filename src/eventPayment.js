@@ -105,7 +105,7 @@ export function adminStatusLabel(status) {
   switch (status) {
     case 'paid': return { text: '✅ Bezahlt', color: '#22C55E' };
     case 'free': return { text: 'Kostenlos', color: '#888' };
-    case 'waiting_friend': return { text: '⏳ Wartet auf Freund', color: '#D4AF37' };
+    case 'waiting_friend': return { text: '⏳ Wartet auf Freund', color: '#D6A62A' };
     case 'discount_open': return { text: '🎟️ Rabatt frei – Zahlung offen', color: '#2980b9' };
     default: return { text: '❌ Nicht bezahlt', color: '#EF4438' };
   }
