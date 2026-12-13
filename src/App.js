@@ -2809,9 +2809,8 @@ function MainApp(){
         if((f.wins||0)+(f.losses||0)+(f.draws||0)>0)return true;
         return (f.isMe?(profile.record_verified||myProfile?.record_verified):f.record_verified)==='verified';
       })
-      // Alle Fighter stehen in der Rangliste. Verifizierte stehen aber immer
-      // vor nicht verifizierten (siehe Sortierung unten) - das verhindert,
-      // dass erfundene Bilanzen vor geprueften stehen.
+      // Alle Fighter stehen in der Rangliste, sortiert nach Punkten.
+      // Die Verifizierung entscheidet nur bei Punktgleichheit (src/rankOrder.js).
       // Fighter ohne Kaempfe stehen am Ende der Liste.
       .filter(f=>rankF==='All'||!f.style||(f.style&&(f.style===rankF||f.style.includes(rankF))))
       .sort((a,b)=>{
