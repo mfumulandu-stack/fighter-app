@@ -67,9 +67,10 @@ function UserGlobe({darkMode,onClose,SUPA_URL,SUPA_KEY}){
         const all=[];
         let from=0,total=0;
         while(true){
-          const res=await fetch(SUPA_URL+'/rest/v1/profiles?select=lat,lon,city&banned=eq.false',{
-            headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,Range:from+'-'+(from+999),Prefer:'count=exact'}
-          });
+          // Grob gerundete Punkte ueber globe_points (SQL 18a); fehlt die Funktion, wie bisher.
+          const gh={headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,Range:from+'-'+(from+999),Prefer:'count=exact'}};
+          let res=await fetch(SUPA_URL+'/rest/v1/rpc/globe_points?select=lat,lon,city',gh);
+          if(res.status===404)res=await fetch(SUPA_URL+'/rest/v1/profiles?select=lat,lon,city&banned=eq.false',gh);
           const data=await res.json();
           if(!Array.isArray(data))break;
           all.push(...data);

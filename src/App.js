@@ -27,6 +27,8 @@ import { shouldShowInviteLanding, InviteLanding } from './inviteLanding';
 import { participantStatus, isFullEvent, capacityCount, paidCount, revenueOf, userStatusTexts } from './eventPayment';
 import GymVerifyModal from './GymVerifyModal';
 import { LIST_FIELDS, CARD_FIELDS, mergeProfileDetail, isFresh } from './profileLoad';
+import { withCoarseLocations, loadMyLocation } from './locationPrivacy';
+/* LOCATION-PRIVACY */
 import { detectLangFromDevice, saveLangChoice, makeL, countryName } from './lang';
 import { progressLabel } from './progressLabels';
 import BrandDashboard from './BrandDashboard';
@@ -883,7 +885,7 @@ function MainApp(){
       // wir "Server/Netz-Fehler" von "Nutzer hat wirklich noch kein Profil"
       // unterscheiden — sonst landet ein bestehender Nutzer bei einem kurzen
       // Verbindungsproblem fälschlich im (hellen) Setup-Screen.
-      const res=await fetch(SUPA_URL+'/rest/v1/profiles?user_id=eq.'+s.userId+'&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,lat,lon,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+s.token}});
+      const res=await fetch(SUPA_URL+'/rest/v1/profiles?user_id=eq.'+s.userId+'&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+s.token}});
       if(!res.ok)throw new Error('HTTP '+res.status);
       const data=await res.json();
       if(!Array.isArray(data))throw new Error('Unerwartete Antwort');
@@ -896,6 +898,8 @@ function MainApp(){
           alert(L('Dein Account wurde gesperrt. Kontakt: support@fighterapp.de', 'Your account has been suspended. Contact: support@fighterapp.de', 'Ton compte a été suspendu. Contact : support@fighterapp.de', 'Tu cuenta ha sido suspendida. Contacto: support@fighterapp.de'));
           return;
         }
+        // Eigener genauer Standort kommt separat (Spalten lat/lon sind fuer Listen gesperrt)
+        try{const ml=await loadMyLocation(s.token,s.userId);if(ml){p.lat=ml.lat;p.lon=ml.lon;if(ml.location_source)p.location_source=ml.location_source;}}catch{}
         setMyProfile(p);
         try{registerPush(s.userId,s.token);}catch(e){}
         setProfile({name:p.name||'',age:p.age||'',city:p.city||'',gym:p.gym||'',height:p.height||'',weight:p.weight||'',weightClass:p.weight_class||'',style:p.style||'',bio:p.bio||'',isPro:p.is_pro===true,country:p.country||'DE',gender:p.gender||'male',socialUrl:p.social_url||''});
@@ -1152,6 +1156,7 @@ function MainApp(){
       });
       const data=await resp.json();
       if(Array.isArray(data)){
+        await withCoarseLocations(data,token);
         setAllProfiles(data);
         allProfilesAtRef.current=Date.now();
       }else{
@@ -1161,7 +1166,7 @@ function MainApp(){
             headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
           });
           const d2=await r2.json();
-          if(Array.isArray(d2)){setAllProfiles(d2);allProfilesAtRef.current=Date.now();}
+          if(Array.isArray(d2)){await withCoarseLocations(d2,token);setAllProfiles(d2);allProfilesAtRef.current=Date.now();}
         }catch{}
       }
     }catch(e){console.warn('loadAllProfiles Fehler:',e);}
@@ -1177,8 +1182,9 @@ function MainApp(){
       const iAlreadyLiked=new Set(Array.isArray(mySwipes)?mySwipes.filter(x=>x.direction==='like').map(x=>x.target_id):[]);
       // Profile dazu laden
       const ids=likes.map(l=>l.swiper_id);
-      const profiles=await dbSelect('profiles','id=in.('+ids.join(',')+')'+'&banned=neq.true&is_brand=neq.true&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,lat,lon,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
+      const profiles=await dbSelect('profiles','id=in.('+ids.join(',')+')'+'&banned=neq.true&is_brand=neq.true&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
       if(!Array.isArray(profiles))return;
+      await withCoarseLocations(profiles,s.token);
       // Bereits gematchte UND bereits von mir gelikte rausfiltern
       const matchedIds=new Set(dbMatches.map(m=>m.profile_a_id===myP.id?m.profile_b_id:m.profile_a_id));
       // Alle meine Swipes (egal ob like oder pass) — wer bereits von mir gesehen wurde, raus
@@ -1217,6 +1223,7 @@ function MainApp(){
         }catch{}
       }
       if(!Array.isArray(all))return;
+      await withCoarseLocations(all,s.token);
       // Alle Swipes aus DB laden
       const swiped=await dbSelect('swipes','swiper_id=eq.'+myP.id,s.token);
       const swipedIds=new Set(Array.isArray(swiped)?swiped.map(x=>x.target_id):[]);
@@ -1301,7 +1308,7 @@ function MainApp(){
   async function loadFightHistory(s){
     try{
       // history_public Status aus Profil laden
-      const profileData=await dbSelect('profiles','id=eq.'+s.userId+'&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,lat,lon,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
+      const profileData=await dbSelect('profiles','id=eq.'+s.userId+'&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
       if(Array.isArray(profileData)&&profileData[0]){
         const hp=profileData[0].history_public===true;
         setHistoryPublic(hp);
@@ -2863,9 +2870,13 @@ function MainApp(){
     if(!viewProfile||!session||typeof viewProfile.id!=='string')return;
     const pid=viewProfile.id;
     let cancelled=false;
-    fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+pid+'&select=*',{
-      headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}
-    }).then(r=>r.ok?r.json():null).then(d=>{
+    // Feste Feldliste statt select=* (keine Standorte, keine Push-Tokens fremder Profile).
+    // Fehlt eine Spalte, faellt die Abfrage auf die bisherige zurueck.
+    const DETAIL='id,user_id,name,age,city,gym,style,avatar_url,weight,weight_class,is_pro,country,gender,belt,wins,losses,draws,ko,last_seen,height,bio,gallery,videos,social_url,history_public,is_coach,coach_bio,coach_avatar_url,img_pos_x,img_pos_y,record_verified,gym_verified';
+    const H={headers:{apikey:SUPA_KEY,Authorization:'Bearer '+session.token}};
+    fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+pid+'&select='+DETAIL,H)
+    .then(r=>r.ok?r:fetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+pid+'&select=*',H))
+    .then(r=>r.ok?r.json():null).then(d=>{
       if(cancelled||!Array.isArray(d)||!d[0])return;
       setViewProfile(v=>mergeProfileDetail(v,d[0],pid));
     }).catch(()=>{});
