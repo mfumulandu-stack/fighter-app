@@ -433,26 +433,42 @@ function MainApp(){
     ...Object.entries(GYMS).flatMap(([ct,gs])=>gs.map(g=>({...g,ct}))),
     ...dbGyms.map(g=>({...g,ct:g.city||g.ct||'',styles:g.styles||(g.style?[g.style]:[])})),
   ],[dbGyms]);
+  /* THEME-PREF */
+  // Design-Einstellung: 'system' (Standard, folgt dem Handy), 'dark' oder 'light'.
+  // Die alte Kennung fighter_dark_manual wird bewusst nicht mehr gelesen: Sie hat
+  // die App nach einmaligem Umschalten dauerhaft vom System abgekoppelt.
+  const sysDark=()=>{try{return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}catch{return false}};
+  const [themePref,setThemePref]=useState(()=>{try{const v=localStorage.getItem('fighter_theme');return v==='dark'||v==='light'?v:'system';}catch{return 'system'}});
   const [darkMode,setDarkMode]=useState(()=>{
     try{
-      const saved=localStorage.getItem('fighter_dark');
-      const manual=localStorage.getItem('fighter_dark_manual')==='true';
-      if(manual&&saved!==null)return saved==='true';
-      return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-    }catch{return false}
+      const v=localStorage.getItem('fighter_theme');
+      if(v==='dark')return true;
+      if(v==='light')return false;
+    }catch{}
+    return sysDark();
   });
   useEffect(()=>{
-    if(!window.matchMedia)return;
-    const mq=window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange=(e)=>{
-      try{
-        if(localStorage.getItem('fighter_dark_manual')==='true')return;
-        setDarkMode(e.matches);
-      }catch{}
+    if(themePref!=='system')return;
+    setDarkMode(sysDark());
+    const sync=()=>setDarkMode(sysDark());
+    const onVis=()=>{if(document.visibilityState==='visible')sync();};
+    let mq=null;
+    try{mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;}catch{}
+    if(mq){mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync);}
+    document.addEventListener('visibilitychange',onVis);
+    window.addEventListener('focus',sync);
+    return ()=>{
+      if(mq){mq.removeEventListener?mq.removeEventListener('change',sync):mq.removeListener(sync);}
+      document.removeEventListener('visibilitychange',onVis);
+      window.removeEventListener('focus',sync);
     };
-    mq.addEventListener?mq.addEventListener('change',onChange):mq.addListener(onChange);
-    return ()=>{mq.removeEventListener?mq.removeEventListener('change',onChange):mq.removeListener(onChange);};
-  },[]);
+  },[themePref]);
+  function chooseTheme(p){
+    try{localStorage.setItem('fighter_theme',p);localStorage.removeItem('fighter_dark_manual');}catch{}
+    setThemePref(p);
+    setDarkMode(p==='dark'?true:p==='light'?false:sysDark());
+  }
+  function cycleTheme(){chooseTheme(themePref==='system'?'dark':themePref==='dark'?'light':'system');}
   useEffect(()=>{
     document.body.classList.toggle('dark',darkMode);
     try{localStorage.setItem('fighter_dark',String(darkMode));}catch{}
@@ -3597,7 +3613,7 @@ function MainApp(){
       {showMenu&&(
         <div style={{position:'fixed',inset:0,zIndex:800,display:'flex'}}>
           <div onClick={()=>setShowMenu(false)} style={{flex:1,background:'rgba(0,0,0,0.45)'}}/>
-          <div style={{width:255,background:darkMode?'#141414':'#fafafa',height:'100%',display:'flex',flexDirection:'column',boxShadow:'-8px 0 32px rgba(0,0,0,0.18)',animation:'slideInRight 0.22s ease'}}>
+          <div style={{width:255,background:darkMode?'#111C2A':'#FFFFFF',height:'100%',display:'flex',flexDirection:'column',boxShadow:'-8px 0 32px rgba(0,0,0,0.18)',animation:'slideInRight 0.22s ease'}}>
             <style>{`@keyframes slideInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}`}</style>
 
             {/* Profil Header */}
@@ -3653,16 +3669,14 @@ function MainApp(){
               </div>
 
               {/* DARK MODE */}
-              <div onClick={()=>{try{localStorage.setItem('fighter_dark_manual','true');}catch{}setDarkMode(d=>!d);}} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px'}}
+              <div onClick={cycleTheme} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px',minHeight:44}}
                 onMouseEnter={e=>e.currentTarget.style.background=darkMode?'#182637':'#E8EDF2'}
                 onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                 <div style={{display:'flex',alignItems:'center',gap:12}}>
                   <div style={{fontSize:17,width:24,textAlign:'center',opacity:0.85}}></div>
-                  <div style={{color:darkMode?'#D5DCE5':'#182637',fontSize:13,fontWeight:600}}>{L('Dark Mode', 'Dark mode', 'Mode sombre', 'Modo oscuro')}</div>
+                  <div style={{color:darkMode?'#D5DCE5':'#182637',fontSize:13,fontWeight:600}}>{L('Design','Appearance','Apparence','Apariencia')}</div>
                 </div>
-                <div style={{width:34,height:19,borderRadius:10,background:darkMode?RED:'#ccc',position:'relative',flexShrink:0}}>
-                  <div style={{position:'absolute',top:2.5,left:darkMode?17:2.5,width:14,height:14,borderRadius:'50%',background:'#fff',transition:'left 0.2s',boxShadow:'0 1px 3px rgba(0,0,0,0.2)'}}/>
-                </div>
+                <div style={{color:darkMode?'#89919D':'#647184',fontSize:12,fontWeight:600,flexShrink:0}}>{themePref==='system'?L('Automatisch','Automatic','Automatique','Automático'):themePref==='dark'?L('Dunkel','Dark','Sombre','Oscuro'):L('Hell','Light','Clair','Claro')}</div>
               </div>
 
               {isAdmin&&(
@@ -3961,19 +3975,19 @@ function MainApp(){
 
       {/* HEADER */}
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'calc(10px + env(safe-area-inset-top)) 16px 8px',flexShrink:0,borderBottom:'1px solid '+(darkMode?'#182637':'#D5DCE5'),background:darkMode?'rgba(11,20,32,0.96)':'rgba(255,255,255,0.94)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',position:'relative',zIndex:5}}>
-        <button aria-label={L('Menü','Menu','Menu','Menú')} onClick={()=>setShowMenu(true)} style={{background:'none',border:'none',cursor:'pointer',width:44,height:44,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:5,borderRadius:8,marginLeft:-8}}>
-          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
-          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
-          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
-        </button>
         <div className='fwm' style={{fontSize:30,color:darkMode?'#F5F6F8':'#101E35',letterSpacing:3,position:'absolute',left:'50%',transform:'translateX(-50%)'}}>FIGHTER</div>
         {whoLikedMe.length>0?(
           <button aria-label={whoLikedMe.length+' '+t.interestBanner} onClick={()=>{setWhoLikedTab(true);setNewLikesCount(0);const now=new Date().toISOString();setLikesBannerSeen(now);try{localStorage.setItem('fighter_likes_check',now);setLastLikesCheck(now);localStorage.setItem('fighter_banner_seen',now);}catch{}}}
-            style={{background:'none',border:'none',cursor:'pointer',width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',position:'relative',marginRight:-8,color:darkMode?'#F5F6F8':'#101E35'}}>
+            style={{background:'none',border:'none',cursor:'pointer',width:44,height:44,display:'flex',alignItems:'center',justifyContent:'center',position:'relative',marginLeft:-8,color:darkMode?'#F5F6F8':'#101E35'}}>
             <Icon name='heart' size={22}/>
             <span style={{position:'absolute',top:6,right:4,minWidth:16,height:16,borderRadius:8,background:'#D4AF37',color:'#0B1420',fontSize:10,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',padding:'0 4px'}}>{whoLikedMe.length>9?'9+':whoLikedMe.length}</span>
           </button>
         ):<div style={{width:44,height:44}}/>}
+        <button aria-label={L('Menü','Menu','Menu','Menú')} onClick={()=>setShowMenu(true)} style={{background:'none',border:'none',cursor:'pointer',width:44,height:44,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:5,borderRadius:8,marginRight:-8}}>
+          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
+          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
+          <div style={{width:20,height:2,background:darkMode?'#fff':'#101E35',borderRadius:2}}/>
+        </button>
       </div>
 
       {updateAvailable&&(
@@ -4608,16 +4622,6 @@ function MainApp(){
                 </div>
               ))}
             </div>
-            {/* PROFIL-MENUE */}
-            <div style={{background:darkMode?'#111C2A':'#fff',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),borderRadius:20,overflow:'hidden',marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
-              {[['record','swords',L('Fight Record','Fight record','Palmarès','Récord de combate')],['stats','chart',L('Statistiken & Entwicklung','Stats & progress','Statistiques & progression','Estadísticas y progreso')],['rewards','gift',L('Rewards & Partner','Rewards & partners','Récompenses & partenaires','Recompensas y socios')],['settings','settings',L('Einstellungen','Settings','Paramètres','Ajustes')]].map(([k,ic,lbl],n)=>(
-                <button key={k} onClick={()=>{tapLight();setProfPage(k);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'15px 16px',background:'transparent',border:'none',borderTop:n?'1px solid '+(darkMode?'#29394B':'#D5DCE5'):'none',cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}>
-                  <LineIcon name={ic} size={19} color={darkMode?'#ddd':'#29394B'}/>
-                  <span style={{flex:1,fontSize:14,fontWeight:600}}>{lbl}</span>
-                  <LineIcon name='chevron' size={18} color={darkMode?'#89919D':'#bbb'}/>
-                </button>
-              ))}
-            </div>
             {/* GALERIE */}
             <div style={{marginBottom:9}}>
               <div style={{color:darkMode?'#647184':'#89919D',fontSize:10,letterSpacing:1,marginBottom:6,fontWeight:600}}>FOTOS ({myGallery.length}/3)</div>
@@ -4643,6 +4647,16 @@ function MainApp(){
               </div>
             </div>
 
+            {/* PROFIL-MENUE */}
+            <div style={{background:darkMode?'#111C2A':'#fff',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),borderRadius:20,overflow:'hidden',marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
+              {[['record','swords',L('Fight Record','Fight record','Palmarès','Récord de combate')],['stats','chart',L('Statistiken & Entwicklung','Stats & progress','Statistiques & progression','Estadísticas y progreso')],['rewards','gift',L('Rewards & Partner','Rewards & partners','Récompenses & partenaires','Recompensas y socios')],['settings','settings',L('Einstellungen','Settings','Paramètres','Ajustes')]].map(([k,ic,lbl],n)=>(
+                <button key={k} onClick={()=>{tapLight();setProfPage(k);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'15px 16px',background:'transparent',border:'none',borderTop:n?'1px solid '+(darkMode?'#29394B':'#D5DCE5'):'none',cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}>
+                  <LineIcon name={ic} size={19} color={darkMode?'#ddd':'#29394B'}/>
+                  <span style={{flex:1,fontSize:14,fontWeight:600}}>{lbl}</span>
+                  <LineIcon name='chevron' size={18} color={darkMode?'#89919D':'#bbb'}/>
+                </button>
+              ))}
+            </div>
             {profPage==='record'&&createPortal(
               <div style={{position:'fixed',inset:0,zIndex:45,background:darkMode?'#0B1420':'#F3F5F7',overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))'}}>
                 <div style={{maxWidth:420,margin:'0 auto'}}>
@@ -4877,7 +4891,7 @@ function MainApp(){
             <button onClick={()=>setShowDatenschutz(true)} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}><LineIcon name='shield' size={19} color={darkMode?'#ddd':'#29394B'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Datenschutz','Privacy','Confidentialité','Privacidad')}</span><LineIcon name='chevron' size={17} color={darkMode?'#89919D':'#bbb'}/></button>
             <button onClick={()=>setSettOpen(o=>o==='lang'?null:'lang')} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}><LineIcon name='globe' size={19} color={darkMode?'#ddd':'#29394B'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Sprache','Language','Langue','Idioma')}</span><span style={{color:darkMode?'#647184':'#89919D',fontSize:13,marginRight:2}}>{({DE:'Deutsch',EN:'English',FR:'Français',ES:'Español'})[appLang]||appLang}</span><LineIcon name='chevron' size={17} color={darkMode?'#89919D':'#bbb'}/></button>
             {settOpen==='lang'&&(<div style={{display:'flex',gap:6,padding:'0 16px 12px 47px',flexWrap:'wrap'}}>{[['DE','Deutsch'],['EN','English'],['FR','Français'],['ES','Español']].map(([lg,nm])=>(<button key={lg} onClick={()=>{setAppLang(lg);saveLangChoice(lg);}} style={{padding:'6px 12px',borderRadius:20,border:'1px solid '+(appLang===lg?RED:(darkMode?'#29394B':'#ddd')),background:appLang===lg?RED:'transparent',color:appLang===lg?'#fff':(darkMode?'#ccc':'#647184'),fontSize:12,fontWeight:600,cursor:'pointer'}}>{nm}</button>))}</div>)}
-            <button onClick={()=>{try{localStorage.setItem('fighter_dark_manual','true');}catch{}setDarkMode(d=>!d);}} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}><LineIcon name='moon' size={19} color={darkMode?'#ddd':'#29394B'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Design','Appearance','Apparence','Apariencia')}</span><span style={{color:darkMode?'#647184':'#89919D',fontSize:13,marginRight:2}}>{darkMode?L('Dunkel','Dark','Sombre','Oscuro'):L('Hell','Light','Clair','Claro')}</span><LineIcon name='chevron' size={17} color={darkMode?'#89919D':'#bbb'}/></button>
+            <button onClick={cycleTheme} style={{width:'100%',display:'flex',alignItems:'center',gap:12,padding:'14px 16px',background:'transparent',border:'none',borderTop:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),cursor:'pointer',textAlign:'left',color:darkMode?'#fff':'#101E35'}}><LineIcon name='moon' size={19} color={darkMode?'#ddd':'#29394B'}/><span style={{flex:1,fontSize:14,fontWeight:500}}>{L('Design','Appearance','Apparence','Apariencia')}</span><span style={{color:darkMode?'#89919D':'#647184',fontSize:13,marginRight:2}}>{themePref==='system'?L('Automatisch','Automatic','Automatique','Automático'):themePref==='dark'?L('Dunkel','Dark','Sombre','Oscuro'):L('Hell','Light','Clair','Claro')}</span><LineIcon name='chevron' size={17} color={darkMode?'#89919D':'#bbb'}/></button>
             </div>
             <div style={{color:darkMode?'#647184':'#89919D',fontSize:11,letterSpacing:1,fontWeight:600,margin:'4px 4px 6px'}}>{L('STANDORT','LOCATION','LOCALISATION','UBICACIÓN')}</div>
             {/* STANDORT */}
