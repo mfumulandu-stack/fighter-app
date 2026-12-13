@@ -3083,12 +3083,12 @@ function MainApp(){
   // PASSWORT-RESET-BILDSCHIRM: hat Vorrang vor allem anderen, sobald ein
   // gueltiger Reset-Link angeklickt wurde
   if(recoveryToken)return(
-    <div style={{minHeight:'100vh',background:'#0B1420',display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
-      <div style={{background:'#fff',borderRadius:20,padding:'28px 22px',width:'100%',maxWidth:360,boxShadow:'0 8px 40px rgba(0,0,0,0.3)'}}>
+    <div style={{minHeight:'100vh',background:'var(--fx-bg)',display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
+      <div style={{background:'var(--fx-surface)',borderRadius:20,padding:'28px 22px',width:'100%',maxWidth:360,boxShadow:'0 8px 40px rgba(0,0,0,0.3)'}}>
         {recoveryDone?(
           <>
-            <div className='rj' style={{color:'#101E35',fontSize:20,letterSpacing:2,marginBottom:10}}>{L('PASSWORT GEÄNDERT', 'PASSWORD CHANGED', 'MOT DE PASSE MODIFIÉ', 'CONTRASEÑA CAMBIADA')}</div>
-            <div style={{color:'#89919D',fontSize:14,marginBottom:18,lineHeight:1.5}}>{L('Dein neues Passwort wurde gespeichert. Du kannst dich jetzt damit einloggen.', 'Your new password has been saved. You can now log in with it.', 'Ton nouveau mot de passe a été enregistré. Tu peux maintenant te connecter avec.', 'Tu nueva contraseña se ha guardado. Ya puedes iniciar sesión con ella.')}</div>
+            <div className='rj' style={{color:'var(--fx-text)',fontSize:20,letterSpacing:2,marginBottom:10}}>{L('PASSWORT GEÄNDERT', 'PASSWORD CHANGED', 'MOT DE PASSE MODIFIÉ', 'CONTRASEÑA CAMBIADA')}</div>
+            <div style={{color:'var(--fx-muted)',fontSize:14,marginBottom:18,lineHeight:1.5}}>{L('Dein neues Passwort wurde gespeichert. Du kannst dich jetzt damit einloggen.', 'Your new password has been saved. You can now log in with it.', 'Ton nouveau mot de passe a été enregistré. Tu peux maintenant te connecter avec.', 'Tu nueva contraseña se ha guardado. Ya puedes iniciar sesión con ella.')}</div>
             <button onClick={()=>{setRecoveryToken(null);window.location.reload();}}
               style={{width:'100%',padding:'12px',borderRadius:8,background:`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
               {L('ZUM LOGIN', 'TO LOGIN', 'VERS LA CONNEXION', 'IR AL INICIO DE SESIÓN')}
@@ -3096,12 +3096,12 @@ function MainApp(){
           </>
         ):(
           <>
-            <div className='rj' style={{color:'#101E35',fontSize:20,letterSpacing:2,marginBottom:6}}>{L('NEUES PASSWORT', 'NEW PASSWORD', 'NOUVEAU MOT DE PASSE', 'NUEVA CONTRASEÑA')}</div>
-            <div style={{color:'#647184',fontSize:12,marginBottom:16}}>{L('Bitte gib dein neues Passwort ein.', 'Please enter your new password.', 'Saisis ton nouveau mot de passe.', 'Introduce tu nueva contraseña.')}</div>
+            <div className='rj' style={{color:'var(--fx-text)',fontSize:20,letterSpacing:2,marginBottom:6}}>{L('NEUES PASSWORT', 'NEW PASSWORD', 'NOUVEAU MOT DE PASSE', 'NUEVA CONTRASEÑA')}</div>
+            <div style={{color:'var(--fx-muted)',fontSize:12,marginBottom:16}}>{L('Bitte gib dein neues Passwort ein.', 'Please enter your new password.', 'Saisis ton nouveau mot de passe.', 'Introduce tu nueva contraseña.')}</div>
             <input type='password' placeholder={L('Neues Passwort', 'New password', 'Nouveau mot de passe', 'Nueva contraseña')} value={recoveryNewPw} onChange={e=>setRecoveryNewPw(e.target.value)}
-              style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid #D5DCE5',fontSize:15,boxSizing:'border-box',marginBottom:10}}/>
+              style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid var(--fx-border)',fontSize:15,boxSizing:'border-box',marginBottom:10}}/>
             <input type='password' placeholder={L('Passwort wiederholen', 'Repeat password', 'Répète le mot de passe', 'Repite la contraseña')} value={recoveryNewPw2} onChange={e=>setRecoveryNewPw2(e.target.value)}
-              style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid #D5DCE5',fontSize:15,boxSizing:'border-box'}}/>
+              style={{width:'100%',padding:'12px',borderRadius:8,border:'1px solid var(--fx-border)',fontSize:15,boxSizing:'border-box'}}/>
             {recoveryErr&&<div style={{color:RED,fontSize:12,marginTop:8,textAlign:'center'}}>{recoveryErr}</div>}
             <button onClick={submitNewPassword} disabled={recoverySaving}
               style={{width:'100%',marginTop:14,padding:'12px',borderRadius:8,background:`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:'pointer'}}>
@@ -3149,7 +3149,7 @@ function MainApp(){
       <div className='slide-content' key={onboardSlide} style={{textAlign:'center',maxWidth:340}}>
         <div style={{marginBottom:44}}><div className='fwm' style={{fontSize:64,color:'#F5F6F8',lineHeight:1}}>FIGHTER</div><div style={{color:'rgba(245,246,248,0.75)',fontSize:12,letterSpacing:5,marginTop:6,fontFamily:'Inter,sans-serif'}}>COMBAT &amp; SPARRING</div></div>
         <div style={{fontSize:26,color:'#fff',fontWeight:700,lineHeight:1.2,marginBottom:12,whiteSpace:'pre-line',fontFamily:'Inter,sans-serif'}}>{onboardSlides[onboardSlide].title}</div>
-        <div style={{color:'rgba(255,255,255,0.65)',fontSize:15,lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>{onboardSlides[onboardSlide].sub}</div>
+        <div style={{color:'rgba(245,246,248,0.72)',fontSize:15,lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>{onboardSlides[onboardSlide].sub}</div>
       </div>
       <div style={{width:'100%',maxWidth:340}}>
         <div style={{display:'flex',justifyContent:'center',gap:8,marginBottom:28}}>
@@ -3158,10 +3158,10 @@ function MainApp(){
         <button onClick={()=>{
           if(onboardSlide<onboardSlides.length-1){setOnboardSlide(s=>s+1);}
           else{try{localStorage.setItem('fighter_onboarding_done','1');}catch{}setShowOnboarding(false);}
-        }} style={{width:'100%',padding:'15px',borderRadius:12,background:onboardSlides[onboardSlide].accent,border:'none',color:'#101E35',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:16,letterSpacing:0,cursor:'pointer',boxShadow:'0 4px 20px '+onboardSlides[onboardSlide].accent+'55'}}>
+        }} style={{width:'100%',padding:'15px',borderRadius:12,background:onboardSlides[onboardSlide].accent,border:'none',color:'#101E35',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:16,letterSpacing:0,cursor:'pointer',minHeight:52,boxShadow:'none'}}>
           {onboardSlide<onboardSlides.length-1?t.continueBtn:t.startNow}
         </button>
-        {onboardSlide===0&&<button onClick={()=>{try{localStorage.setItem('fighter_onboarding_done','1');}catch{}setShowOnboarding(false);}} style={{width:'100%',marginTop:10,padding:'10px',background:'none',border:'none',color:'rgba(255,255,255,0.3)',fontSize:12,cursor:'pointer'}}>{t.skip}</button>}
+        {onboardSlide===0&&<button onClick={()=>{try{localStorage.setItem('fighter_onboarding_done','1');}catch{}setShowOnboarding(false);}} style={{width:'100%',marginTop:10,padding:'10px',minHeight:44,background:'none',border:'none',color:'rgba(245,246,248,0.62)',fontSize:13,cursor:'pointer'}}>{t.skip}</button>}
       </div>
     </div>
   );
@@ -3171,14 +3171,14 @@ function MainApp(){
   // Chat) - nur echte Matches/Swipes werden fuer sie nie gespeichert (siehe
   // doSwipe). Keine eigene eingeschraenkte Ansicht mehr noetig.
   if(profile.isBrand&&!myProfile)return(
-    <div style={{height:'100dvh',overflowY:'auto',background:'#F5F6F8',display:'flex',flexDirection:'column',alignItems:'center',padding:'calc(40px + env(safe-area-inset-top)) 20px 40px'}}>
-      <div className='fwm' style={{fontSize:48,color:'#101E35',letterSpacing:5}}>FIGHTER</div>
-      <div style={{color:'#345C85',fontSize:11,letterSpacing:3,marginTop:5,fontWeight:700,marginBottom:30}}>{L('MARKEN-PARTNER', 'BRAND PARTNER', 'PARTENAIRE DE MARQUE', 'SOCIO DE MARCA')}</div>
+    <div style={{height:'100dvh',overflowY:'auto',background:'var(--fx-bg)',display:'flex',flexDirection:'column',alignItems:'center',padding:'calc(40px + env(safe-area-inset-top)) 20px 40px'}}>
+      <div className='fwm' style={{fontSize:48,color:'var(--fx-text)',letterSpacing:5}}>FIGHTER</div>
+      <div style={{color:'var(--fx-muted)',fontSize:11,letterSpacing:3,marginTop:8,fontWeight:700,marginBottom:30}}>{L('MARKEN-PARTNER', 'BRAND PARTNER', 'PARTENAIRE DE MARQUE', 'SOCIO DE MARCA')}</div>
       <div style={{width:'100%',maxWidth:340}}>
         <Lbl>{L('Firmenname *', 'Company name *', 'Nom de l\'entreprise *', 'Nombre de la empresa *')}</Lbl>
         <Inp placeholder={L('z.B. Winnas Nutrition', 'e.g. Winnas Nutrition', 'ex. Winnas Nutrition', 'p. ej. Winnas Nutrition')} value={profile.companyName||''} onChange={v=>setProfile(p=>({...p,companyName:v}))}/>
         <button onClick={saveProfile} disabled={!profile.companyName||saving}
-          style={{width:'100%',marginTop:14,padding:'13px',borderRadius:8,background:profile.companyName?'linear-gradient(135deg,#253B59,#345C85)':'#ddd',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
+          style={{width:'100%',marginTop:14,padding:'13px',borderRadius:8,background:profile.companyName?'linear-gradient(135deg,#253B59,#345C85)':'var(--fx-border)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
           {saving?'...':L('ALS MARKE FORTFAHREN', 'CONTINUE AS BRAND', 'CONTINUER EN TANT QUE MARQUE', 'CONTINUAR COMO MARCA')}
         </button>
       </div>
@@ -3187,7 +3187,7 @@ function MainApp(){
   if(activeChat&&myProfile&&!viewProfile)return(<><style>{css}</style><ChatOverlay match={activeChat} myProfileId={myProfile.id} myName={myProfile.name} token={session.token} onClose={()=>setActiveChat(null)} onViewProfile={(p)=>{setViewProfile(p);}} darkMode={darkMode} t={t} appLang={appLang} isAdmin={isAdmin}/></>);
 
   if(screen==='setup')return(
-    <div style={{height:'100dvh',overflowY:'auto',WebkitOverflowScrolling:'touch',background:'#F5F6F8',display:'flex',flexDirection:'column',alignItems:'center',padding:'0 0 40px'}}>
+    <div style={{height:'100dvh',overflowY:'auto',WebkitOverflowScrolling:'touch',background:'var(--fx-bg)',display:'flex',flexDirection:'column',alignItems:'center',padding:'0 0 40px'}}>
       <style>{css}</style>
       {showImgEditor&&imgEditorSrc&&<ImgPositionEditor src={imgEditorSrc} onSave={imgEditorCallback} onCancel={()=>setShowImgEditor(false)}/>}
       {cropReq&&<PhotoCropEditor file={cropReq.file} L={L}
@@ -3195,26 +3195,26 @@ function MainApp(){
         onDone={async(blob)=>{const r=cropReq;setCropReq(null);await r.done(blob);}}
         onLoadError={async()=>{const r=cropReq;setCropReq(null);await r.done(await compressImage(r.file,800,0.82));}}/>}
       <div style={{width:'100%',maxWidth:420,padding:'calc(32px + env(safe-area-inset-top)) 24px 0',textAlign:'center'}}>
-        <div className='fwm fadeUp' style={{fontSize:64,color:'#101E35',letterSpacing:6,lineHeight:1}}>FIGHTER</div>
-        <div style={{color:RED,fontSize:11,letterSpacing:7,marginTop:5,fontWeight:600}}>{L('FINDE DEINEN GEGNER', 'FIND YOUR OPPONENT', 'TROUVE TON ADVERSAIRE', 'ENCUENTRA A TU RIVAL')}</div>
+        <div className='fwm fadeUp' style={{fontSize:64,color:'var(--fx-text)',letterSpacing:6,lineHeight:1}}>FIGHTER</div>
+        <div style={{color:'var(--fx-muted)',fontSize:11,letterSpacing:7,marginTop:8,fontWeight:600}}>{L('FINDE DEINEN GEGNER', 'FIND YOUR OPPONENT', 'TROUVE TON ADVERSAIRE', 'ENCUENTRA A TU RIVAL')}</div>
       </div>
       <div style={{display:'flex',gap:8,marginTop:22}}>
-        {[1,2,3].map(s=><div key={s} style={{width:s===step?32:10,height:8,borderRadius:4,background:s<=step?RED:'#ddd',transition:'all 0.3s'}}/>)}
+        {[1,2,3].map(s=><div key={s} style={{width:s===step?32:10,height:8,borderRadius:4,background:s<=step?RED:'var(--fx-border)',transition:'all 0.3s'}}/>)}
       </div>
       <div style={{width:'100%',maxWidth:380,padding:'22px 20px 0'}}>
         {step===1&&(
           <div style={{display:'flex',flexDirection:'column',gap:13}}>
-            <div style={{background:'#ffffff',border:'1px solid #e0d4f7',borderRadius:12,padding:'12px 14px'}}>
-              <div style={{color:'#101E35',fontSize:12,fontWeight:700,marginBottom:8}}>{L('Was trifft auf dich zu?', 'What applies to you?', 'Qu\'est-ce qui te correspond ?', '¿Qué te describe?')}</div>
+            <div style={{background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:12,padding:'12px 14px'}}>
+              <div style={{color:'var(--fx-text)',fontSize:12,fontWeight:700,marginBottom:8}}>{L('Was trifft auf dich zu?', 'What applies to you?', 'Qu\'est-ce qui te correspond ?', '¿Qué te describe?')}</div>
               <div style={{display:'flex',gap:8}}>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isFighter:!p.isFighter,isBrand:false}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isFighter!==false&&!profile.isBrand?RED:'#ddd'),background:profile.isFighter!==false&&!profile.isBrand?'#ffffff':'#fff',color:profile.isFighter!==false&&!profile.isBrand?RED:'#647184',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Kämpfer', 'Fighter', 'Combattant', 'Luchador')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isFighter!==false&&!profile.isBrand?RED:'var(--fx-border)'),background:profile.isFighter!==false&&!profile.isBrand?'var(--fx-surface-2)':'var(--fx-surface)',color:profile.isFighter!==false&&!profile.isBrand?RED:'var(--fx-muted)',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Kämpfer', 'Fighter', 'Combattant', 'Luchador')}</button>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isCoach:!p.isCoach,isBrand:false}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isCoach&&!profile.isBrand?'#345C85':'#ddd'),background:profile.isCoach&&!profile.isBrand?'#ffffff':'#fff',color:profile.isCoach&&!profile.isBrand?'#345C85':'#647184',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Trainer', 'Coach', 'Coach', 'Entrenador')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isCoach&&!profile.isBrand?'#345C85':'var(--fx-border)'),background:profile.isCoach&&!profile.isBrand?'var(--fx-surface-2)':'var(--fx-surface)',color:profile.isCoach&&!profile.isBrand?'#345C85':'var(--fx-muted)',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Trainer', 'Coach', 'Coach', 'Entrenador')}</button>
                 <button type='button' onClick={()=>setProfile(p=>({...p,isBrand:!p.isBrand}))}
-                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isBrand?'#345C85':'#ddd'),background:profile.isBrand?'#ffffff':'#fff',color:profile.isBrand?'#345C85':'#647184',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Marke', 'Brand', 'Marque', 'Marca')}</button>
+                  style={{flex:1,padding:'9px',borderRadius:8,border:'2px solid '+(profile.isBrand?'#345C85':'var(--fx-border)'),background:profile.isBrand?'var(--fx-surface-2)':'var(--fx-surface)',color:profile.isBrand?'#345C85':'var(--fx-muted)',fontWeight:700,fontSize:12,cursor:'pointer'}}>{L('Marke', 'Brand', 'Marque', 'Marca')}</button>
               </div>
-              <div style={{color:'#89919D',fontSize:10,marginTop:6}}>{profile.isBrand?L('Als Marken-Partner siehst du die App, kannst aber nicht als Kämpfer teilnehmen.', 'As a brand partner you can see the app but cannot take part as a fighter.', 'En tant que partenaire de marque, tu vois l\'app mais tu ne peux pas participer comme combattant.', 'Como socio de marca ves la app, pero no puedes participar como luchador.'):L('Beides ist möglich — als Trainer kommen am Ende noch ein paar zusätzliche Fragen.', 'Both are possible — as a coach there are a few extra questions at the end.', 'Les deux sont possibles — en tant que coach, quelques questions supplémentaires suivent à la fin.', 'Ambas son posibles: como entrenador hay unas preguntas adicionales al final.')}</div>
+              <div style={{color:'var(--fx-muted)',fontSize:10,marginTop:6}}>{profile.isBrand?L('Als Marken-Partner siehst du die App, kannst aber nicht als Kämpfer teilnehmen.', 'As a brand partner you can see the app but cannot take part as a fighter.', 'En tant que partenaire de marque, tu vois l\'app mais tu ne peux pas participer comme combattant.', 'Como socio de marca ves la app, pero no puedes participar como luchador.'):L('Beides ist möglich — als Trainer kommen am Ende noch ein paar zusätzliche Fragen.', 'Both are possible — as a coach there are a few extra questions at the end.', 'Les deux sont possibles — en tant que coach, quelques questions supplémentaires suivent à la fin.', 'Ambas son posibles: como entrenador hay unas preguntas adicionales al final.')}</div>
             </div>
             {profile.isBrand?(
               <div style={{display:'flex',flexDirection:'column',gap:13}}>
@@ -3223,7 +3223,7 @@ function MainApp(){
                   <Inp placeholder={L('z.B. Winnas Nutrition', 'e.g. Winnas Nutrition', 'ex. Winnas Nutrition', 'p. ej. Winnas Nutrition')} value={profile.companyName||''} onChange={v=>setProfile(p=>({...p,companyName:v}))}/>
                 </div>
                 <button onClick={saveProfile} disabled={!profile.companyName||saving}
-                  style={{width:'100%',padding:'13px',borderRadius:8,background:profile.companyName?`linear-gradient(135deg,#253B59,#345C85)`:'#ddd',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
+                  style={{width:'100%',padding:'13px',borderRadius:8,background:profile.companyName?`linear-gradient(135deg,#253B59,#345C85)`:'var(--fx-border)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:2,cursor:profile.companyName?'pointer':'default'}}>
                   {saving?'...':L('ALS MARKE FORTFAHREN', 'CONTINUE AS BRAND', 'CONTINUER EN TANT QUE MARQUE', 'CONTINUAR COMO MARCA')}
                 </button>
               </div>
@@ -3235,7 +3235,7 @@ function MainApp(){
                   <label style={{cursor:'pointer'}}>
                     <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
                     <div style={{position:'relative',display:'inline-block'}}>
-                      <div style={{width:110,height:110,borderRadius:'50%',background:'#ffffff',border:'3px solid #C94C4C',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',margin:'0 auto',animation:'pulse 1.8s infinite',boxShadow:'0 0 0 6px rgba(231,76,60,0.15)'}}>
+                      <div style={{width:110,height:110,borderRadius:'50%',background:'var(--fx-surface)',border:'2px dashed #345C85',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',margin:'0 auto',boxShadow:'none'}}>
                         {uploading?<div style={{fontSize:28}} className='spin'><Icon name='hourglass' size={28}/></div>
                           :<div style={{textAlign:'center'}}><div style={{fontSize:36}}><Icon name='camera' size={36}/></div><div style={{color:RED,fontSize:10,marginTop:4,fontWeight:700}}>{L('FOTO', 'PHOTO', 'PHOTO', 'FOTO')}</div></div>}
                       </div>
@@ -3266,12 +3266,12 @@ function MainApp(){
                       style={{width:110,height:110,borderRadius:'50%',background:'#000',border:'3px solid '+RED,overflow:'hidden',margin:'0 auto',boxShadow:'0 4px 16px rgba(52,92,133,0.3)',cursor:'grab',touchAction:'none'}}>
                       <img loading="lazy" src={avatarPreview} draggable={false} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:(profile.imgPosX??50)+'% '+(profile.imgPosY??30)+'%',pointerEvents:'none'}} alt='avatar'/>
                     </div>
-                    <div style={{position:'absolute',bottom:4,right:4,background:'#36966B',borderRadius:'50%',width:24,height:24,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,border:'2px solid #fff',pointerEvents:'none'}}>✓</div>
+                    <div style={{position:'absolute',bottom:4,right:4,background:'#36966B',borderRadius:'50%',width:24,height:24,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,border:'2px solid var(--fx-surface)',pointerEvents:'none'}}>✓</div>
                   </div>
                 )}
                 <div style={{color:avatarPreview?'#36966B':RED,fontSize:12,marginTop:8,fontWeight:700}}>{avatarPreview?L('Foto hochgeladen ✓', 'Photo uploaded ✓', 'Photo chargée ✓', 'Foto subida ✓'):L('Profilbild hinzufügen (erforderlich)', 'Add profile photo (required)', 'Ajouter une photo de profil (obligatoire)', 'Añadir foto de perfil (obligatoria)')}</div>
-                {avatarPreview&&<div style={{color:'#bbb',fontSize:10,marginTop:2}}>{L('Zum Verschieben im Kreis ziehen', 'Drag inside the circle to reposition', 'Fais glisser dans le cercle pour déplacer', 'Arrastra dentro del círculo para mover')}</div>}
-                {!avatarPreview&&<div style={{color:'#bbb',fontSize:10,marginTop:2}}>{L('Ein Profilbild ist zum Fortfahren nötig', 'A photo is required to continue', 'Une photo est obligatoire pour continuer', 'Se necesita una foto de perfil para continuar')}</div>}
+                {avatarPreview&&<div style={{color:'var(--fx-muted)',fontSize:10,marginTop:2}}>{L('Zum Verschieben im Kreis ziehen', 'Drag inside the circle to reposition', 'Fais glisser dans le cercle pour déplacer', 'Arrastra dentro del círculo para mover')}</div>}
+                {!avatarPreview&&<div style={{color:'var(--fx-muted)',fontSize:10,marginTop:2}}>{L('Ein Profilbild ist zum Fortfahren nötig', 'A photo is required to continue', 'Une photo est obligatoire pour continuer', 'Se necesita una foto de perfil para continuar')}</div>}
                 {avatarPreview&&(
                   <label style={{display:'inline-block',marginTop:8,cursor:'pointer',color:RED,fontSize:11,fontWeight:700,textDecoration:'underline'}}>
                     <input type='file' accept='image/*' onChange={handlePhoto} style={{display:'none'}}/>
@@ -3287,9 +3287,9 @@ function MainApp(){
             <div style={{display:'flex',gap:10,marginTop:2,marginBottom:4}}>
               {[[L('Mann', 'Male', 'Homme', 'Hombre'),'♂️','male'],[L('Frau', 'Female', 'Femme', 'Mujer'),'♀️','female']].map(([label,icon,val])=>(
                 <button key={val} onClick={()=>setProfile(p=>({...p,gender:val}))}
-                  style={{flex:1,padding:'12px 6px',borderRadius:10,border:'2px solid '+(profile.gender===val?RED:'#D5DCE5'),background:profile.gender===val?'#ffffff':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
+                  style={{flex:1,padding:'12px 6px',borderRadius:10,border:'2px solid '+(profile.gender===val?RED:'var(--fx-border)'),background:profile.gender===val?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
                   <div style={{fontSize:22,marginBottom:3}}>{icon}</div>
-                  <div style={{color:profile.gender===val?RED:'#647184',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1}}>{label}</div>
+                  <div style={{color:profile.gender===val?RED:'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1}}>{label}</div>
                 </button>
               ))}
             </div>
@@ -3297,21 +3297,21 @@ function MainApp(){
             <div style={{display:'flex',gap:10,marginTop:2}}>
               {[['Amateur','🥋',false],['Profi','⭐',true]].map(([label,icon,val])=>(
                 <button key={label} onClick={()=>setProfile(p=>({...p,isPro:val}))}
-                  style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'#D5DCE5'),background:profile.isPro===val?'#ffffff':'#fff',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
+                  style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'var(--fx-border)'),background:profile.isPro===val?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
                   <div style={{fontSize:26,marginBottom:4}}>{icon}</div>
-                  <div style={{color:profile.isPro===val?RED:'#647184',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
-                  <div style={{color:'#89919D',fontSize:10,marginTop:2}}>{val?L('Profi-Vertrag oder Geld verdient', 'Pro contract or paid fights', 'Contrat pro ou combats rémunérés', 'Contrato profesional o combates pagados'):L('Alles andere – auch mit Wettkämpfen', 'Everything else – even with competitions', 'Tout le reste – même avec des compétitions', 'Todo lo demás – también con competiciones')}</div>
+                  <div style={{color:profile.isPro===val?RED:'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
+                  <div style={{color:'var(--fx-muted)',fontSize:10,marginTop:2}}>{val?L('Profi-Vertrag oder Geld verdient', 'Pro contract or paid fights', 'Contrat pro ou combats rémunérés', 'Contrato profesional o combates pagados'):L('Alles andere – auch mit Wettkämpfen', 'Everything else – even with competitions', 'Tout le reste – même avec des compétitions', 'Todo lo demás – también con competiciones')}</div>
                 </button>
               ))}
             </div>
-            <div style={{color:'#89919D',fontSize:11,lineHeight:1.5,marginTop:8}}>{L('Profi bist du nur mit Profi-Vertrag oder wenn du mit Kämpfen Geld verdienst. Alles andere ist Amateur – auch mit Wettkampf-Erfahrung.', 'You are only a pro with a professional contract or if you earn money from fighting. Everything else is amateur – even with competition experience.', 'Tu n’es pro que si tu as un contrat professionnel ou si tu gagnes de l’argent en combattant. Tout le reste est amateur – même avec de l’expérience en compétition.', 'Solo eres profesional con un contrato profesional o si ganas dinero peleando. Todo lo demás es amateur, incluso con experiencia en competición.')}</div>
+            <div style={{color:'var(--fx-muted)',fontSize:11,lineHeight:1.5,marginTop:8}}>{L('Profi bist du nur mit Profi-Vertrag oder wenn du mit Kämpfen Geld verdienst. Alles andere ist Amateur – auch mit Wettkampf-Erfahrung.', 'You are only a pro with a professional contract or if you earn money from fighting. Everything else is amateur – even with competition experience.', 'Tu n’es pro que si tu as un contrat professionnel ou si tu gagnes de l’argent en combattant. Tout le reste est amateur – même avec de l’expérience en compétition.', 'Solo eres profesional con un contrato profesional o si ganas dinero peleando. Todo lo demás es amateur, incluso con experiencia en competición.')}</div>
             <Lbl>{L('Land', 'Country', 'Pays', 'País')}</Lbl>
             <div style={{display:'flex',flexWrap:'wrap',gap:7,marginTop:2}}>
               {[['🇩🇪','DE','Deutschland'],['🇦🇹','AT','Österreich'],['🇨🇭','CH','Schweiz'],['🇫🇷','FR','Frankreich'],['🇬🇧','GB','UK'],['🇺🇸','US','USA'],['🇳🇱','NL','Niederlande'],['🇧🇪','BE','Belgien'],['🇮🇹','IT','Italien'],['🇪🇸','ES','Spanien'],['🇧🇬','BG','Bulgarien'],['🇭🇷','HR','Kroatien'],['🇨🇾','CY','Zypern'],['🇨🇿','CZ','Tschechien'],['🇩🇰','DK','Dänemark'],['🇪🇪','EE','Estland'],['🇫🇮','FI','Finnland'],['🇬🇷','GR','Griechenland'],['🇭🇺','HU','Ungarn'],['🇮🇪','IE','Irland'],['🇱🇻','LV','Lettland'],['🇱🇹','LT','Litauen'],['🇱🇺','LU','Luxemburg'],['🇲🇹','MT','Malta'],['🇵🇱','PL','Polen'],['🇵🇹','PT','Portugal'],['🇷🇴','RO','Rumänien'],['🇸🇰','SK','Slowakei'],['🇸🇮','SI','Slowenien'],['🇸🇪','SE','Schweden'],['🌍','OTHER','Andere']].map(([flag,code,name])=>(
                 <button key={code} onClick={()=>setProfile(p=>({...p,country:code}))}
-                  style={{padding:'8px 12px',borderRadius:10,border:'2px solid '+(profile.country===code?RED:'#D5DCE5'),background:profile.country===code?'#ffffff':'#fff',cursor:'pointer',display:'flex',alignItems:'center',gap:5,transition:'all 0.2s'}}>
+                  style={{padding:'8px 12px',borderRadius:10,border:'2px solid '+(profile.country===code?RED:'var(--fx-border)'),background:profile.country===code?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',display:'flex',alignItems:'center',gap:5,transition:'all 0.2s'}}>
                   <span style={{fontSize:18}}>{flag}</span>
-                  <span style={{color:profile.country===code?RED:'#647184',fontWeight:700,fontSize:12}}>{countryName(code,name,appLang)}</span>
+                  <span style={{color:profile.country===code?RED:'var(--fx-muted)',fontWeight:700,fontSize:12}}>{countryName(code,name,appLang)}</span>
                 </button>
               ))}
             </div>
@@ -3319,8 +3319,8 @@ function MainApp(){
             )}
             <Lbl>{L('Einladungscode (optional)', 'Invite code (optional)', 'Code d\'invitation (facultatif)', 'Código de invitación (opcional)')}</Lbl>
             <Inp placeholder={L('z.B. 3F9A1C2E', 'e.g. 3F9A1C2E', 'ex. 3F9A1C2E', 'p. ej. 3F9A1C2E')} value={inviteCodeInput} onChange={v=>setInviteCodeInput(cleanInviteCode(v))} autoComplete='off'/>
-            {inviteCodeInput.length!==8&&<button type='button' onClick={async()=>{try{const t=await navigator.clipboard.readText();const c=cleanInviteCode(t);if(c.length===8)setInviteCodeInput(c);else showMsg(L('Kein Einladungscode in der Zwischenablage', 'No invite code on the clipboard', 'Aucun code d\'invitation dans le presse-papiers', 'No hay código de invitación en el portapapeles'));}catch(e){showMsg(L('Einfügen nicht möglich – Code bitte eintippen', 'Paste not possible – please type the code', 'Collage impossible – saisis le code', 'No se puede pegar: escribe el código'));}}} style={{alignSelf:'flex-start',marginTop:-2,background:'transparent',border:'1px solid #647184',color:'#bbb',borderRadius:8,padding:'5px 12px',fontSize:12,cursor:'pointer'}}>{L('Code einfügen', 'Paste code', 'Coller le code', 'Pegar código')}</button>}
-            <div style={{color:'#89919D',fontSize:10,marginTop:-4,lineHeight:1.4}}>{L('Hat dich ein Freund eingeladen? Gib seinen Code ein – er bekommt dafür einen Rabatt.', 'Did a friend invite you? Enter their code – they get a discount for it.', 'Un ami t\'a invité ? Saisis son code – il obtient une remise.', '¿Te invitó un amigo? Introduce su código – recibirá un descuento.')}</div>
+            {inviteCodeInput.length!==8&&<button type='button' onClick={async()=>{try{const t=await navigator.clipboard.readText();const c=cleanInviteCode(t);if(c.length===8)setInviteCodeInput(c);else showMsg(L('Kein Einladungscode in der Zwischenablage', 'No invite code on the clipboard', 'Aucun code d\'invitation dans le presse-papiers', 'No hay código de invitación en el portapapeles'));}catch(e){showMsg(L('Einfügen nicht möglich – Code bitte eintippen', 'Paste not possible – please type the code', 'Collage impossible – saisis le code', 'No se puede pegar: escribe el código'));}}} style={{alignSelf:'flex-start',marginTop:-2,background:'transparent',border:'1px solid #647184',color:'var(--fx-muted)',borderRadius:8,padding:'5px 12px',fontSize:12,cursor:'pointer'}}>{L('Code einfügen', 'Paste code', 'Coller le code', 'Pegar código')}</button>}
+            <div style={{color:'var(--fx-muted)',fontSize:10,marginTop:-4,lineHeight:1.4}}>{L('Hat dich ein Freund eingeladen? Gib seinen Code ein – er bekommt dafür einen Rabatt.', 'Did a friend invite you? Enter their code – they get a discount for it.', 'Un ami t\'a invité ? Saisis son code – il obtient une remise.', '¿Te invitó un amigo? Introduce su código – recibirá un descuento.')}</div>
           </div>
         )}
         {step===2&&(
@@ -3339,32 +3339,32 @@ function MainApp(){
                 }
               }}/>
               {showGymSuggestions&&gymSuggestions.length>0&&(
-                <div style={{position:'absolute',top:'100%',left:0,right:0,background:'#fff',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid #D5DCE5',zIndex:100,overflow:'hidden',marginTop:4}}>
+                <div style={{position:'absolute',top:'100%',left:0,right:0,background:'var(--fx-surface)',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid var(--fx-border)',zIndex:100,overflow:'hidden',marginTop:4}}>
                   {gymSuggestions.map((g,i)=>(
-                    <div key={i} onClick={()=>{setProfile(p=>({...p,gym:g.name}));setShowGymSuggestions(false);}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',borderBottom:i<gymSuggestions.length-1?'1px solid #E8EDF2':'none'}} onMouseEnter={e=>e.currentTarget.style.background='#ffffff'} onMouseLeave={e=>e.currentTarget.style.background='#fff'}>
-                      <div style={{width:36,height:36,borderRadius:8,flexShrink:0,overflow:'hidden',background:'#F5F6F8',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                    <div key={i} onClick={()=>{setProfile(p=>({...p,gym:g.name}));setShowGymSuggestions(false);}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',borderBottom:i<gymSuggestions.length-1?'1px solid #E8EDF2':'none'}} onMouseEnter={e=>e.currentTarget.style.background='var(--fx-surface)'} onMouseLeave={e=>e.currentTarget.style.background='#fff'}>
+                      <div style={{width:36,height:36,borderRadius:8,flexShrink:0,overflow:'hidden',background:'var(--fx-bg)',display:'flex',alignItems:'center',justifyContent:'center'}}>
                         {(gymLogos[g.code]?.logo_url||g.logo_url)
                           ?<img loading="lazy" src={gymLogos[g.code]?.logo_url||g.logo_url} style={{width:'100%',height:'100%',objectFit:'cover'}} alt=''/>
                           :g.emoji?<div style={{fontSize:20}}>{g.emoji}</div>
-                          :<div style={{color:'#bbb',fontSize:10,fontWeight:700}}>{(g.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
+                          :<div style={{color:'var(--fx-muted)',fontSize:10,fontWeight:700}}>{(g.name||'').split(' ').map(w=>w[0]).join('').slice(0,3)}</div>}
                       </div>
                       <div style={{flex:1}}>
-                        <div style={{color:'#101E35',fontWeight:700,fontSize:13}}>{g.name}</div>
-                        <div style={{color:'#89919D',fontSize:11}}>{g.ct} · {g.styles?.join(', ')}</div>
+                        <div style={{color:'var(--fx-text)',fontWeight:700,fontSize:13}}>{g.name}</div>
+                        <div style={{color:'var(--fx-muted)',fontSize:11}}>{g.ct} · {g.styles?.join(', ')}</div>
                       </div>
                       {g.code&&<div style={{color:'#36966B',fontSize:10,fontWeight:700}}>{L('Verifizierbar', 'Verifiable', 'Vérifiable', 'Verificable')}</div>}
                     </div>
                   ))}
-                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#ffffff',borderTop:'1px solid #f0e8ff'}} onMouseEnter={e=>e.currentTarget.style.background='#ffffff'} onMouseLeave={e=>e.currentTarget.style.background='#ffffff'}>
+                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'var(--fx-surface)',borderTop:'1px solid #f0e8ff'}} onMouseEnter={e=>e.currentTarget.style.background='var(--fx-surface)'} onMouseLeave={e=>e.currentTarget.style.background='var(--fx-surface)'}>
                     <div style={{fontSize:20}}><Icon name='plus' size={20}/></div>
                     <div style={{color:'#345C85',fontWeight:700,fontSize:13}}>{t.myGymNotListed}</div>
                   </div>
                 </div>
               )}
               {showGymSuggestions&&gymSuggestions.length===0&&profile.gym.length>=2&&(
-                <div style={{position:'absolute',top:'100%',left:0,right:0,background:'#fff',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid #D5DCE5',zIndex:100,marginTop:4}}>
-                  <div style={{padding:'12px 14px',color:'#89919D',fontSize:13,textAlign:'center'}}>{t.gymNotFound}</div>
-                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'#ffffff',borderTop:'1px solid #f0e8ff'}}>
+                <div style={{position:'absolute',top:'100%',left:0,right:0,background:'var(--fx-surface)',borderRadius:10,boxShadow:'0 8px 24px rgba(0,0,0,0.12)',border:'1px solid var(--fx-border)',zIndex:100,marginTop:4}}>
+                  <div style={{padding:'12px 14px',color:'var(--fx-muted)',fontSize:13,textAlign:'center'}}>{t.gymNotFound}</div>
+                  <div onClick={()=>{setShowGymSuggestions(false);setShowRegisterGym(true);setNewGymData(d=>({...d,name:profile.gym}));}} style={{padding:'10px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',background:'var(--fx-surface)',borderTop:'1px solid #f0e8ff'}}>
                     <div style={{fontSize:20}}><Icon name='plus' size={20}/></div>
                     <div style={{color:'#345C85',fontWeight:700,fontSize:13}}>"{profile.gym}" zur App anmelden</div>
                   </div>
@@ -3375,7 +3375,7 @@ function MainApp(){
             {/* GYM ANMELDE-MODAL */}
             {showRegisterGym&&(
               <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:500,display:'flex',alignItems:'center',justifyContent:'center',padding:'20px'}}>
-                <div style={{background:'#fff',borderRadius:20,width:'100%',maxWidth:360,overflow:'hidden',boxShadow:'0 20px 60px rgba(0,0,0,0.25)'}}>
+                <div style={{background:'var(--fx-surface)',borderRadius:20,width:'100%',maxWidth:360,overflow:'hidden',boxShadow:'0 20px 60px rgba(0,0,0,0.25)'}}>
                   <div style={{background:'#6c3483',padding:'18px 20px'}}>
                     <div className='rj' style={{color:'#fff',fontSize:20,letterSpacing:2}}>{L('GYM ANMELDEN', 'REGISTER GYM', 'ENREGISTRER LA SALLE', 'REGISTRAR GIMNASIO')}</div>
                     <div style={{color:'rgba(255,255,255,0.65)',fontSize:11,marginTop:2}}>{t.gymBeingAdded}</div>
@@ -3385,7 +3385,7 @@ function MainApp(){
                       <div style={{textAlign:'center',padding:'20px 0'}}>
                         <div style={{fontSize:48,marginBottom:10}}><Icon name='check-circle' size={40}/></div>
                         <div style={{color:'#36966B',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18}}>{L('ANMELDUNG GESENDET!', 'SUBMISSION SENT!', 'DEMANDE ENVOYÉE !', '¡SOLICITUD ENVIADA!')}</div>
-                        <div style={{color:'#647184',fontSize:12,marginTop:6,lineHeight:1.6}}>{L('Wir prüfen dein Gym und fügen es innerhalb von 48h hinzu. Du bekommst eine E-Mail sobald es live ist.', 'We will review your gym and add it within 48h. You will get an email as soon as it is live.', 'Nous vérifions ta salle et l\'ajoutons sous 48 h. Tu recevras un e-mail dès qu\'elle est en ligne.', 'Revisaremos tu gimnasio y lo añadiremos en 48 h. Recibirás un correo cuando esté activo.')}</div>
+                        <div style={{color:'var(--fx-muted)',fontSize:12,marginTop:6,lineHeight:1.6}}>{L('Wir prüfen dein Gym und fügen es innerhalb von 48h hinzu. Du bekommst eine E-Mail sobald es live ist.', 'We will review your gym and add it within 48h. You will get an email as soon as it is live.', 'Nous vérifions ta salle et l\'ajoutons sous 48 h. Tu recevras un e-mail dès qu\'elle est en ligne.', 'Revisaremos tu gimnasio y lo añadiremos en 48 h. Recibirás un correo cuando esté activo.')}</div>
                         <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{marginTop:16,padding:'11px 28px',borderRadius:10,background:'linear-gradient(135deg,#253B59,#345C85)',border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:'pointer'}}>{L('SCHLIESSEN', 'CLOSE', 'FERMER', 'CERRAR')}</button>
                       </div>
                     ):(
@@ -3397,16 +3397,16 @@ function MainApp(){
                           [L('KAMPFSTIL', 'FIGHTING STYLE', 'STYLE DE COMBAT', 'ESTILO DE COMBATE'),newGymData.style,'style','z.B. Boxing, MMA'],
                         ].map(([label,val,key,ph])=>(
                           <div key={key}>
-                            <div style={{color:'#89919D',fontSize:10,letterSpacing:1,marginBottom:4}}>{label}</div>
+                            <div style={{color:'var(--fx-muted)',fontSize:10,letterSpacing:1,marginBottom:4}}>{label}</div>
                             <input value={val} onChange={e=>setNewGymData(d=>({...d,[key]:e.target.value}))} placeholder={ph}
-                              style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid #D5DCE5',background:'#F5F6F8',color:'#101E35',fontSize:13,fontFamily:'Inter,sans-serif'}}/>
+                              style={{width:'100%',padding:'10px 12px',borderRadius:8,border:'1px solid var(--fx-border)',background:'var(--fx-bg)',color:'var(--fx-text)',fontSize:13,fontFamily:'Inter,sans-serif'}}/>
                           </div>
                         ))}
-                        <div style={{background:'#ffffff',borderRadius:8,padding:'10px',border:'1px solid #e8d5f5',marginTop:2}}>
+                        <div style={{background:'var(--fx-surface)',borderRadius:8,padding:'10px',border:'1px solid #e8d5f5',marginTop:2}}>
                           <div style={{color:'#345C85',fontSize:11,lineHeight:1.6}}>{L('Nach der Prüfung erscheint dein Gym in der App und du kannst dich als Mitglied verifizieren.', 'After review your gym appears in the app and you can verify your membership.', 'Après vérification, ta salle apparaît dans l\'app et tu peux vérifier ton adhésion.', 'Tras la revisión tu gimnasio aparecerá en la app y podrás verificar tu membresía.')}</div>
                         </div>
                         <div style={{display:'flex',gap:8,marginTop:4}}>
-                          <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{flex:1,padding:'11px',borderRadius:10,background:'transparent',border:'1px solid #D5DCE5',color:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>{t.cancel}</button>
+                          <button onClick={()=>{setShowRegisterGym(false);setGymRegSent(false);}} style={{flex:1,padding:'11px',borderRadius:10,background:'transparent',border:'1px solid var(--fx-border)',color:'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontSize:13,cursor:'pointer'}}>{t.cancel}</button>
                           <button onClick={async()=>{
                             if(!newGymData.name||!newGymData.city)return;
                             // Gym in DB speichern - taucht danach automatisch im
@@ -3431,7 +3431,7 @@ function MainApp(){
                             setProfile(p=>({...p,gym:newGymData.name}));
                             setGymRegSent(true);
                           }} disabled={!newGymData.name||!newGymData.city}
-                            style={{flex:2,padding:'11px',borderRadius:10,background:newGymData.name&&newGymData.city?'linear-gradient(135deg,#253B59,#345C85)':'#D5DCE5',border:'none',color:newGymData.name&&newGymData.city?'#fff':'#89919D',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:newGymData.name&&newGymData.city?'pointer':'not-allowed'}}>
+                            style={{flex:2,padding:'11px',borderRadius:10,background:newGymData.name&&newGymData.city?'linear-gradient(135deg,#253B59,#345C85)':'var(--fx-border)',border:'none',color:newGymData.name&&newGymData.city?'#fff':'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,cursor:newGymData.name&&newGymData.city?'pointer':'not-allowed'}}>
                             {L('ANMELDEN', 'REGISTER', 'ENREGISTRER', 'REGISTRAR')}
                           </button>
                         </div>
@@ -3451,7 +3451,7 @@ function MainApp(){
                   const cur=(profile.style||'').split(',').map(x=>x.trim()).filter(Boolean);
                   const next=isSelected?cur.filter(x=>x!==s):[...cur,s];
                   setProfile(p=>({...p,style:next.join(', ')}));
-                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?RED:'#ddd'),background:isSelected?'#ffffff':'#fff',color:isSelected?RED:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer',transition:'all 0.2s'}}>{s}</button>);
+                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?RED:'var(--fx-border)'),background:isSelected?'var(--fx-surface-2)':'var(--fx-surface)',color:isSelected?RED:'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer',transition:'all 0.2s'}}>{s}</button>);
               })}
             </div>
             {(profile.style||'').split(',').map(x=>x.trim()).some(s=>BELT_STYLES.includes(s))&&(
@@ -3460,7 +3460,7 @@ function MainApp(){
                 <div style={{display:'flex',flexWrap:'wrap',gap:7}}>
                   {BELT_RANKS.map(b=>(
                     <button key={b} onClick={()=>setProfile(p=>({...p,belt:b}))}
-                      style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(profile.belt===b?RED:'#ddd'),background:profile.belt===b?'#ffffff':'#fff',color:profile.belt===b?RED:'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>
+                      style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(profile.belt===b?RED:'var(--fx-border)'),background:profile.belt===b?'var(--fx-surface-2)':'var(--fx-surface)',color:profile.belt===b?RED:'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{b}</button>
                   ))}
                 </div>
               </>
@@ -3474,7 +3474,7 @@ function MainApp(){
               <div style={{flex:1}}><Lbl>{t.fightWeight}</Lbl><Inp placeholder='77' type='number' value={profile.weight} onChange={v=>setProfile(p=>({...p,weight:v}))}/></div>
             </div>
             <Lbl>{L('Gewichtsklasse', 'Weight class', 'Catégorie de poids', 'Categoría de peso')}</Lbl>
-            <select value={normalizeWeightClass(profile.weightClass)} onChange={e=>setProfile(p=>({...p,weightClass:e.target.value}))} style={{background:'#fff',border:'1px solid #ddd',borderRadius:8,padding:'12px 13px',color:profile.weightClass?'#101E35':'#89919D',fontSize:14,width:'100%'}}>
+            <select value={normalizeWeightClass(profile.weightClass)} onChange={e=>setProfile(p=>({...p,weightClass:e.target.value}))} style={{background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:8,padding:'12px 13px',color:profile.weightClass?'var(--fx-text)':'var(--fx-muted)',fontSize:14,width:'100%'}}>
               <option value=''>{L('Gewichtsklasse waehlen', 'Choose weight class', 'Choisir la catégorie de poids', 'Elige la categoría de peso')}</option>
               {WEIGHT_CLASSES.map(w=><option key={w} value={w}>{w}</option>)}
             </select>
@@ -3483,7 +3483,7 @@ function MainApp(){
               {[['wins',L('SIEGE', 'WINS', 'VICTOIRES', 'VICTORIAS'),'#36966B'],['losses',L('NIEDER', 'LOSSES', 'DÉFAITES', 'DERROTAS'),RED],['draws',L('UNENTSCH', 'DRAWS', 'NULS', 'EMPATES'),'#D4AF37'],['ko','KOs',RED]].map(([key,label,color])=>(
                 <div key={key} style={{flex:1,textAlign:'center'}}>
                   <div style={{color:color,fontSize:10,letterSpacing:1,marginBottom:3}}>{label}</div>
-                  <input type='number' min='0' value={stats[key]} onChange={e=>setStats(s=>({...s,[key]:parseInt(e.target.value)||0}))} style={{width:'100%',background:'#fff',border:'1px solid #ddd',borderRadius:6,padding:'9px 3px',color:'#101E35',fontSize:20,textAlign:'center',fontFamily:'Barlow Condensed,sans-serif'}}/>
+                  <input type='number' min='0' value={stats[key]} onChange={e=>setStats(s=>({...s,[key]:parseInt(e.target.value)||0}))} style={{width:'100%',background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:6,padding:'9px 3px',color:'var(--fx-text)',fontSize:20,textAlign:'center',fontFamily:'Barlow Condensed,sans-serif'}}/>
                 </div>
               ))}
             </div>
@@ -3505,15 +3505,15 @@ function MainApp(){
                   const cur=(profile.coachStyles||'').split(',').map(x=>x.trim()).filter(Boolean);
                   const next=isSelected?cur.filter(x=>x!==s):[...cur,s];
                   setProfile(p=>({...p,coachStyles:next.join(', ')}));
-                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?'#345C85':'#ddd'),background:isSelected?'#ffffff':'#fff',color:isSelected?'#345C85':'#89919D',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{s}</button>);
+                }} style={{padding:'7px 13px',borderRadius:4,border:'1px solid '+(isSelected?'#345C85':'var(--fx-border)'),background:isSelected?'var(--fx-surface-2)':'var(--fx-surface)',color:isSelected?'#345C85':'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,cursor:'pointer'}}>{s}</button>);
               })}
             </div>
             <Lbl>{L('Trainer-Bio (Erfolge, dein Ansatz)', 'Coach bio (achievements, your approach)', 'Bio du coach (succès, ton approche)', 'Bio de entrenador (logros, tu enfoque)')}</Lbl>
             <Inp placeholder={L('z.B. 10 Jahre Erfahrung, spezialisiert auf...', 'e.g. 10 years of experience, specialised in...', 'ex. 10 ans d\'expérience, spécialisé en...', 'p. ej. 10 años de experiencia, especializado en...')} value={profile.coachBio||''} onChange={v=>setProfile(p=>({...p,coachBio:v}))}/>
             <Lbl>{L('Trainer-Profilbild (optional)', 'Coach profile photo (optional)', 'Photo de profil du coach (facultatif)', 'Foto de perfil de entrenador (opcional)')}</Lbl>
-            <div style={{color:'#647184',fontSize:11,marginBottom:8,lineHeight:1.5}}>{L('Wird in der Trainer-Rangliste und deinem Trainer-Profil gezeigt — kann sich von deinem normalen Profilbild unterscheiden.', 'Shown in the coach ranking and your coach profile — can differ from your normal profile photo.', 'Affichée dans le classement des coachs et ton profil de coach — peut différer de ta photo de profil habituelle.', 'Se muestra en el ranking de entrenadores y en tu perfil de entrenador — puede ser distinta de tu foto de perfil normal.')}</div>
+            <div style={{color:'var(--fx-muted)',fontSize:11,marginBottom:8,lineHeight:1.5}}>{L('Wird in der Trainer-Rangliste und deinem Trainer-Profil gezeigt — kann sich von deinem normalen Profilbild unterscheiden.', 'Shown in the coach ranking and your coach profile — can differ from your normal profile photo.', 'Affichée dans le classement des coachs et ton profil de coach — peut différer de ta photo de profil habituelle.', 'Se muestra en el ranking de entrenadores y en tu perfil de entrenador — puede ser distinta de tu foto de perfil normal.')}</div>
             <div style={{display:'flex',alignItems:'center',gap:14}}>
-              <div style={{width:70,height:70,borderRadius:20,background:coachAvatarPreview?'#000':'#ffffff',border:'2px solid '+(coachAvatarPreview?'#345C85':'#ddd'),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+              <div style={{width:70,height:70,borderRadius:20,background:coachAvatarPreview?'#000':'var(--fx-surface)',border:'2px solid '+(coachAvatarPreview?'#345C85':'var(--fx-border)'),overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                 {coachAvatarPreview
                   ?<img loading="lazy" src={coachAvatarPreview} style={{width:'100%',height:'100%',objectFit:'cover'}} alt={L('Trainer-Profilbild', 'Coach profile photo', 'Photo de profil du coach', 'Foto de perfil de entrenador')}/>
                   :<div style={{fontSize:24}}><Icon name='cap' size={24}/></div>}
@@ -3526,14 +3526,14 @@ function MainApp(){
           </div>
         )}
         <div style={{display:'flex',gap:9,marginTop:22}}>
-          {step>1&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:'13px',borderRadius:8,background:'#fff',border:'1px solid #ddd',color:'#89919D',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('Zurueck', 'Back', 'Retour', 'Volver')}</button>}
+          {step>1&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:'13px',borderRadius:8,background:'var(--fx-surface)',border:'1px solid var(--fx-border)',color:'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('Zurueck', 'Back', 'Retour', 'Volver')}</button>}
           <div style={{flex:2,display:'flex',flexDirection:'column',gap:4}}>
             <button onClick={async()=>{
               if(!canGo())return;
               const maxStep=profile.isCoach?4:3;
               if(step<maxStep)setStep(s=>s+1);
               else await saveProfile();
-            }} style={{width:'100%',padding:'13px',borderRadius:8,background:canGo()?`linear-gradient(135deg,#253B59,#345C85)`:'#D5DCE5',border:'none',color:canGo()?'#fff':'#89919D',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:canGo()?'pointer':'not-allowed',transition:'all 0.2s'}}>
+            }} style={{width:'100%',padding:'13px',borderRadius:8,background:canGo()?`linear-gradient(135deg,#253B59,#345C85)`:'var(--fx-border)',border:'none',color:canGo()?'#fff':'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:canGo()?'pointer':'not-allowed',transition:'all 0.2s'}}>
               {saving?t.saving:(step===3&&!profile.isCoach)||step===4?t.letsGo:t.next}
             </button>
             {step===1&&!(avatarPreview||avatarUrl)&&<div style={{color:RED,fontSize:10,textAlign:'center',fontWeight:600}}>{L('Profilbild hochladen um fortzufahren', 'Upload profile photo to continue', 'Télécharger une photo pour continuer', 'Sube una foto de perfil para continuar')}</div>}

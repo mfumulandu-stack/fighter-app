@@ -9,12 +9,12 @@
 import { useState } from 'react';
 import { RED } from './constants';
 
-function Lbl({children}){return <div style={{color:'#647184',fontSize:11,fontWeight:600,letterSpacing:1.5,textTransform:'uppercase'}}>{children}</div>;}
+function Lbl({children}){return <div style={{color:'var(--fx-muted)',fontSize:11,fontWeight:600,letterSpacing:1.5,textTransform:'uppercase'}}>{children}</div>;}
 function Inp({placeholder,value,onChange,type='text',onKeyDown,autoComplete,name}){
   return(<input type={type} placeholder={placeholder} value={value} onChange={e=>onChange(e.target.value)} onKeyDown={onKeyDown}
     autoComplete={autoComplete} name={name||autoComplete}
-    style={{width:'100%',background:'#fff',border:'1px solid #D5DCE5',borderRadius:8,padding:'12px 13px',color:'#101E35',fontSize:15,fontFamily:'Inter,sans-serif',transition:'border-color 0.2s'}}
-    onFocus={e=>e.target.style.borderColor=RED} onBlur={e=>e.target.style.borderColor='#D5DCE5'}/>);
+    style={{width:'100%',background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:10,padding:'13px 14px',minHeight:46,color:'var(--fx-text)',fontSize:16,fontFamily:'Inter,sans-serif',transition:'border-color 0.2s',outline:'none'}}
+    onFocus={e=>e.target.style.borderColor=RED} onBlur={e=>e.target.style.borderColor='var(--fx-border)'}/>);
 }
 function Tag({text,accent}){return <div style={{padding:'2px 7px',borderRadius:3,background:accent?accent+'12':'#E8EDF2',color:accent||'#647184',fontSize:10,fontWeight:600,border:accent?'1px solid '+accent+'22':'none'}}>{text}</div>;}
 function Btn({onClick,color,icon,size,primary,label}){

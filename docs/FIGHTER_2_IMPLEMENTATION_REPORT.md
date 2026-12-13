@@ -14,6 +14,13 @@ Branch: `fighter-2-design` (kein Merge in main, kein Deployment, App-Icon unvera
 - Fremdprofil: runder Zurueck-Knopf, Name mit Alter, Kampfstatistik als ruhige Zeile
 - Screenshots: `design-review/phase2/`
 
+## Phase 3 – Login, Registrierung, Onboarding
+- `src/AuthScreen.js`: Login/Registrierung, Passwort vergessen, Login per Code, Datenschutz/AGB in Dark und Light ueber die CSS-Variablen `--fx-*`; Fehler in Fehlerfarbe, Links lesbar auf dunkler Flaeche
+- `src/uiHelpers.js`: Eingabefelder (`Inp`) und Labels (`Lbl`) folgen dem Theme, 16 px Schrift (kein iOS-Zoom), 46 px Hoehe
+- `src/App.js`: Passwort-Reset-Bildschirm, Marken-Start und Profil-Einrichtung (Schritte 1–4) in Dark/Light; Onboarding-Knopf „Ueberspringen“ lesbar und 44 px hoch
+- Auth-Aufrufe, Apple/Google-Login, OTP, Pflichtfelder und Speichern unveraendert
+- Screenshots: `design-review/phase3/`
+
 ## Erhaltene Funktionen
 Keine Aenderung an Supabase-Aufrufen, Auth, Matching, Ranglisten-Berechnung (`rankOrder.js`), Stripe, Push, Events, Admin.
 
@@ -25,7 +32,7 @@ Keine Aenderung an Supabase-Aufrufen, Auth, Matching, Ranglisten-Berechnung (`ra
 - Webfonts laden in der Testumgebung nicht (Screenshots mit Ersatzschrift)
 
 ## Offene Phasen
-3: Login, Registrierung, Onboarding · 4: Events, Zahlung, Modals, Admin
+4: Events, Zahlung, Modals, Admin
 
 ## Lokal starten
 `npm install` → `npm start` (Branch `fighter-2-design` ausgecheckt). Tests: `CI=true npm test -- --watchAll=false`, `npm run check:undef`, `CI=true npm run build`, `npm run check:integrity`.
