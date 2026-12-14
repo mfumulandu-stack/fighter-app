@@ -9,8 +9,8 @@
   "companyStatus": "formation",
   "legal": {
     "responsiblePerson": "Junior Landu Mfumu",
-    "street": null,
-    "zipCity": null,
+    "street": "Ottostraße 43",
+    "zipCity": "52070 Aachen",
     "country": "Deutschland",
     "registry": null,
     "vatId": null

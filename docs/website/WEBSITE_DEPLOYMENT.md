@@ -25,7 +25,7 @@ Staging ist dreifach von der Indexierung ausgeschlossen: `<meta name="robots" co
 ## 3. Umschalten auf fighterapp.de (Option B, erst nach Freigabe)
 Voraussetzungen: Staging getestet, app.fighterapp.de läuft, Impressum vollständig, neuer iOS-Build eingereicht (nicht zwingend, weil die Weiterleitung alte Builds abdeckt).
 1. Im Website-Projekt `website/src/config/site.json` vervollständigen und mit `SITE_ENV=production SITE_URL=https://www.fighterapp.de` bauen. In Vercel unter *Environment Variables* des Website-Projekts `SITE_ENV=production` und `SITE_URL=https://www.fighterapp.de` setzen.
-2. In `website/vercel.json` den Header `X-Robots-Tag` entfernen.
+2. Nichts zu tun: `X-Robots-Tag: noindex` gilt laut `website/vercel.json` nur für `*.vercel.app`.
 3. Vercel → **App-Projekt** → Domains: `www.fighterapp.de` und `fighterapp.de` entfernen. `app.fighterapp.de` bleibt.
 4. Vercel → **Website-Projekt** → Domains: `www.fighterapp.de` (Production) und `fighterapp.de` (307 → www) hinzufügen. Die DNS-Einträge bei IONOS zeigen schon auf Vercel und müssen nicht geändert werden.
 5. Prüfen: Startseite lädt die Website; `https://www.fighterapp.de/?ref=test` landet auf app.fighterapp.de; `/datenschutz.html` landet auf der App-Datei; ein Browser mit alter App-Sitzung wird eingeloggt an die App übergeben.
@@ -49,7 +49,7 @@ Die Schritte 3 und 4 dauern zusammen 2–5 Minuten. In dieser Zeit kann die Star
 ## 6. Offene Blocker vor dem Livegang
 | # | Blocker | Art |
 |---|---|---|
-| 1 | **Impressum:** ladungsfähige Anschrift fehlt (`site.json` → `street`, `zipCity`). Das App-Impressum nennt eine Aachener Adresse und eine Gmail-Adresse – beides bestätigen bzw. vereinheitlichen | rechtlich, blockiert Prod-Build |
+| 1 | ~~Impressum-Anschrift~~ – bestätigt (14.12.2026) und eingetragen. Früher: ladungsfähige Anschrift fehlt (`site.json` → `street`, `zipCity`). Das App-Impressum nennt eine Aachener Adresse und eine Gmail-Adresse – beides bestätigen bzw. vereinheitlichen | rechtlich, blockiert Prod-Build |
 | 2 | Impressum und Datenschutz der Website rechtlich prüfen lassen (Entwurf) | rechtlich |
 | 3 | ~~Domain-Entscheidung~~ – entschieden: Option B (app.fighterapp.de) | erledigt |
 | 4 | Offizielles App-Store-Badge einbinden (Apple-Richtlinien) | Asset |

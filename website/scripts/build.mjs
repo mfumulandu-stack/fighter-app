@@ -420,7 +420,7 @@ function impressum(t) {
   const I = t.pages.impressum, L = site.legal;
   const v = x => x ? esc(x) : `<mark class="missing">${esc(I.missing)}</mark>`;
   const body = pageHead(I.h1) + sec('', 'light prose', `
-    <p class="draft">${esc(I.draft)}</p>
+    ${ENV !== 'production' ? `<p class="draft">${esc(I.draft)}</p>` : ''}
     <h2 class="h3">${esc(I.responsible)}</h2>
     <p>${esc(L.responsiblePerson)}<br>${v(L.street)}<br>${v(L.zipCity)}<br>${esc(L.country)}</p>
     <h2 class="h3">${esc(I.contact)}</h2>
@@ -432,7 +432,7 @@ function impressum(t) {
 
 function datenschutz(t) {
   const D = t.pages.datenschutz;
-  const body = pageHead(D.h1) + sec('', 'light prose', `<p class="draft">${esc(D.draft)}</p>${D.sections.map(([h, d]) => `<h2 class="h3">${esc(h)}</h2><p>${esc(fill(d, { person: site.legal.responsiblePerson, email: site.email }))}</p>`).join('')}`);
+  const body = pageHead(D.h1) + sec('', 'light prose', `${ENV !== 'production' ? `<p class="draft">${esc(D.draft)}</p>` : ''}${D.sections.map(([h, d]) => `<h2 class="h3">${esc(h)}</h2><p>${esc(fill(d, { person: site.legal.responsiblePerson, email: site.email }))}</p>`).join('')}`);
   return shell(t, 'datenschutz', body, { bar: false });
 }
 
