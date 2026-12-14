@@ -4705,6 +4705,17 @@ function MainApp(){
               {profile.bio&&<div style={{color:'#89919D',fontSize:12,marginTop:6,fontStyle:'italic'}}>'{profile.bio}'</div>}
             </div>
 
+            {/* NO-GYM-HINT */}
+            {((stats.wins||0)+(stats.losses||0)+(stats.draws||0))>0&&!((profile.gym||myProfile?.gym)||'').trim()&&(
+              <button onClick={()=>{setEditProfile({});setEditMode(true);}} style={{display:'flex',alignItems:'center',gap:10,width:'100%',textAlign:'left',background:darkMode?'#111C2A':'#fff',border:'1px solid #D4AF3766',borderRadius:14,padding:'12px 14px',marginBottom:10,cursor:'pointer',fontFamily:'inherit',color:'#D4AF37'}}>
+                <Icon name='shield' size={20}/>
+                <span style={{flex:1}}>
+                  <span style={{display:'block',color:darkMode?'#F5F6F8':'#101E35',fontWeight:700,fontSize:13}}>{L('Du wirst nicht gerankt','You are not ranked','Tu n\'es pas classé','No apareces en el ranking')}</span>
+                  <span style={{display:'block',color:'#89919D',fontSize:12,marginTop:2}}>{L('Trag dein Gym ein, damit deine Kämpfe in der Rangliste zählen.','Add your gym so your fights count in the ranking.','Ajoute ta salle pour que tes combats comptent dans le classement.','Añade tu gimnasio para que tus combates cuenten en el ranking.')}</span>
+                </span>
+                <span style={{color:'#D4AF37',fontWeight:700,fontSize:12,whiteSpace:'nowrap'}}>{L('Gym eintragen','Add gym','Ajouter','Añadir')} ›</span>
+              </button>
+            )}
             {/* STATS-ZEILE */}
             <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',background:darkMode?'#111C2A':'#fff',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),borderRadius:20,padding:'14px 4px',marginBottom:11,boxShadow:'0 1px 4px rgba(0,0,0,0.05)'}}>
               {[[L('Siege','Wins','Victoires','Victorias'),stats.wins],[L('Niederl.','Losses','Défaites','Derrotas'),stats.losses],[L('Unentsch.','Draws','Nuls','Empates'),stats.draws],['KOs',stats.ko]].map(([lbl,val],k)=>(
