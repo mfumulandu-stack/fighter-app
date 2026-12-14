@@ -274,6 +274,8 @@ function MainApp(){
   const allProfilesAtRef=React.useRef(0);
   const [rankingLoading,setRankingLoading]=useState(false);
   const [whoLikedTab,setWhoLikedTab]=useState(false);
+  /* LIKES-FIX */
+  const [whoLikedLoading,setWhoLikedLoading]=useState(false);
   const [newLikesCount,setNewLikesCount]=useState(0);
   const [lastLikesCheck,setLastLikesCheck]=useState(()=>{try{return localStorage.getItem('fighter_likes_check')||'2000-01-01'}catch{return '2000-01-01'}});
   const [likesBannerSeen,setLikesBannerSeen]=useState(()=>{try{return localStorage.getItem('fighter_banner_seen')||''}catch{return ''}});
@@ -1172,7 +1174,7 @@ function MainApp(){
     try{
       const token=s?.token||session?.token;
       const profileFields=LIST_FIELDS;
-      const resp=await fetch(SUPA_URL+'/rest/v1/profiles?banned=neq.true&is_brand=neq.true&order=created_at.desc&limit=2000&select='+profileFields,{
+      const resp=await fetch(SUPA_URL+'/rest/v1/profiles?banned=not.is.true&is_brand=not.is.true&order=created_at.desc&limit=2000&select='+profileFields,{
         headers:{apikey:SUPA_KEY,Authorization:'Bearer '+token}
       });
       const data=await resp.json();
@@ -1183,7 +1185,7 @@ function MainApp(){
       }else{
         // Fallback mit anon key
         try{
-          const r2=await fetch(SUPA_URL+'/rest/v1/profiles?banned=neq.true&is_brand=neq.true&order=created_at.desc&limit=500&select='+profileFields,{
+          const r2=await fetch(SUPA_URL+'/rest/v1/profiles?banned=not.is.true&is_brand=not.is.true&order=created_at.desc&limit=500&select='+profileFields,{
             headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}
           });
           const d2=await r2.json();
@@ -1194,6 +1196,7 @@ function MainApp(){
   }
 
   async function loadWhoLikedMe(s,myP){
+    setWhoLikedLoading(true);
     try{
       // Alle die mich geliket haben
       const likes=await dbSelect('swipes','target_id=eq.'+myP.id+'&direction=eq.like',s.token);
@@ -1203,7 +1206,7 @@ function MainApp(){
       const iAlreadyLiked=new Set(Array.isArray(mySwipes)?mySwipes.filter(x=>x.direction==='like').map(x=>x.target_id):[]);
       // Profile dazu laden
       const ids=likes.map(l=>l.swiper_id);
-      const profiles=await dbSelect('profiles','id=in.('+ids.join(',')+')'+'&banned=neq.true&is_brand=neq.true&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
+      const profiles=await dbSelect('profiles','id=in.('+ids.join(',')+')'+'&banned=not.is.true&is_brand=not.is.true&select=id,user_id,name,age,city,gym,style,avatar_url,weight_class,is_pro,country,gender,wins,losses,draws,ko,last_seen,weight,height,videos,gallery,bio,record_verified,history_public,banned,social_url',s.token);
       if(!Array.isArray(profiles))return;
       await withCoarseLocations(profiles,s.token);
       // Bereits gematchte UND bereits von mir gelikte rausfiltern
@@ -1226,7 +1229,13 @@ function MainApp(){
         sendLocalNotification(''+newLikes.length+' neue Fighter interessieren sich für dich!','Schau nach wer dich geliket hat');
       }
     }catch{}
+    finally{setWhoLikedLoading(false);}
   }
+  // Beim Oeffnen von "Interesse an dir" immer frisch laden - sonst fehlt
+  // genau der Like, zu dem gerade die Push-Nachricht kam.
+  useEffect(()=>{
+    if(whoLikedTab&&session&&myProfile?.id)loadWhoLikedMe(session,myProfile);
+  },[whoLikedTab,myProfile?.id]);
 
   // IDs die in dieser Session bereits geswiped wurden — verhindert Karten-Reset bei Reload
   const sessionSwipedRef=React.useRef(new Set());
@@ -1236,10 +1245,10 @@ function MainApp(){
     // Sicherheitsnetz: Platzhalter nie laenger als 20 s zeigen, auch wenn die Abfrage haengt
     setTimeout(()=>setCardsReady(true),20000);
     try{
-      let all = await dbSelect('profiles','user_id=neq.'+s.userId+'&banned=neq.true&is_brand=neq.true&order=created_at.desc&limit=2000&select='+CARD_FIELDS,s.token);
+      let all = await dbSelect('profiles','user_id=neq.'+s.userId+'&banned=not.is.true&is_brand=not.is.true&order=created_at.desc&limit=2000&select='+CARD_FIELDS,s.token);
       if(!Array.isArray(all)||all.length===0){
         try{
-          const r=await fetch(SUPA_URL+'/rest/v1/profiles?user_id=neq.'+s.userId+'&banned=neq.true&is_brand=neq.true&select='+CARD_FIELDS,{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}});
+          const r=await fetch(SUPA_URL+'/rest/v1/profiles?user_id=neq.'+s.userId+'&banned=not.is.true&is_brand=not.is.true&select='+CARD_FIELDS,{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}});
           all=await r.json();
         }catch{}
       }
@@ -2821,8 +2830,8 @@ function MainApp(){
       })
       .filter(f=>{
         const fCountry=f.isMe?myCountry:(f.country||null);
-        if(!fCountry)return false;
         if(countryFilter==='world')return true;
+        if(!fCountry)return false;
         return myCountry&&fCountry===myCountry;
       })
       .filter(f=>{
@@ -2949,7 +2958,9 @@ function MainApp(){
         </div>
       </div>
       <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',overscrollBehavior:'contain',padding:'12px 16px calc(24px + env(safe-area-inset-bottom))',display:'flex',flexDirection:'column',gap:10}}>
-        {whoLikedMe.length===0?(
+        {whoLikedMe.length===0&&whoLikedLoading?(
+          <div role='status' style={{textAlign:'center',padding:'60px 20px',color:darkMode?'#89919D':'#647184',fontSize:14}}>{L('Lädt…','Loading…','Chargement…','Cargando…')}</div>
+        ):whoLikedMe.length===0?(
           <div style={{textAlign:'center',padding:'60px 20px',color:darkMode?'#647184':'#bbb'}}>
             <div style={{fontSize:48,marginBottom:12}}><Icon name='swords' size={40}/></div>
             <div style={{fontSize:14}}>{t.noOneLiked}</div>

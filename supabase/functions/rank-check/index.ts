@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
     if (!caller) { return new Response(JSON.stringify({ error: "Login erforderlich" }), { status: 401, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); }
     // Alle nicht gesperrten Profile mit Kampfstatistik + letztem Rang holen
     const profRes = await fetch(
-      `${SUPA_URL}/rest/v1/profiles?select=id,name,wins,losses,draws,push_token,last_rank_position&banned=neq.true`,
+      `${SUPA_URL}/rest/v1/profiles?select=id,name,wins,losses,draws,push_token,last_rank_position&banned=not.is.true`,
       { headers: { apikey: SUPA_SERVICE_KEY, Authorization: `Bearer ${SUPA_SERVICE_KEY}` } },
     );
     const profiles = await profRes.json();

@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
     const profiles: unknown[] = [];
     for (let from = 0; from < 20000; from += 1000) {
       const r = await fetch(
-        `${SUPA_URL}/rest/v1/profiles?push_token=not.is.null&banned=neq.true&is_brand=neq.true&select=id,push_token,lat,lon,city`,
+        `${SUPA_URL}/rest/v1/profiles?push_token=not.is.null&banned=not.is.true&is_brand=not.is.true&select=id,push_token,lat,lon,city`,
         { headers: { ...svc, Range: `${from}-${from + 999}`, "Range-Unit": "items" } },
       );
       const page = await r.json();

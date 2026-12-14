@@ -1565,7 +1565,7 @@ export default function AdminPanel({
                     // PROFIL-ID - und die beiden sind bei KEINEM der Profile
                     // gleich. Dadurch wurde zwar fuer jeden Nutzer eine Zeile
                     // geschrieben, aber niemand konnte sie je sehen.
-                    const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?select=user_id&banned=neq.true&limit=5000',{},session?.token);
+                    const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?select=user_id&banned=not.is.true&limit=5000',{},session?.token);
                     const users=await resp.json();
                     if(!Array.isArray(users)||users.length===0){showMsg('Keine User gefunden');setAdminSaving(false);return;}
                     const empfaenger=users.map(u=>u.user_id).filter(Boolean);
