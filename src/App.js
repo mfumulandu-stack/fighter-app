@@ -42,6 +42,7 @@ import PhotoCropEditor from './PhotoCropEditor';
 import { sortEventsForApp, isEventOver } from './eventOrder';
 /* EVENT-EXPIRED */
 import { rankCompare } from './rankOrder';
+import { shouldShowInsta, snoozeInsta, openInsta, INSTA_HANDLE } from './instaPrompt';
 import { coachCompare } from './coachOrder';
 import CityPicker from './CityPicker';
 import { loadCityIndex, nearestCity, exactCity } from './cityIndex';
@@ -237,6 +238,7 @@ function MainApp(){
   const [showGlobe,setShowGlobe]=useState(false);
   // Bewertungs-Aufforderung ("Gefällt dir die Fighter App?")
   const [showRating,setShowRating]=useState(false);
+  const [showInsta,setShowInsta]=useState(false);
   const ratingCheckedRef=useRef(false);
   const swipeStartX=useRef(null);
   const [uploadingGallery,setUploadingGallery]=useState(false);
@@ -1046,6 +1048,18 @@ function MainApp(){
         // kurz warten, damit der Dialog nicht mitten in den Ladevorgang platzt
         setTimeout(()=>setShowRating(true),4000);
       }
+    }catch(e){}
+  },[screen,session]);
+  // INSTA-PROMPT: "Folg uns auf Instagram" - in der App, nie gleichzeitig mit
+  // der Bewertungs-Aufforderung (siehe instaPrompt.js fuer die Regeln)
+  const instaCheckedRef=useRef(false);
+  useEffect(()=>{
+    if(screen!=='main'||!session||instaCheckedRef.current)return;
+    instaCheckedRef.current=true;
+    try{
+      const opens=parseInt(localStorage.getItem('fighter_open_count')||'0',10)||0;
+      const rateOpen=localStorage.getItem('fighter_rate_done')!=='1'&&!(parseInt(localStorage.getItem('fighter_rate_snooze')||'0',10)>Date.now())&&opens>=3;
+      if(!rateOpen&&shouldShowInsta(localStorage,Date.now(),opens))setTimeout(()=>setShowInsta(true),6000);
     }catch(e){}
   },[screen,session]);
 
@@ -3735,6 +3749,7 @@ function MainApp(){
                 {icon:'',label:L('Equipment','Equipment','Équipement','Equipamiento'),action:()=>{setShowEquipment(true);setShowMenu(false);}},
                 {icon:'',label:L('Supplements','Supplements','Compléments','Suplementos'),action:()=>{setShowSupplements(true);setShowMenu(false);}},
                 {icon:'',label:L('So funktioniert FIGHTER','How FIGHTER works','Comment fonctionne FIGHTER','Cómo funciona FIGHTER'),action:()=>{setShowMenu(false);setShowFeatureTour(true);}},
+                {icon:'',label:L('Folg uns auf Instagram','Follow us on Instagram','Suis-nous sur Instagram','Síguenos en Instagram'),action:()=>{setShowMenu(false);openInsta(localStorage);}},
               ].map(item=>(
                 <div key={item.label} onClick={item.action}
                   style={{display:'flex',alignItems:'center',gap:12,padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px',transition:'background 0.15s'}}
@@ -4048,6 +4063,28 @@ function MainApp(){
       )}
 
       {/* BEWERTUNGS-AUFFORDERUNG */}
+      {showInsta&&(
+        <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:1500,display:'flex',alignItems:'center',justifyContent:'center',padding:24}} onClick={()=>{snoozeInsta(localStorage,Date.now());setShowInsta(false);}}>
+          <div onClick={e=>e.stopPropagation()} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,padding:'28px 24px',maxWidth:340,width:'100%',textAlign:'center',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),boxShadow:'0 20px 60px rgba(0,0,0,0.4)'}}>
+            <div style={{display:'flex',justifyContent:'center',marginBottom:10,color:darkMode?'#F5F6F8':'#101E35'}}>
+              <svg width='44' height='44' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.7' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='0.8' fill='currentColor'/></svg>
+            </div>
+            <div className='rj' style={{color:darkMode?'#fff':'#101E35',fontSize:24,letterSpacing:1,marginBottom:8}}>
+              {L('Folg uns auf Instagram','Follow us on Instagram','Suis-nous sur Instagram','Síguenos en Instagram')}
+            </div>
+            <div style={{color:darkMode?'#89919D':'#647184',fontSize:14,lineHeight:1.6,marginBottom:22}}>
+              {L('Events, neue Funktionen und die besten Fights aus der Community – zuerst auf ','Events, new features and the best fights from the community – first on ','Événements, nouveautés et les meilleurs combats de la communauté – d\'abord sur ','Eventos, novedades y los mejores combates de la comunidad – primero en ')}<b>{INSTA_HANDLE}</b>
+            </div>
+            <button onClick={()=>{openInsta(localStorage);setShowInsta(false);}} style={{width:'100%',padding:'14px',borderRadius:12,background:`linear-gradient(135deg,#253B59,#345C85)`,border:'none',color:'#fff',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:17,letterSpacing:1,cursor:'pointer',marginBottom:8,minHeight:48}}>
+              {L('JETZT FOLGEN','FOLLOW NOW','SUIVRE','SEGUIR')}
+            </button>
+            <button onClick={()=>{snoozeInsta(localStorage,Date.now());setShowInsta(false);}} style={{width:'100%',padding:'10px',borderRadius:12,background:'none',border:'none',color:darkMode?'#647184':'#89919D',fontSize:13,fontWeight:600,cursor:'pointer',minHeight:44}}>
+              {L('Später','Later','Plus tard','Más tarde')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {showRating&&(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:1500,display:'flex',alignItems:'center',justifyContent:'center',padding:24}} onClick={snoozeRating}>
           <div onClick={e=>e.stopPropagation()} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,padding:'28px 24px',maxWidth:340,width:'100%',textAlign:'center',border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),boxShadow:'0 20px 60px rgba(0,0,0,0.4)'}}>
@@ -5896,13 +5933,13 @@ function MainApp(){
             <button onClick={()=>setShowImpressum(false)} style={{background:'none',border:'none',color:'#345C85',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
             <div style={{background:'#fff',borderRadius:20,padding:'20px',border:'1px solid #D5DCE5'}}>
               <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#101E35',letterSpacing:2,marginBottom:4}}>IMPRESSUM</div>
-              <div style={{color:'#345C85',fontSize:10,letterSpacing:2,marginBottom:20}}>Angaben gemäß § 5 TMG</div>
+              <div style={{color:'#345C85',fontSize:10,letterSpacing:2,marginBottom:20}}>Angaben gemäß § 5 DDG</div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Betreiber</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen, Deutschland</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Kontakt</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>E-Mail: mfumulandu@gmail.com</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Haftungsausschluss</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Inhalte mit größter Sorgfalt erstellt. Nach §§ 8-10 TMG keine Pflicht zur Überwachung übermittelter Informationen.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Kontakt</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>E-Mail: junior.landu@fighterapp.de · Website: www.fighterapp.de</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Haftungsausschluss</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Inhalte mit größter Sorgfalt erstellt. Nach §§ 7-10 DDG keine Pflicht zur Überwachung übermittelter Informationen.</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Urheberrecht</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Inhalte unterliegen dem deutschen Urheberrecht. Vervielfältigung bedarf der Zustimmung.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Streitbeilegung</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>EU-Plattform: ec.europa.eu/consumers/odr</div></div>
-              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>Streitbeilegung</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil.</div></div>
+              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Dezember 2026</div>
             </div>
           </div>
         </div>
@@ -5915,13 +5952,14 @@ function MainApp(){
             <div style={{background:'#fff',borderRadius:20,padding:'20px',border:'1px solid #D5DCE5'}}>
               <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:22,color:'#101E35',letterSpacing:2,marginBottom:4}}>DATENSCHUTZ</div>
               <div style={{color:'#345C85',fontSize:10,letterSpacing:2,marginBottom:20}}>Datenschutzerklärung gemäß DSGVO</div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>1. Verantwortlicher</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen. E-Mail: mfumulandu@gmail.com</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>1. Verantwortlicher</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Junior Landu Mfumu, Ottostraße 43, 52070 Aachen. E-Mail: support@fighterapp.de</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>2. Erhobene Daten</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>E-Mail, Name, Alter, Stadt, Gym, Kampfstil, Profilbild, Nachrichten, Swipes und Matches.</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>3. Zweck</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Bereitstellung der App, Matching, Chat, Gym-Verzeichnis und Ranglisten.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>4. Datenweitergabe</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Keine Weitergabe an Dritte. Dienste: Supabase (EU), Vercel, Resend.</div></div>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>4. Datenweitergabe</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Kein Verkauf von Daten. Dienstleister: Supabase (EU), Vercel, Resend, Stripe (Tickets), Apple (Push). Details in der vollständigen Erklärung.</div></div>
               <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>5. Deine Rechte</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>Auskunft, Berichtigung, Löschung. Account löschen: Profil → Einstellungen.</div></div>
-              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>6. Kontakt</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>mfumulandu@gmail.com</div></div>
-              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Mai 2026</div>
+              <a href='https://www.fighterapp.de/datenschutz/' target='_blank' rel='noopener noreferrer' style={{display:'block',textAlign:'center',padding:'12px',borderRadius:12,background:'#345C85',color:'#fff',fontWeight:700,fontSize:13,textDecoration:'none',margin:'6px 0 14px'}}>Vollständige Datenschutzerklärung öffnen</a>
+              <div style={{marginBottom:14}}><div style={{fontWeight:700,color:'#101E35',fontSize:13,marginBottom:5,borderLeft:'3px solid #345C85',paddingLeft:8}}>6. Kontakt</div><div style={{color:'#647184',fontSize:13,lineHeight:1.8}}>support@fighterapp.de</div></div>
+              <div style={{color:'#89919D',fontSize:10,textAlign:'center',marginTop:8}}>Stand: Dezember 2026</div>
             </div>
           </div>
         </div>
