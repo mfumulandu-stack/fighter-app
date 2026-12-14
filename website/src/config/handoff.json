@@ -1,0 +1,17 @@
+{
+  "_info": "Uebergabe von der alten App-Adresse (www.fighterapp.de) an die Web-App (app.fighterapp.de). Nur der oeffentliche anon-Schluessel - NIE den service_role-Schluessel eintragen.",
+  "enabled": true,
+  "supabaseUrl": "https://uykdrmymjvqgebsmndme.supabase.co",
+  "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5a2RybXltanZxZ2Vic21uZG1lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NzgzNDMsImV4cCI6MjA5MjI1NDM0M30.evhJ-C3jNPkcofVMOR50HHKR9KZ3w1k2TmY-N3jQFzk",
+  "sessionStorageKey": "fighter_v5",
+  "ignoreQueryKeys": [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "fbclid",
+    "gclid",
+    "lang"
+  ]
+}

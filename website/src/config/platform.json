@@ -1,0 +1,9 @@
+{
+  "_info": "Zentrale Plattform-Konfiguration. Play-Store-Button erscheint erst, wenn androidNativeAvailable=true UND googlePlayUrl gesetzt ist.",
+  "iosAvailable": true,
+  "appStoreUrl": "https://apps.apple.com/gb/app/fighter-combat-sparring/id6779692192",
+  "webAppAvailable": true,
+  "webAppUrl": "https://app.fighterapp.de",
+  "androidNativeAvailable": false,
+  "googlePlayUrl": null
+}

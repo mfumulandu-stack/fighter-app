@@ -1,0 +1,19 @@
+{
+  "_info": "Unternehmens- und Kontaktdaten. Nur bestaetigte Angaben eintragen. null = fehlt (wird im Impressum sichtbar markiert und blockiert den Produktions-Build).",
+  "brand": "FIGHTER",
+  "product": "FIGHTER – Combat & Sparring",
+  "founder": "Junior Landu Mfumu",
+  "email": "junior.landu@fighterapp.de",
+  "phone": "+49 151 46316895",
+  "phoneHref": "+4915146316895",
+  "companyStatus": "formation",
+  "legal": {
+    "responsiblePerson": "Junior Landu Mfumu",
+    "street": null,
+    "zipCity": null,
+    "country": "Deutschland",
+    "registry": null,
+    "vatId": null
+  },
+  "social": []
+}
