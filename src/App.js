@@ -42,6 +42,7 @@ import PhotoCropEditor from './PhotoCropEditor';
 import { sortEventsForApp, isEventOver } from './eventOrder';
 /* EVENT-EXPIRED */
 import { rankCompare } from './rankOrder';
+import { coachCompare } from './coachOrder';
 import CityPicker from './CityPicker';
 import { loadCityIndex, nearestCity, exactCity } from './cityIndex';
 import { matchDistanceKm } from './geoDist';
@@ -1791,7 +1792,7 @@ function MainApp(){
         const r=byCoach[c.id]||{total:0,count:0};
         const mine=Array.isArray(ratings)?ratings.find(x=>x.coach_id===c.id&&x.user_id===(s?.userId||session?.userId)):null;
         return{...c,avgRating:r.count>0?(r.total/r.count):0,ratingCount:r.count,myRating:mine?mine.stars:0};
-      }).sort((a,b)=>b.avgRating-a.avgRating);
+      }).sort(coachCompare); // Bewertung zuerst, dann Erfahrung (src/coachOrder.js)
       setCoaches(list);
       return list;
     }catch(e){console.error('loadCoaches',e);return [];}
