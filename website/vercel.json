@@ -4,7 +4,6 @@
   "outputDirectory": "dist",
   "installCommand": "true",
   "framework": null,
-  "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
     {
