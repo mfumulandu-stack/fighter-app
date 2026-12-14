@@ -52,6 +52,7 @@ const P = {
   tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
   bus: '<rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8 20.5v-3M16 20.5v-3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
 };
 const ic = (n, s = 22, cls = '') => `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 const wordmarkSvg = readFileSync(join(SRC, 'assets/img/fighter-wordmark.svg'), 'utf8').replace(/fill="#F5F6F8"/g, 'fill="currentColor"');
@@ -112,12 +113,15 @@ function head(t, page) {
 <link rel="alternate" hreflang="de" href="${abs(path('de', page))}">
 <link rel="alternate" hreflang="en" href="${abs(path('en', page))}">
 <link rel="alternate" hreflang="x-default" href="${abs(path('de', page))}">` : '';
-  const ld = page === 'home' ? `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Organization', name: site.brand, url: BASE + '/', logo: abs('/assets/img/app-icon-512.png'), email: site.email, founder: { '@type': 'Person', name: site.founder } },
-      { '@type': 'MobileApplication', name: site.product, operatingSystem: 'iOS', applicationCategory: 'SportsApplication', installUrl: platform.appStoreUrl, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
-      { '@type': 'WebApplication', name: site.product, url: platform.webAppUrl, applicationCategory: 'SportsApplication', browserRequirements: 'Requires JavaScript' },
-    ] })}</script>` : '';
+  const sameAs = [...(site.social || []).map(s => s.url), platform.appStoreUrl];
+  const graph = [
+    { '@type': 'WebSite', '@id': BASE + '/#website', name: 'FIGHTER', alternateName: ['FIGHTER App', 'FIGHTER – Combat & Sparring', 'fighterapp.de'], url: BASE + '/', inLanguage: ['de', 'en'], publisher: { '@id': BASE + '/#org' } },
+    { '@type': 'Organization', '@id': BASE + '/#org', name: site.brand, url: BASE + '/', logo: abs('/assets/img/app-icon-512.png'), email: site.email, founder: { '@type': 'Person', name: site.founder }, sameAs },
+    { '@type': 'MobileApplication', name: site.product, operatingSystem: 'iOS', applicationCategory: 'SportsApplication', installUrl: platform.appStoreUrl, url: platform.appStoreUrl, image: abs('/assets/img/app-icon-512.png'), offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': BASE + '/#org' } },
+    { '@type': 'WebApplication', name: site.product, url: platform.webAppUrl, applicationCategory: 'SportsApplication', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  ];
+  if (page === 'home') graph.push({ '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fill(a, { email: site.email, phone: site.phone }) } })) });
+  const ld = page === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '';
   return `<!doctype html>
 <html lang="${t.lang}" data-device="desktop">
 <head>
@@ -140,6 +144,8 @@ ${p ? `<meta property="og:url" content="${abs(p)}">` : ''}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6779692192">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/app-icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -200,6 +206,7 @@ function footer(t) {
       <div class="f-brand">
         <a href="${h}" aria-label="${esc(t.nav.home)}">${wordmark('FIGHTER', 'wm wm-f')}</a>
         <p>${esc(t.footer.tagline)}</p>
+        ${(site.social || []).map(s => `<a class="f-social" href="${esc(s.url)}" rel="noopener me" data-track="social_${esc(s.name.toLowerCase())}_click" aria-label="FIGHTER auf ${esc(s.name)} (${esc(s.handle)})">${ic('insta', 20)}<span>${esc(s.handle)}</span></a>`).join('')}
         ${ctaGroup(t, 'stack-sm')}
       </div>
       <nav class="f-cols" aria-label="Footer">
@@ -462,6 +469,7 @@ function notFound(t) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(SRC, 'assets'), join(OUT, 'assets'), { recursive: true });
+if (existsSync(join(SRC, 'root'))) cpSync(join(SRC, 'root'), OUT, { recursive: true }); // SEO-2: /favicon.ico
 const R = { home, business, about, vision, investors, contact, impressum, datenschutz };
 const urls = [];
 for (const t of [de, en]) {
@@ -476,7 +484,7 @@ writeFileSync(join(OUT, '404.html'), notFound(de));
 const pages = [...new Set(urls)];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pages.map(pg => ['de', 'en'].map(l => `  <url><loc>${abs(path(l, pg))}</loc><xhtml:link rel="alternate" hreflang="de" href="${abs(path('de', pg))}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(path('en', pg))}"/></url>`).join('\n')).join('\n')}
+${pages.map(pg => ['de', 'en'].map(l => `  <url><loc>${abs(path(l, pg))}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${abs(path('de', pg))}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(path('en', pg))}"/></url>`).join('\n')).join('\n')}
 </urlset>
 `);
 writeFileSync(join(OUT, 'robots.txt'), ENV === 'production' ? `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');

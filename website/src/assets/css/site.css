@@ -365,3 +365,7 @@ mark.missing{background:rgba(137,145,157,.25);color:var(--text-l);padding:2px 6p
 .legal a{color:var(--active);word-break:break-word}
 .legal .dots{margin:var(--s3) 0}
 .legal ul + p{margin-top:var(--s4)}
+
+/* Social */
+.f-social{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:var(--s3);color:var(--muted-d);text-decoration:none;font-weight:600;font-size:14.5px}
+.f-social:hover{color:var(--off)}

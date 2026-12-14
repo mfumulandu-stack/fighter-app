@@ -30,7 +30,7 @@ Alle Texte stehen in `website/src/i18n/de.mjs` und `en.mjs`. Neue Aussagen nur a
 - Namen und Logos möglicher Partner (Uber, Dott, TIER, ÖPNV, Marken)
 - Finanzkennzahlen, Bewertung, Cap Table
 - Fotos von Personen: Es gibt im Repo keine lizenzierten Athletenfotos
-- Social-Media-Links: Im Repo sind keine verifizierten Profile hinterlegt (`site.json` → `social: []`)
+- Social-Media: Instagram @fighterapq vom Inhaber bestätigt (14.12.2026), weitere Profile erst nach Bestätigung
 
 ## Interne Liste möglicher Benefit-Partner (nicht veröffentlichen)
 Uber · Dott · TIER bzw. Nachfolger · ÖPNV-Anbieter · Sportbekleidung · Ernährung · lokale Geschäfte.

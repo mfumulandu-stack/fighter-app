@@ -15,6 +15,12 @@
     "registry": null,
     "vatId": null
   },
-  "social": [],
+  "social": [
+    {
+      "name": "Instagram",
+      "handle": "@fighterapq",
+      "url": "https://www.instagram.com/fighterapq/"
+    }
+  ],
   "supportEmail": "support@fighterapp.de"
 }
