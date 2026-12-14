@@ -32,7 +32,7 @@ export default {
   showcase: {
     kicker: 'The app', title: 'Everything for your training. In one app.',
     text: 'Real screens from the FIGHTER app.',
-    demo: 'Example screen with demo data',
+    demo: 'Example screen · people anonymised',
     prev: 'Previous screen', next: 'Next screen', label: 'App screens',
     items: [
       { id: 'fight', name: 'Matching', title: 'Find the right partners', text: 'Swipe through combat athletes near you – by style, weight class and distance. A mutual like is a match.' },
