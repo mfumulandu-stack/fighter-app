@@ -3732,6 +3732,7 @@ function MainApp(){
                 {icon:'',label:L('Mein Profil','My profile','Mon profil','Mi perfil'),action:()=>{setTab('stats');setShowMenu(false);}},
                 {icon:'',label:L('Equipment','Equipment','Équipement','Equipamiento'),action:()=>{setShowEquipment(true);setShowMenu(false);}},
                 {icon:'',label:L('Supplements','Supplements','Compléments','Suplementos'),action:()=>{setShowSupplements(true);setShowMenu(false);}},
+                {icon:'',label:L('So funktioniert FIGHTER','How FIGHTER works','Comment fonctionne FIGHTER','Cómo funciona FIGHTER'),action:()=>{setShowMenu(false);setShowFeatureTour(true);}},
               ].map(item=>(
                 <div key={item.label} onClick={item.action}
                   style={{display:'flex',alignItems:'center',gap:12,padding:'10px 18px',cursor:'pointer',borderRadius:8,margin:'1px 8px',transition:'background 0.15s'}}

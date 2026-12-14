@@ -6,7 +6,10 @@ const STEPS = [
   { emoji: '👊', title: 'FIGHT', text: 'Swipe durch Kampfsportler in deiner Nähe und finde passende Sparringspartner — nach Stil, Gewichtsklasse und Erfahrung gefiltert.' },
   { emoji: '💬', title: 'CHAT', text: 'Sobald ihr euch matcht, könnt ihr direkt chatten und ein Training ausmachen.' },
   { emoji: '🏆', title: 'RANG', text: 'Verfolge deine Platzierung in der Rangliste und bewerte Trainer direkt mit Sternen.' },
-  { emoji: '🏋️', title: 'GYMS', text: 'Entdecke Gyms in deiner Stadt, verifiziere deine Mitgliedschaft und schau dir Equipment- und Supplement-Empfehlungen an.' },
+  { emoji: '🏋️', title: 'GYMS', text: 'Entdecke Gyms in deiner Stadt, sieh Bewertungen und plane die Route. Mit dem Code deines Gyms verifizierst du deine Mitgliedschaft.' },
+  { emoji: '📅', title: 'EVENTS', text: 'Im Menü ☰ oben rechts unter „Events“: Trainings, Open Sparrings und Fight Nights. Mit einem Tipp anmelden – kostenpflichtige Events bezahlst du direkt in der App. Neue Events in deiner Nähe meldet dir FIGHTER per Benachrichtigung.' },
+  { emoji: '🥊', title: 'EQUIPMENT', text: 'Im Menü ☰ unter „Equipment“ und „Supplements“ findest du die neuesten Kampfsportartikel unserer Partnermarken – Handschuhe, Schutzausrüstung, Supplements und mehr – mit exklusiven Rabatten für FIGHTER-Mitglieder.' },
+  { emoji: '🏷️', title: 'RABATTE FREISCHALTEN', text: 'Spar bei den neuesten Kampfsportartikeln: Teile im Profil unter „Freunde einladen“ deinen Link. Jeder Freund, der sich registriert und sein Profil fertig anlegt, schaltet dir den Rabattcode einer weiteren Partnermarke frei.' },
   { emoji: '👤', title: 'PROFIL', text: 'Trag deine Kampfstatistiken ein, lad Fotos hoch und stell dein Profil fertig — je vollständiger, desto bessere Matches.' },
 ];
 
@@ -52,4 +55,5 @@ function OnboardingTour({ onFinish, darkMode }) {
   );
 }
 
+export { STEPS };
 export default OnboardingTour;
