@@ -16,7 +16,7 @@ import { SUPA_URL, SUPA_KEY } from './constants';
 export async function authSignUp(email, password) {
   const r = await fetch(SUPA_URL + '/auth/v1/signup', {
     method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPA_KEY },
-    body: JSON.stringify({ email, password, options: { emailRedirectTo: 'https://fighterapp.de' } }),
+    body: JSON.stringify({ email, password, options: { emailRedirectTo: 'https://app.fighterapp.de' } }),
   });
   return r.json();
 }

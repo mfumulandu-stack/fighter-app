@@ -44,7 +44,7 @@ describe('authSignUp (Registrierung)', () => {
     const body = JSON.parse(options.body);
     expect(body.email).toBe('neu@fighterapp.de');
     // Stellt sicher, dass die Bestaetigungsmail auf die richtige Domain zeigt
-    expect(body.options.emailRedirectTo).toBe('https://fighterapp.de');
+    expect(body.options.emailRedirectTo).toBe('https://app.fighterapp.de');
   });
 });
 

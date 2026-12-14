@@ -250,10 +250,10 @@ function EquipCard({eq,darkMode,RED,rank,referralCount=0,onInvite}){
 
   async function shareEquip(e){
     e.stopPropagation();
-    const shareText=eq.brand+' — '+eq.product+' 🥊 Gesehen in der Fighter App: https://fighterapp.de';
+    const shareText=eq.brand+' — '+eq.product+' 🥊 Gesehen in der Fighter App: https://app.fighterapp.de';
     if(navigator.share){
       try{
-        await navigator.share({title:eq.brand+' - '+eq.product,text:shareText,url:'https://fighterapp.de'});
+        await navigator.share({title:eq.brand+' - '+eq.product,text:shareText,url:'https://app.fighterapp.de'});
       }catch{/* Nutzer hat Teilen-Dialog abgebrochen - kein Fehler */}
     }else{
       try{

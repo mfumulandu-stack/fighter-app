@@ -38,8 +38,8 @@ test('Marken und Trainer bekommen keinen Fortschritt', () => {
 });
 
 test('inviteUrl mit und ohne Profil-ID', () => {
-  expect(inviteUrl('abc')).toBe('https://fighterapp.de/?ref=abc');
-  expect(inviteUrl('')).toBe('https://fighterapp.de/');
+  expect(inviteUrl('abc')).toBe('https://app.fighterapp.de/?ref=abc');
+  expect(inviteUrl('')).toBe('https://app.fighterapp.de/');
 });
 
 test('shareLink kopiert, wenn kein natives Teilen da ist', () => {

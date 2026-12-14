@@ -6,7 +6,7 @@
 const SUPA_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPA_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const STRIPE_SECRET_KEY = Deno.env.get("STRIPE_SECRET_KEY")!;
-const APP_URL = "https://fighterapp.de";
+const APP_URL = "https://app.fighterapp.de";
 // Zahlungsseite laeuft nach 2 Stunden ab (Stripe erlaubt 30 Min bis 24 Std). Bei Ablauf meldet der
 // Webhook das und schickt eine Erinnerung - bisher stand die Sitzung 24 Stunden offen.
 const CHECKOUT_TTL_SEC = 2 * 60 * 60;

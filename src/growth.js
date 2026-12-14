@@ -38,5 +38,5 @@ export function shareLink({title,text,url,onCopied}){
 }
 
 export function inviteUrl(profileId){
-  return 'https://fighterapp.de/'+(profileId?'?ref='+profileId:'');
+  return 'https://app.fighterapp.de/'+(profileId?'?ref='+profileId:'');
 }

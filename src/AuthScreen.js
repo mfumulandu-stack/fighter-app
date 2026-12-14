@@ -165,7 +165,7 @@ function AuthScreen({ onSession, appLang, onGuest, initialMode }) {
     try{
       const r=await fetch(SUPA_URL+'/auth/v1/resend',{
         method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY},
-        body:JSON.stringify({type:'signup',email,options:{emailRedirectTo:'https://fighterapp.de'}})
+        body:JSON.stringify({type:'signup',email,options:{emailRedirectTo:'https://app.fighterapp.de'}})
       });
       if(r.ok){setNeedConfirm(false);setInfo(L('Neue Bestätigungsmail an '+email+' gesendet. Schau auch im Spam-Ordner nach.','New confirmation email sent to '+email+'. Check your spam folder too.','Nouvel e-mail de confirmation envoyé à '+email+'. Vérifie aussi tes spams.','Nuevo correo de confirmación enviado a '+email+'. Mira también en spam.'));}
       else{const d=await r.json().catch(()=>({}));setErr(authErrorInfo(d,appLang).text||L('Mail konnte nicht gesendet werden. Bitte später erneut versuchen.', 'Email could not be sent. Please try again later.', 'L\'e-mail n\'a pas pu être envoyé. Réessaie plus tard.', 'No se pudo enviar el correo. Inténtalo más tarde.'));}

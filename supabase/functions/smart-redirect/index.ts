@@ -9,7 +9,7 @@
 // Aufruf per Link: https://uykdrmymjvqgebsmndme.supabase.co/functions/v1/smart-redirect?to=equipment
 
 const APP_STORE_URL = "https://apps.apple.com/app/id6779692192";
-const WEBSITE_URL = "https://fighterapp.de";
+const WEBSITE_URL = "https://app.fighterapp.de";
 // Eigenes URL-Schema der App (aus capacitor.config.ts / Android Manifest)
 const APP_SCHEME = "fighter";
 

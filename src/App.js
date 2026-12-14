@@ -4946,7 +4946,7 @@ function MainApp(){
                 </div>
               )}
               <button onClick={()=>{
-                const inviteLink='https://fighterapp.de/?ref='+(myProfile?.id||'');
+                const inviteLink='https://app.fighterapp.de/?ref='+(myProfile?.id||'');
                 const shareText=L('🥊 Komm zu Fighter! Lade die App und gib bei der Registrierung meinen Einladungscode ein: ', '🥊 Join me on Fighter! Download the app and enter my invite code when signing up: ', '🥊 Rejoins-moi sur Fighter ! Télécharge l\'app et saisis mon code d\'invitation à l\'inscription : ', '🥊 ¡Ven a Fighter! Descarga la app e introduce mi código de invitación al registrarte: ')+inviteCodeOf(myProfile?.id)+'\n'+inviteLink;
                 if(navigator.share){navigator.share({title:'Fighter App',text:shareText,url:inviteLink}).catch(()=>{});}
                 else{navigator.clipboard?.writeText(inviteLink);showMsg(L('Einladungslink kopiert!', 'Invite link copied!', 'Lien d\'invitation copié !', '¡Enlace de invitación copiado!'));}

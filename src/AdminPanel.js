@@ -1411,7 +1411,7 @@ export default function AdminPanel({
                     // WICHTIG: getrimmt verlinken. Das Partner-Dashboard sucht
                     // mit brand=ilike.*name* - ein Leerzeichen am Ende wuerde
                     // zu "%Golden Nation %" und faende nichts.
-                    const link='https://fighterapp.de/?partner='+encodeURIComponent(marke);
+                    const link='https://app.fighterapp.de/?partner='+encodeURIComponent(marke);
                     try{
                       await navigator.clipboard.writeText(link);
                       showMsg('🔗 Link kopiert!');
@@ -1727,7 +1727,7 @@ export default function AdminPanel({
                               userToken:session?.token,
                               to:u.email,
                               subject:'Fast geschafft — schließ dein Fighter-Profil ab 🥊',
-                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#0B1420;color:#fff;border-radius:12px"><h1 style="color:#345C85;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>du hast dich bei Fighter registriert, aber dein Profil noch nicht fertig eingerichtet. Nur noch ein paar Schritte (Foto, Gewichtsklasse, Kampfstil) und du kannst loslegen!</p><a href="https://fighterapp.de" style="display:inline-block;background:#345C85;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">👊 Jetzt fertig einrichten</a><p style="color:#647184;font-size:13px;margin-top:16px">Finde Sparringpartner & Gegner in deiner Nähe.<br>Swipe. Match. Fight.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #182637;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
+                              html:'<div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#0B1420;color:#fff;border-radius:12px"><h1 style="color:#345C85;font-size:28px;letter-spacing:4px;margin:0 0 16px">FIGHTER</h1><p style="font-size:15px;line-height:1.6">Hey,<br><br>du hast dich bei Fighter registriert, aber dein Profil noch nicht fertig eingerichtet. Nur noch ein paar Schritte (Foto, Gewichtsklasse, Kampfstil) und du kannst loslegen!</p><a href="https://app.fighterapp.de" style="display:inline-block;background:#345C85;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin:16px 0">👊 Jetzt fertig einrichten</a><p style="color:#647184;font-size:13px;margin-top:16px">Finde Sparringpartner & Gegner in deiner Nähe.<br>Swipe. Match. Fight.</p><p style="color:#444;font-size:11px;margin-top:24px;border-top:1px solid #182637;padding-top:12px">© 2026 Fighter App · fighterapp.de</p></div>'
                             })
                           });
                           if(r.ok)sent++;

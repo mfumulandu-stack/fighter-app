@@ -1,4 +1,4 @@
-// Einladungslink (https://fighterapp.de/?ref=<profil-id>), geoeffnet im Safari
+// Einladungslink (https://app.fighterapp.de/?ref=<profil-id>; alte Links auf fighterapp.de werden weitergeleitet), geoeffnet im Safari
 // auf dem iPhone: Statt die Web-App zu zeigen, geht es zum App Store. Der Code
 // des Einladenden geht beim App-Store-Download verloren, deshalb zeigen wir ihn
 // vorher an und kopieren ihn beim Antippen in die Zwischenablage.
