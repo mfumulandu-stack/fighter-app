@@ -20,6 +20,7 @@ import { SUPA_URL, SUPA_KEY, RED, APP_STORE_ID } from './constants';
 import { adminFetch, uploadPhoto } from './supabaseApi';
 import { photoFn, REASON_LABEL } from './photoCheck';
 import { sortEventsForAdmin } from './eventOrder';
+import { recordVerifiedPush } from './recordPush';
 import { buildTimeSeries, activeUserCounts, countSince, equipmentRanking, totalEquipmentClicks, eventRevenue, eventParticipationStats, gymStats, rankingActiveCount, DAY_MS } from './adminAnalytics';
 import { participantStatus, adminStatusLabel, capacityCount, paidAmount, revenueOf, paidCount, activeMembersFor, unpaidRows } from './eventPayment';
 
@@ -1192,7 +1193,7 @@ export default function AdminPanel({
                 <div className='rj' style={{color:darkMode?'#fff':'#101E35',fontSize:14,letterSpacing:2,marginBottom:12}}>🏅 REKORD-ANTRÄGE</div>
                 <button onClick={async()=>{
                   try{
-                    const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?record_verified=eq.pending&select=id,name,city,style,record_proof_url,created_at&limit=30',{},session?.token);
+                    const resp=await adminFetch(SUPA_URL+'/rest/v1/profiles?record_verified=eq.pending&select=id,user_id,name,city,gym,style,record_proof_url,created_at&limit=30',{},session?.token);
                     const data=await resp.json();
                     if(Array.isArray(data)){setAdminRecords(data);showMsg('✅ '+data.length+' Antrag/Anträge geladen');}
                     else{setAdminRecords([]);showMsg('❌ Fehler: '+((data&&data.error)||'unerwartete Antwort'));}
@@ -1211,9 +1212,20 @@ export default function AdminPanel({
                     {u.record_proof_url&&<img loading="lazy" src={u.record_proof_url} style={{width:'100%',borderRadius:8,marginBottom:8,maxHeight:200,objectFit:'contain',background:'#E8EDF2'}} alt='Nachweis'/>}
                     <div style={{display:'flex',gap:6}}>
                       <button onClick={async()=>{
-                        await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({record_verified:'verified'})},session?.token);
+                        const vr=await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({record_verified:'verified'})},session?.token);
+                        if(vr&&vr.ok===false){showMsg('❌ Verifizieren fehlgeschlagen ('+vr.status+')');return;}
                         setAdminRecords(prev=>prev.filter(x=>x.id!==u.id));
-                        showMsg('✅ Rekord verifiziert!');
+                        // Push an den Fighter: "Dein Rekord wurde verifiziert ..."
+                        let pushed=false;
+                        if(u.user_id){
+                          try{
+                            const m=recordVerifiedPush(u);
+                            const pr=await fetch(SUPA_URL+'/functions/v1/send-push',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+(session?.token||SUPA_KEY)},body:JSON.stringify({recipientUserId:u.user_id,title:m.title,body:m.body,data:m.data})});
+                            const pj=await pr.json().catch(()=>({}));
+                            pushed=pr.ok&&pj&&pj.success!==false&&!pj.skipped;
+                          }catch(e){console.warn('Rekord-Push',e);}
+                        }
+                        showMsg(pushed?'✅ Rekord verifiziert – Push gesendet':'✅ Rekord verifiziert (kein Push: Nutzer ohne Benachrichtigungen)');
                       }} style={{flex:1,padding:'8px',borderRadius:7,background:'#36966B',border:'none',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer'}}>✅ Bestätigen</button>
                       <button onClick={async()=>{
                         await adminFetch(SUPA_URL+'/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({record_verified:'rejected'})},session?.token);

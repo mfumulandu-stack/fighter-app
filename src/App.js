@@ -896,6 +896,8 @@ function MainApp(){
           else if(data.type==='rate'){openAppStoreReview();}
           // "Jemand interessiert sich für dich" -> Liste öffnen, wer geliked hat
           else if(data.type==='like'){setWhoLikedTab(true);}
+          // "Dein Rekord wurde verifiziert" -> Rangliste
+          else if(data.type==='ranking'){setTab('ranking');}
         }catch(e){console.error('push tap navigation',e);}
       });
     }catch(err){console.error('registerPush Fehler',err);}
