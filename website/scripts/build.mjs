@@ -249,7 +249,7 @@ ${bar ? appBar(t) : ''}
 <script src="${A('js/site.js')}" defer></script>
 </body>
 </html>
-`).replace(/\n\s*\n/g, '\n');
+`).replace(/\n\s*\n/g, '\n').replace(/(\/assets\/img\/[^"\s?,)]+\.(?:webp|png|jpg|svg))(?=["\s,)])/g, `$1?v=${VERSION}`); // BILD-VERSION
 }
 
 const sec = (id, cls, inner, label) => `<section${id ? ` id="${id}"` : ''} class="section ${cls}"${label ? ` aria-labelledby="${label}"` : ''}><div class="container">${inner}</div></section>`;
