@@ -13,7 +13,7 @@
     },
     {
       "source": "/datenschutz.html",
-      "destination": "https://app.fighterapp.de/datenschutz.html",
+      "destination": "/datenschutz/",
       "permanent": false
     },
     {
@@ -37,52 +37,52 @@
       "permanent": false
     },
     {
-      "source": "/partners",
+      "source": "/partners/",
       "destination": "/business/",
       "permanent": false
     },
     {
-      "source": "/en/partners",
+      "source": "/en/partners/",
       "destination": "/en/business/",
       "permanent": false
     },
     {
-      "source": "/features",
+      "source": "/features/",
       "destination": "/#features",
       "permanent": false
     },
     {
-      "source": "/gyms",
+      "source": "/gyms/",
       "destination": "/#gyms",
       "permanent": false
     },
     {
-      "source": "/community",
+      "source": "/community/",
       "destination": "/#community",
       "permanent": false
     },
     {
-      "source": "/faq",
+      "source": "/faq/",
       "destination": "/#faq",
       "permanent": false
     },
     {
-      "source": "/en/features",
+      "source": "/en/features/",
       "destination": "/en/#features",
       "permanent": false
     },
     {
-      "source": "/en/gyms",
+      "source": "/en/gyms/",
       "destination": "/en/#gyms",
       "permanent": false
     },
     {
-      "source": "/en/community",
+      "source": "/en/community/",
       "destination": "/en/#community",
       "permanent": false
     },
     {
-      "source": "/en/faq",
+      "source": "/en/faq/",
       "destination": "/en/#faq",
       "permanent": false
     }

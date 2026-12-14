@@ -20,7 +20,7 @@ export default {
     investors: { title: 'Investor Relations – FIGHTER', desc: 'Unternehmensüberblick, Produkt und strategische Chance von FIGHTER. Kontakt für Investoren.' },
     contact: { title: 'Kontakt – FIGHTER', desc: 'So erreichst du FIGHTER: E-Mail, Telefon, Partnerschaften und Investor Relations.' },
     impressum: { title: 'Impressum – FIGHTER', desc: 'Impressum der FIGHTER-Website.' },
-    datenschutz: { title: 'Datenschutz – FIGHTER Website', desc: 'Datenschutzhinweise für die FIGHTER-Website.' },
+    datenschutz: { title: 'Datenschutzerklärung – FIGHTER', desc: 'Datenschutzerklärung für die FIGHTER iOS-App, die Web-App und die Website fighterapp.de.' },
     notfound: { title: 'Seite nicht gefunden – FIGHTER', desc: 'Diese Seite gibt es nicht. Zur Startseite von FIGHTER – Combat & Sparring.' },
   },
   hero: {
@@ -145,7 +145,7 @@ export default {
     product: 'Produkt', business: 'Business', company: 'Unternehmen', legal: 'Rechtliches',
     app: 'App', webApp: 'Web-App', features: 'Funktionen', community: 'Community', gyms: 'Gyms',
     partner: 'Partner werden', forGyms: 'FIGHTER for Gyms', coop: 'Kooperationen', ir: 'Investor Relations',
-    about: 'Über uns', vision: 'Vision', contact: 'Kontakt', impressum: 'Impressum', datenschutz: 'Datenschutz', appTerms: 'AGB der App', appPrivacy: 'Datenschutz der App',
+    about: 'Über uns', vision: 'Vision', contact: 'Kontakt', impressum: 'Impressum', datenschutz: 'Datenschutz', appTerms: 'AGB',
     lang: 'Sprache', tagline: 'Connecting the world of combat sports.', status: 'Unternehmensgründung in Vorbereitung.',
   },
   pages: {

@@ -54,7 +54,10 @@ for (const f of htmls) {
 for (const f of files.filter(f => /\.(html|js|json)$/.test(f))) if (readFileSync(f, 'utf8').includes('cm9sZSI6InNlcnZpY2Vfcm9sZS')) fail.push(`${f}: service_role-Schluessel!`);
 for (const f of htmls) { const has = readFileSync(f, 'utf8').includes('__fxHandoff=1'); const home = f === join(DIST, 'index.html'); if (has !== home) fail.push(`${f}: Uebergabe-Skript ${has ? 'falsch platziert' : 'fehlt'}`); }
 
-// 5) robots/sitemap
+// 5) Keine offenen Platzhalter in Impressum/Datenschutz
+for (const f of htmls.filter(f => /impressum|datenschutz/.test(f))) { const s = readFileSync(f, 'utf8'); if (/\[[^\]]*(ergänzen|bestätigen|prüfen|angeben)[^\]]*\]/i.test(s)) fail.push(`${f}: offener Platzhalter`); }
+
+// 6) robots/sitemap
 if (!existsSync(join(DIST, 'robots.txt')) || !existsSync(join(DIST, 'sitemap.xml'))) fail.push('robots.txt/sitemap.xml fehlen');
 
 if (fail.length) { console.error('FEHLER:\n- ' + fail.join('\n- ')); process.exit(1); }

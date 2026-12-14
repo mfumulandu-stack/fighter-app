@@ -19,7 +19,7 @@ export default {
     investors: { title: 'Investor Relations – FIGHTER', desc: 'Company overview, product and strategic opportunity of FIGHTER. Investor contact.' },
     contact: { title: 'Contact – FIGHTER', desc: 'How to reach FIGHTER: email, phone, partnerships and investor relations.' },
     impressum: { title: 'Legal notice – FIGHTER', desc: 'Legal notice (Impressum) of the FIGHTER website.' },
-    datenschutz: { title: 'Privacy – FIGHTER website', desc: 'Privacy information for the FIGHTER website.' },
+    datenschutz: { title: 'Privacy – FIGHTER', desc: 'Privacy information for the FIGHTER app, web app and website. The binding privacy policy is available in German.' },
     notfound: { title: 'Page not found – FIGHTER', desc: 'This page does not exist. Go to the FIGHTER – Combat & Sparring home page.' },
   },
   hero: {
@@ -144,7 +144,7 @@ export default {
     product: 'Product', business: 'Business', company: 'Company', legal: 'Legal',
     app: 'App', webApp: 'Web App', features: 'Features', community: 'Community', gyms: 'Gyms',
     partner: 'Become a partner', forGyms: 'FIGHTER for Gyms', coop: 'Partnerships', ir: 'Investor Relations',
-    about: 'About', vision: 'Vision', contact: 'Contact', impressum: 'Legal notice', datenschutz: 'Privacy', appTerms: 'App terms', appPrivacy: 'App privacy',
+    about: 'About', vision: 'Vision', contact: 'Contact', impressum: 'Legal notice', datenschutz: 'Privacy', appTerms: 'Terms (German)',
     lang: 'Language', tagline: 'Connecting the world of combat sports.', status: 'Company formation in preparation.',
   },
   pages: {
@@ -185,7 +185,7 @@ export default {
     contact: { h1: 'Contact', lead: 'We look forward to hearing from you.', mail: 'Email', phone: 'Phone', partner: 'Partnerships', partnerText: 'For gyms, coaches, clubs, organisers and brands.', investor: 'Investors', investorText: 'Investor relations inquiries.', support: 'App support', supportText: 'Questions about your account or the app' },
     impressum: { h1: 'Legal notice (Impressum)', responsible: 'Information according to § 5 DDG', contact: 'Contact', missing: 'Missing – add before publishing', status: 'FIGHTER is in the process of company formation. Register entry and VAT ID will be added after formation, where applicable.', dispute: 'We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.', draft: 'Draft – legal review required before publishing.' },
     datenschutz: {
-      h1: 'Privacy information for the website', draft: 'Draft – legal review required before publishing.',
+      h1: 'Privacy information', draft: 'Draft – legal review required before publishing.', fullNote: 'The binding privacy policy for the FIGHTER app, web app and website is available in German:', fullLink: 'Datenschutzerklärung (German)',
       sections: [
         ['Controller', 'The controller for this website is {person}. Contact: {email}.'],
         ['Hosting', 'The website is operated by a hosting provider. When you visit, technically necessary data (e.g. IP address, time, page requested, browser) is processed in server log files to provide the website securely (Art. 6(1)(f) GDPR).'],

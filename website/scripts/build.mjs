@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import de from '../src/i18n/de.mjs';
 import en from '../src/i18n/en.mjs';
+import privacyDe from '../src/legal/datenschutz.de.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -221,7 +222,7 @@ function footer(t) {
           <li><a href="${L('impressum')}">${esc(t.footer.impressum)}</a></li>
           <li><a href="${L('datenschutz')}">${esc(t.footer.datenschutz)}</a></li>
           <li><a href="${appLegal.terms}" rel="noopener">${esc(t.footer.appTerms)}</a></li>
-          <li><a href="${appLegal.privacy}" rel="noopener">${esc(t.footer.appPrivacy)}</a></li></ul></div>
+</ul></div>
       </nav>
     </div>
     <div class="f-bottom">
@@ -430,9 +431,25 @@ function impressum(t) {
   return shell(t, 'impressum', body, { bar: false });
 }
 
+function legalHtml(doc) {
+  const v = { street: site.legal.street || '', zipCity: site.legal.zipCity || '', support: site.supportEmail || site.email };
+  const tx = s => esc(fill(s, v)).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" rel="noopener">$1</a>')
+    .replace(new RegExp(v.support.replace(/[.]/g, '\\.'), 'g'), `<a href="mailto:${v.support}">${v.support}</a>`)
+    .replace(/poststelle@ldi\.nrw\.de/g, '<a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a>');
+  return doc.blocks.map(([k, x]) => k === 'h' ? `<h2 class="h3">${esc(x)}</h2>`
+    : k === 'b' ? `<h3 class="lh">${esc(x)}</h3>`
+    : k === 'ul' ? `<ul class="dots">${x.map(i => `<li>${tx(i)}</li>`).join('')}</ul>`
+    : k === 'addr' ? `<p class="addr">${x.map(l => l ? tx(l) : '').join('<br>')}</p>`
+    : `<p>${tx(x)}</p>`).join('');
+}
+
 function datenschutz(t) {
   const D = t.pages.datenschutz;
-  const body = pageHead(D.h1) + sec('', 'light prose', `${ENV !== 'production' ? `<p class="draft">${esc(D.draft)}</p>` : ''}${D.sections.map(([h, d]) => `<h2 class="h3">${esc(h)}</h2><p>${esc(fill(d, { person: site.legal.responsiblePerson, email: site.email }))}</p>`).join('')}`);
+  if (t.lang === 'de') {
+    const body = pageHead(privacyDe.title, privacyDe.subtitle) + sec('', 'light prose legal', `<p class="small muted-dark">${esc(privacyDe.version)}</p>${legalHtml(privacyDe)}`);
+    return shell(t, 'datenschutz', body, { bar: false });
+  }
+  const body = pageHead(D.h1) + sec('', 'light prose legal', `<p class="draft">${esc(D.fullNote)} <a href="${path('de', 'datenschutz')}" lang="de" hreflang="de">${esc(D.fullLink)}</a></p>${D.sections.map(([h, d]) => `<h2 class="h3">${esc(h)}</h2><p>${esc(fill(d, { person: site.legal.responsiblePerson, email: site.supportEmail || site.email }))}</p>`).join('')}`);
   return shell(t, 'datenschutz', body, { bar: false });
 }
 

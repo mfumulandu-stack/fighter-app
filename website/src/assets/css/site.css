@@ -356,3 +356,12 @@ mark.missing{background:rgba(137,145,157,.25);color:var(--text-l);padding:2px 6p
 .display.rise{animation-name:riseT}
 @keyframes riseT{from{transform:translateY(14px)}to{transform:none}}
 @media (max-width:700px){.hero{padding-top:calc(var(--nav-h) + 56px)}.hero-icon{width:72px;height:72px;border-radius:18px}.phead{padding-top:calc(var(--nav-h) + 64px)}}
+
+/* Rechtstexte */
+.legal h2.h3{margin-top:var(--s7)}
+.legal .lh{font-size:16px;font-weight:700;margin:var(--s5) 0 var(--s2);color:var(--text-l)}
+.legal .dots li{color:var(--muted-l);font-size:16px}
+.legal .addr{line-height:1.7}
+.legal a{color:var(--active);word-break:break-word}
+.legal .dots{margin:var(--s3) 0}
+.legal ul + p{margin-top:var(--s4)}
