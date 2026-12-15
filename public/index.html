@@ -81,8 +81,17 @@
           }
           d.textContent += msg + '\n\n';
         }
+        // FX_FATAL_V2: Der rote Balken ist nur fuer den Fall gedacht, dass die
+        // App gar nicht startet (schwarzer Bildschirm). Sobald die App laeuft,
+        // landen Fehler nur noch in der Konsole - sonst verdeckt der Balken
+        // oben die Zurueck-Knoepfe und man kommt aus Seiten nicht mehr raus.
+        function appRunning() {
+          var r = document.getElementById('root');
+          return !!(r && r.children && r.children.length);
+        }
         function show(msg) {
           try {
+            if (appRunning()) { try { console.error(msg); } catch (e2) {} return; }
             if (document.body) { paint(msg); }
             else { queue.push(msg); }
           } catch (e) {}
@@ -92,6 +101,9 @@
           queue = [];
         });
         window.addEventListener('error', function (e) {
+          // Ein Bild oder Skript, das nicht laedt, ist kein Absturz (kommt
+          // ohne Meldung) - das hat den Balken "FEHLER: (ohne Meldung)" erzeugt.
+          if (e && e.target && e.target !== window && !e.error) return;
           show('FEHLER: ' + (e.message || '(ohne Meldung)') + '\n' + (e.filename || '') + ':' + (e.lineno || '') +
             (e.error && e.error.stack ? '\n' + String(e.error.stack).slice(0, 1200) : ''));
         }, true);

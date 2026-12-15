@@ -1255,6 +1255,7 @@ function MainApp(){
 
   // IDs die in dieser Session bereits geswiped wurden — verhindert Karten-Reset bei Reload
   const sessionSwipedRef=React.useRef(new Set());
+  const swipingRef=React.useRef(false); // FX_FEEDBACK_ERAY
   const [swipeVersion,setSwipeVersion]=React.useState(0);
 
   async function loadRealFighters(s,myP,isInitial=false){
@@ -2700,21 +2701,32 @@ function MainApp(){
       });
     }catch{}
     // Karte wieder hinzufügen
-    setCards(prev=>[...prev, profile]);
+    sessionSwipedRef.current.delete(profile.id);setSwipeVersion(v=>v+1);
+    setCards(prev=>[...prev.filter(c=>c.id!==profile.id), profile]);
     setLastSwiped(null);
     showMsg(L('Rückgängig!', 'Undone!', 'Annulé !', '¡Deshecho!'));
   }
 
   async function doSwipe(dir){
-    if(!top)return;
+    if(!top||swipingRef.current)return;
     if(dir==='ch')tapMedium();else tapLight();
+    // Die geswipte Karte bleibt waehrend der Flug-Animation oben liegen und
+    // wird erst danach aus dem Stapel genommen. Vorher wurde sie sofort
+    // entfernt - dann flog die NAECHSTE Karte weg und kam wieder zurueck
+    // ("erst kommt ein anderes Profil, dann das richtige").
+    const swiped=top;swipingRef.current=true;
     setLastAct(dir);setOffset({x:0,y:0});
+    setTimeout(()=>{
+      sessionSwipedRef.current.add(swiped.id);
+      setSwipeVersion(v=>v+1);
+      setCards(prev=>prev.filter(c=>c.id!==swiped.id));
+      setLastAct(null);
+      swipingRef.current=false;
+    },260);
     if(dir==='ch'){
       setSwStats(s=>({...s,ch:s.ch+1}));
       setLastSwiped({profile:top,dir:'like'});
       setRecentSwiped(prev=>[{profile:top,dir:'like'},...prev].slice(0,4));
-      sessionSwipedRef.current.add(top.id);
-      setSwipeVersion(v=>v+1);
       // Marken-Konten swipen normal (Animation, naechste Karte bleiben
       // gleich), aber nichts wird gespeichert und es entstehen nie echte
       // Matches.
@@ -2777,15 +2789,8 @@ function MainApp(){
       setSwStats(s=>({...s,de:s.de+1}));
       setLastSwiped({profile:top,dir:'pass'});
       setRecentSwiped(prev=>[{profile:top,dir:'pass'},...prev].slice(0,4));
-      sessionSwipedRef.current.add(top.id);
-      setSwipeVersion(v=>v+1);
       if(session&&myProfile&&!myProfile.is_brand&&!String(top.id).startsWith('demo_')){try{await dbInsert('swipes',{swiper_id:myProfile.id,target_id:top.id,direction:'pass'},session.token);}catch{}}
     }
-    setTimeout(()=>{
-      const swipedId=top?.id;
-      setCards(prev=>swipedId?prev.filter(c=>c.id!==swipedId):prev.slice(0,-1));
-      setLastAct(null);
-    },260);
   }
 
   const rot=(offset.x/14).toFixed(1);
@@ -3418,15 +3423,12 @@ function MainApp(){
             </div>
             <div style={{color:'var(--fx-muted)',fontSize:11,lineHeight:1.5,marginTop:8}}>{L('Profi bist du nur mit Profi-Vertrag oder wenn du mit Kämpfen Geld verdienst. Alles andere ist Amateur – auch mit Wettkampf-Erfahrung.', 'You are only a pro with a professional contract or if you earn money from fighting. Everything else is amateur – even with competition experience.', 'Tu n’es pro que si tu as un contrat professionnel ou si tu gagnes de l’argent en combattant. Tout le reste est amateur – même avec de l’expérience en compétition.', 'Solo eres profesional con un contrato profesional o si ganas dinero peleando. Todo lo demás es amateur, incluso con experiencia en competición.')}</div>
             <Lbl>{L('Land', 'Country', 'Pays', 'País')}</Lbl>
-            <div style={{display:'flex',flexWrap:'wrap',gap:7,marginTop:2}}>
+            <select value={profile.country||''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} style={{background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:8,padding:'12px 13px',color:profile.country?'var(--fx-text)':'var(--fx-muted)',fontSize:14,width:'100%',marginTop:2}}>
+              <option value=''>{L('Land wählen', 'Choose country', 'Choisir le pays', 'Elige el país')}</option>
               {[['🇩🇪','DE','Deutschland'],['🇦🇹','AT','Österreich'],['🇨🇭','CH','Schweiz'],['🇫🇷','FR','Frankreich'],['🇬🇧','GB','UK'],['🇺🇸','US','USA'],['🇳🇱','NL','Niederlande'],['🇧🇪','BE','Belgien'],['🇮🇹','IT','Italien'],['🇪🇸','ES','Spanien'],['🇧🇬','BG','Bulgarien'],['🇭🇷','HR','Kroatien'],['🇨🇾','CY','Zypern'],['🇨🇿','CZ','Tschechien'],['🇩🇰','DK','Dänemark'],['🇪🇪','EE','Estland'],['🇫🇮','FI','Finnland'],['🇬🇷','GR','Griechenland'],['🇭🇺','HU','Ungarn'],['🇮🇪','IE','Irland'],['🇱🇻','LV','Lettland'],['🇱🇹','LT','Litauen'],['🇱🇺','LU','Luxemburg'],['🇲🇹','MT','Malta'],['🇵🇱','PL','Polen'],['🇵🇹','PT','Portugal'],['🇷🇴','RO','Rumänien'],['🇸🇰','SK','Slowakei'],['🇸🇮','SI','Slowenien'],['🇸🇪','SE','Schweden'],['🌍','OTHER','Andere']].map(([flag,code,name])=>(
-                <button key={code} onClick={()=>setProfile(p=>({...p,country:code}))}
-                  style={{padding:'8px 12px',borderRadius:10,border:'2px solid '+(profile.country===code?RED:'var(--fx-border)'),background:profile.country===code?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',display:'flex',alignItems:'center',gap:5,transition:'all 0.2s'}}>
-                  <span style={{fontSize:18}}>{flag}</span>
-                  <span style={{color:profile.country===code?RED:'var(--fx-muted)',fontWeight:700,fontSize:12}}>{countryName(code,name,appLang)}</span>
-                </button>
+                <option key={code} value={code}>{flag+' '+countryName(code,name,appLang)}</option>
               ))}
-            </div>
+            </select>
             </>
             )}
             <Lbl>{L('Einladungscode (optional)', 'Invite code (optional)', 'Code d\'invitation (facultatif)', 'Código de invitación (opcional)')}</Lbl>
@@ -3710,7 +3712,7 @@ function MainApp(){
     <ErrorBoundary>
     <div style={{height:'100dvh',background:darkMode?'#111C2A':'#F3F5F7',fontFamily:'Inter,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd}>
       <style>{css}</style>
-      {msg&&<div style={{position:'fixed',top:60,left:'50%',transform:'translateX(-50%)',background:'#fff',border:'1px solid '+RED,borderRadius:20,padding:'10px 18px',color:'#101E35',fontSize:13,zIndex:9999,fontWeight:600,boxShadow:'0 4px 20px rgba(0,0,0,0.1)',whiteSpace:'pre-wrap',wordBreak:'break-word',maxWidth:'92vw',lineHeight:1.4}}>{msg}</div>}
+      {msg&&createPortal(<div style={{position:'fixed',top:60,left:'50%',transform:'translateX(-50%)',background:'#fff',border:'1px solid '+RED,borderRadius:20,padding:'10px 18px',color:'#101E35',fontSize:13,zIndex:9999,fontWeight:600,boxShadow:'0 4px 20px rgba(0,0,0,0.1)',whiteSpace:'pre-wrap',wordBreak:'break-word',maxWidth:'92vw',lineHeight:1.4}}>{msg}</div>,document.body)}
 
       {cropReq&&<PhotoCropEditor file={cropReq.file} L={L}
         onCancel={()=>setCropReq(null)}
@@ -3871,7 +3873,7 @@ function MainApp(){
       )}
 
       {/* FEEDBACK MODAL */}
-      {showFeedback&&(
+      {showFeedback&&createPortal(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:900,display:'flex',alignItems:'flex-end',justifyContent:'center'}}>
           <div style={{background:darkMode?'#111C2A':'#fff',borderRadius:'20px 20px 0 0',width:'100%',maxWidth:480,padding:'24px 20px 40px'}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
@@ -3918,7 +3920,7 @@ function MainApp(){
             )}
           </div>
         </div>
-      )}
+      ,document.body)}
 
       {/* ── FEEDBACK & WÜNSCHE MODAL ── */}
       {showFeedbackModal&&(
@@ -5733,7 +5735,7 @@ function MainApp(){
             <div style={{display:'flex',flexDirection:'column',gap:5}}>
               {(allProfiles.length===0&&!cardsReady?[]:ranked).map((f,i)=>{
                 const score=f.wins*3-f.losses*2+f.draws;const rc=['#D4AF37','#95a5a6','#cd7f32'];
-                return(<div key={f.id} onClick={()=>{if(!f.isMe&&f.id&&typeof f.id==='string'){savedRankScrollRef.current=mainScrollRef.current?mainScrollRef.current.scrollTop:0;setViewProfile(f);}}} style={{background:f.isMe?(darkMode?'#111C2A':'#ffffff'):(darkMode?'#111C2A':'#fff'),borderRadius:10,padding:'10px 12px',border:'1px solid '+(f.isMe?RED+'33':i<3?rc[i]+'33':'#D5DCE5'),display:'flex',alignItems:'center',gap:9,boxShadow:'0 1px 4px rgba(0,0,0,0.04)',cursor:f.isMe?'default':'pointer'}}>
+                return(<div key={f.id} onClick={()=>{if(!f.isMe&&f.id&&typeof f.id==='string'){savedRankScrollRef.current=mainScrollRef.current?mainScrollRef.current.scrollTop:0;setViewProfile(f);}}} style={{background:f.isMe?(darkMode?'#111C2A':'#ffffff'):(darkMode?'#111C2A':'#fff'),borderRadius:10,padding:'10px 12px',border:'1px solid '+(f.isMe?RED+'33':i<3?rc[i]+'33':(darkMode?'#1C2A3B':'#E3E8EE')),display:'flex',alignItems:'center',gap:9,boxShadow:'0 1px 4px rgba(0,0,0,0.04)',cursor:f.isMe?'default':'pointer'}}>
                   <div className='rj' style={{color:i<3?rc[i]:'#bbb',fontSize:i>=999?11:i>=99?14:18,width:38,flexShrink:0,textAlign:'center',whiteSpace:'nowrap'}}>#{i+1}</div>
                   {f.avatar_url?<img loading="lazy" src={f.avatar_url} style={{width:32,height:32,borderRadius:'50%',objectFit:'cover',flexShrink:0}} alt={f.name}/>:<div style={{fontSize:22}}>{f.emoji||''}</div>}
                   <div style={{flex:1}}>
@@ -5858,7 +5860,7 @@ function MainApp(){
           </div>
         </div>
       )}
-      {showPwChange&&(
+      {showPwChange&&createPortal(
         <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.6)',zIndex:600,display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
           <div style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,padding:24,width:'100%',maxWidth:360,boxShadow:'0 20px 60px rgba(0,0,0,0.3)'}}>
             <div style={{fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,color:darkMode?'#fff':'#101E35',letterSpacing:2,marginBottom:4}}>{t.pwChangeTitle}</div>
@@ -5924,10 +5926,10 @@ function MainApp(){
             </div>
           </div>
         </div>
-      )}
-      {showGymVerify&&<div style={{position:'fixed',inset:0,zIndex:500}}><style>{css}</style><GymVerifyModal appLang={appLang} onClose={()=>{setShowGymVerify(false);setGymCodeInput('');setGymVerifyError('');}} gymCodeInput={gymCodeInput} setGymCodeInput={setGymCodeInput} gymVerifyError={gymVerifyError} setGymVerifyError={setGymVerifyError} gymVerified={gymVerified} setGymVerified={setGymVerified} darkMode={darkMode} showMsg={showMsg} authToken={session?.token} onMembershipChange={ok=>setMyProfile(p=>p?{...p,gym_verified:ok}:p)}/></div>}
+      ,document.body)}
+      {showGymVerify&&createPortal(<div style={{position:'fixed',inset:0,zIndex:500}}><style>{css}</style><GymVerifyModal appLang={appLang} onClose={()=>{setShowGymVerify(false);setGymCodeInput('');setGymVerifyError('');}} gymCodeInput={gymCodeInput} setGymCodeInput={setGymCodeInput} gymVerifyError={gymVerifyError} setGymVerifyError={setGymVerifyError} gymVerified={gymVerified} setGymVerified={setGymVerified} darkMode={darkMode} showMsg={showMsg} authToken={session?.token} onMembershipChange={ok=>setMyProfile(p=>p?{...p,gym_verified:ok}:p)}/></div>,document.body)}
       {/* IMPRESSUM MODAL */}
-      {showImpressum&&(
+      {showImpressum&&createPortal(
         <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
             <button onClick={()=>setShowImpressum(false)} style={{background:'none',border:'none',color:'#345C85',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
@@ -5943,9 +5945,9 @@ function MainApp(){
             </div>
           </div>
         </div>
-      )}
+      ,document.body)}
       {/* DATENSCHUTZ MODAL */}
-      {showDatenschutz&&(
+      {showDatenschutz&&createPortal(
         <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
             <button onClick={()=>setShowDatenschutz(false)} style={{background:'none',border:'none',color:'#345C85',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
@@ -5963,9 +5965,9 @@ function MainApp(){
             </div>
           </div>
         </div>
-      )}
+      ,document.body)}
       {/* AGB MODAL */}
-      {showAGB&&(
+      {showAGB&&createPortal(
         <div style={{position:'fixed',inset:0,background:'#F5F6F8',zIndex:400,overflowY:'auto',padding:'calc(20px + env(safe-area-inset-top)) 16px 40px'}}>
           <div style={{maxWidth:480,margin:'0 auto'}}>
             <button onClick={()=>setShowAGB(false)} style={{background:'none',border:'none',color:'#345C85',fontSize:20,cursor:'pointer',marginBottom:16,fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>{t.back}</button>
@@ -5981,7 +5983,7 @@ function MainApp(){
             </div>
           </div>
         </div>
-      )}
+      ,document.body)}
       {showRankReminder&&!showFeatureTour&&rankIssuesOf(myProfile).length>0&&(
         <div style={{position:'fixed',inset:0,zIndex:450,background:'rgba(0,0,0,0.6)',display:'flex',alignItems:'center',justifyContent:'center',padding:20}} onClick={()=>setShowRankReminder(false)}>
           <div onClick={e=>e.stopPropagation()} style={{background:darkMode?'#111C2A':'#fff',borderRadius:20,padding:'22px 20px',maxWidth:360,width:'100%',textAlign:'center',border:'1px solid '+RED+'44'}}>
