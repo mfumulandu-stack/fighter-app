@@ -37,7 +37,7 @@ Uber · Dott · TIER bzw. Nachfolger · ÖPNV-Anbieter · Sportbekleidung · Ern
 Erst nach unterschriebener Vereinbarung **und** Markenfreigabe auf der Website nennen.
 
 ## Screenshots
-`src/assets/img/screens/*.webp` sind echte App-Ansichten mit **Demo-Daten**: verpixelte Platzhalterpersonen, Beispiel-Gyms und Beispielbewertungen. Unter jedem Gerät steht „Beispielansicht mit Demo-Daten“.
+`src/assets/img/screens/*.webp` sind echte Screenshots aus der Live-App (Dezember 2026). Abgebildete Personen (Deniel Krotter, Rangliste) und Gyms haben laut Junior der Verwendung zugestimmt. Im Chat-Screen sind Profilbilder, Nachrichten und Nachnamen unkenntlich gemacht. Unter jedem Gerät steht „Echte Ansichten aus der App · Chat-Inhalte unkenntlich gemacht“.
 **Empfehlung:** vor dem Livegang durch Ansichten mit echten Daten ersetzen, mit Einwilligung der Abgebildeten. Das gilt besonders für die Gyms-Ansicht (Demo-Gyms mit Sternwerten).
 
 ## Fehlende Assets

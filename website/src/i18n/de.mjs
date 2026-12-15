@@ -33,7 +33,7 @@ export default {
   showcase: {
     kicker: 'Die App', title: 'Alles für dein Training. In einer App.',
     text: 'Echte Ansichten aus der FIGHTER-App.',
-    demo: 'Beispielansicht · Personen unkenntlich gemacht',
+    demo: 'Echte Ansichten aus der App · Chat-Inhalte unkenntlich gemacht',
     prev: 'Vorherige Ansicht', next: 'Nächste Ansicht', label: 'App-Ansichten',
     items: [
       { id: 'fight', name: 'Matching', title: 'Finde passende Partner', text: 'Swipe durch Kampfsportler in deiner Nähe – sortiert nach Kampfstil, Gewichtsklasse und Entfernung. Bei einem gegenseitigen Like habt ihr ein Match.' },
