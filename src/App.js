@@ -1256,9 +1256,20 @@ function MainApp(){
   // IDs die in dieser Session bereits geswiped wurden — verhindert Karten-Reset bei Reload
   const sessionSwipedRef=React.useRef(new Set());
   const swipingRef=React.useRef(false); // FX_FEEDBACK_ERAY
+  const cardsLoadedAtRef=React.useRef(0);
+  useEffect(()=>{
+    const onVis=()=>{
+      if(document.visibilityState!=='visible'||!session||!myProfile?.id)return;
+      if(Date.now()-cardsLoadedAtRef.current<5*60*1000)return;
+      loadRealFighters(session,myProfile);
+    };
+    document.addEventListener('visibilitychange',onVis);
+    return ()=>document.removeEventListener('visibilitychange',onVis);
+  },[session,myProfile?.id]);
   const [swipeVersion,setSwipeVersion]=React.useState(0);
 
   async function loadRealFighters(s,myP,isInitial=false){
+    cardsLoadedAtRef.current=Date.now();
     // Sicherheitsnetz: Platzhalter nie laenger als 20 s zeigen, auch wenn die Abfrage haengt
     setTimeout(()=>setCardsReady(true),20000);
     try{
@@ -1296,10 +1307,14 @@ function MainApp(){
         if(isInitial||prev.length===0)return fresh;
         // Bei Hintergrund-Reload: nur wirklich neue Profile hinzufügen
         // Bestehende Karten NIEMALS überschreiben
-        const existingIds=new Set(prev.map(c=>c.id));
+        // FX_DELETED_CARDS: Karten von inzwischen geloeschten oder gesperrten
+        // Konten aus dem Stapel nehmen (sonst bleiben Name ohne Bild stehen).
+        const alive=new Set(fresh.map(f=>f.id));
+        const kept=prev.filter(c=>alive.has(c.id));
+        const existingIds=new Set(kept.map(c=>c.id));
         const brandNew=fresh.filter(f=>!existingIds.has(f.id)&&!swipedIds.has(f.id));
-        if(brandNew.length===0)return prev;
-        return [...prev,...brandNew];
+        if(brandNew.length===0&&kept.length===prev.length)return prev;
+        return [...kept,...brandNew];
       });
     }catch{}finally{setCardsReady(true);}
   }
@@ -4246,7 +4261,7 @@ function MainApp(){
                       // unnoetig verzoegern. Die oberste Karte bekommt zudem
                       // hohe Ladepriorisierung, damit sie so schnell wie
                       // moeglich erscheint.
-                      ?<img src={f.avatar_url} fetchpriority={isTop?'high':'auto'} decoding="async" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:(f.img_pos_x||50)+'% '+(f.img_pos_y||30)+'%',filter:isTop?'none':'blur(14px) brightness(0.6)'}} alt={f.name}/>
+                      ?<img src={f.avatar_url} onError={()=>{if(typeof navigator==='undefined'||navigator.onLine!==false){sessionSwipedRef.current.add(f.id);setSwipeVersion(v=>v+1);}}} fetchpriority={isTop?'high':'auto'} decoding="async" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:(f.img_pos_x||50)+'% '+(f.img_pos_y||30)+'%',filter:isTop?'none':'blur(14px) brightness(0.6)'}} alt={f.name}/>
                       :<div style={{position:'absolute',inset:0,background:`linear-gradient(160deg,${fA}55 0%,#111 100%)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:120}}>{f.emoji||''}</div>
                     }
                     <div style={{position:'absolute',inset:0,background:'linear-gradient(to bottom,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 42%,rgba(0,0,0,0.96) 100%)'}}/>
