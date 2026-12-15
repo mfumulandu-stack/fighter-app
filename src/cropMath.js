@@ -9,6 +9,11 @@
 
 export const CROP_ASPECT = 3 / 4;
 export const MAX_ZOOM = 4;
+// Wie weit der Ausschnitt ueber den Bildrand hinausragen darf (Anteil der
+// Ausschnittgroesse). Der Editor nutzt 0.5: Die Mitte des Ausschnitts bleibt
+// im Bild, man kann das Foto aber auch ohne Zoom nach links/rechts schieben.
+// Freie Flaechen werden beim Speichern schwarz gefuellt.
+export const EDITOR_OVERHANG = 0.5;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -19,13 +24,18 @@ export function baseSize(iw, ih, aspect = CROP_ASPECT) {
 }
 
 // Quell-Rechteck (in Bildpixeln) fuer Zoom und Mitte.
-export function cropRect(iw, ih, { aspect = CROP_ASPECT, zoom = 1, cx = 0.5, cy = 0.5 } = {}) {
+export function cropRect(iw, ih, { aspect = CROP_ASPECT, zoom = 1, cx = 0.5, cy = 0.5, overhang = 0 } = {}) {
   const { bw, bh } = baseSize(iw, ih, aspect);
   const z = clamp(Number(zoom) || 1, 1, MAX_ZOOM);
   const sw = bw / z;
   const sh = bh / z;
-  const sx = clamp(cx * iw - sw / 2, 0, Math.max(0, iw - sw));
-  const sy = clamp(cy * ih - sh / 2, 0, Math.max(0, ih - sh));
+  const ov = clamp(Number(overhang) || 0, 0, 0.5);
+  const ox = sw * ov;
+  const oy = sh * ov;
+  const lx = ox ? -ox : 0;
+  const ly = oy ? -oy : 0;
+  const sx = clamp(cx * iw - sw / 2, lx, Math.max(lx, iw - sw + ox));
+  const sy = clamp(cy * ih - sh / 2, ly, Math.max(ly, ih - sh + oy));
   return { sx, sy, sw, sh };
 }
 
@@ -63,4 +73,16 @@ export function subRect(rect, aspect) {
 // Groesse des gespeicherten Bildes.
 export function outputSize(width = 800, aspect = CROP_ASPECT) {
   return { w: width, h: Math.round(width / aspect) };
+}
+
+// Den sichtbaren Teil eines (evtl. ueber den Rand ragenden) Ausschnitts auf
+// eine Zielflaeche w x h abbilden. Liefert Quell- und Zielrechteck fuer
+// drawImage oder null, wenn nichts vom Bild zu sehen ist. So muss kein
+// Browser mit Quellkoordinaten ausserhalb des Bildes umgehen.
+export function visiblePart(rect, iw, ih, w, h) {
+  const x0 = Math.max(0, rect.sx), y0 = Math.max(0, rect.sy);
+  const x1 = Math.min(iw, rect.sx + rect.sw), y1 = Math.min(ih, rect.sy + rect.sh);
+  if (!(x1 > x0) || !(y1 > y0) || !(rect.sw > 0) || !(rect.sh > 0)) return null;
+  const kx = w / rect.sw, ky = h / rect.sh;
+  return { s: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, d: { x: (x0 - rect.sx) * kx, y: (y0 - rect.sy) * ky, w: (x1 - x0) * kx, h: (y1 - y0) * ky } };
 }

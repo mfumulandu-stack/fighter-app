@@ -1,4 +1,4 @@
-import { CROP_ASPECT, MAX_ZOOM, baseSize, cropRect, clampCenter, panCenter, subRect, outputSize } from './cropMath';
+import { CROP_ASPECT, MAX_ZOOM, EDITOR_OVERHANG, baseSize, cropRect, clampCenter, panCenter, subRect, outputSize, visiblePart } from './cropMath';
 
 describe('baseSize', () => {
   test('Querformat: volle Hoehe, schmaler Streifen', () => {
@@ -114,4 +114,36 @@ describe('subRect', () => {
 test('outputSize: 800 breit -> 3:4 hoch', () => {
   expect(outputSize()).toEqual({ w: 800, h: 1067 });
   expect(outputSize(400, 1)).toEqual({ w: 400, h: 400 });
+});
+
+describe('overhang (Editor)', () => {
+  test('Hochformat 3:4 bei Zoom 1 laesst sich jetzt nach links und rechts schieben', () => {
+    const o = { zoom: 1, cx: 0.5, cy: 0.5, overhang: EDITOR_OVERHANG };
+    const before = cropRect(3000, 4000, o);
+    const c = panCenter(3000, 4000, o, 60, 0, 300);
+    const after = cropRect(3000, 4000, { ...o, ...c });
+    expect(after.sx).toBeLessThan(before.sx);
+    const c2 = panCenter(3000, 4000, o, -60, 0, 300);
+    expect(cropRect(3000, 4000, { ...o, ...c2 }).sx).toBeGreaterThan(before.sx);
+  });
+  test('die Mitte des Ausschnitts bleibt im Bild', () => {
+    const o = { zoom: 1, cx: 0.5, cy: 0.5, overhang: EDITOR_OVERHANG };
+    const c = panCenter(3000, 4000, o, 99999, -99999, 300);
+    const r = cropRect(3000, 4000, { ...o, ...c });
+    expect(r.sx + r.sw / 2).toBeCloseTo(0, 4);
+    expect(r.sy + r.sh / 2).toBeCloseTo(4000, 4);
+  });
+  test('ohne overhang bleibt alles wie bisher im Bild', () => {
+    const r = cropRect(3000, 4000, { zoom: 1, cx: 0, cy: 0 });
+    expect(r.sx).toBe(0);
+    expect(r.sy).toBe(0);
+  });
+  test('visiblePart bildet nur den sichtbaren Teil ab', () => {
+    const v = visiblePart({ sx: -100, sy: 0, sw: 400, sh: 400 }, 300, 400, 200, 200);
+    expect(v.s).toEqual({ x: 0, y: 0, w: 300, h: 400 });
+    expect(v.d.x).toBeCloseTo(50);
+    expect(v.d.w).toBeCloseTo(150);
+    expect(v.d.h).toBeCloseTo(200);
+    expect(visiblePart({ sx: 500, sy: 0, sw: 100, sh: 100 }, 300, 400, 10, 10)).toBeNull();
+  });
 });

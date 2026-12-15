@@ -5,7 +5,7 @@
 // dadurch sieht das Bild ueberall in der App gleich aus.
 
 import { useState, useRef, useEffect } from 'react';
-import { CROP_ASPECT, MAX_ZOOM, cropRect, clampCenter, panCenter, subRect, outputSize } from './cropMath';
+import { CROP_ASPECT, MAX_ZOOM, EDITOR_OVERHANG, cropRect, clampCenter, panCenter, subRect, outputSize, visiblePart } from './cropMath';
 
 const RED = '#345C85';
 const CARD_ASPECT = 9 / 16; // so schmal ist die Swipe-Karte auf dem Handy etwa
@@ -14,7 +14,9 @@ function drawPart(canvas, img, rect, w, h) {
   const ctx = canvas && canvas.getContext && canvas.getContext('2d');
   if (!ctx || !img) return;
   ctx.clearRect(0, 0, w, h);
-  ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, w, h);
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const v = visiblePart(rect, iw, ih, w, h);
+  if (v) ctx.drawImage(img, v.s.x, v.s.y, v.s.w, v.s.h, v.d.x, v.d.y, v.d.w, v.d.h);
 }
 
 export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone, onCancel, onLoadError }) {
@@ -43,7 +45,7 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
 
   const iw = img ? img.naturalWidth || img.width : 0;
   const ih = img ? img.naturalHeight || img.height : 0;
-  const opts = { aspect, ...view };
+  const opts = { aspect, overhang: EDITOR_OVERHANG, ...view };
   const rect = img ? cropRect(iw, ih, opts) : null;
 
   useEffect(() => {
@@ -56,7 +58,7 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
     if (!img) return;
     setView((v) => {
       const zoom = Math.max(1, Math.min(MAX_ZOOM, z));
-      return { zoom, ...clampCenter(iw, ih, { aspect, zoom, cx: v.cx, cy: v.cy }) };
+      return { zoom, ...clampCenter(iw, ih, { aspect, overhang: EDITOR_OVERHANG, zoom, cx: v.cx, cy: v.cy }) };
     });
   };
 
@@ -76,7 +78,7 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
     if (pointers.current.size === 1) {
       const dx = cur.x - prev.x;
       const dy = cur.y - prev.y;
-      setView((v) => ({ ...v, ...panCenter(iw, ih, { aspect, ...v }, dx, dy, fw) }));
+      setView((v) => ({ ...v, ...panCenter(iw, ih, { aspect, overhang: EDITOR_OVERHANG, ...v }, dx, dy, fw) }));
     } else if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -100,7 +102,8 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
     if (!ctx) { if (onLoadError) onLoadError(); return; }
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, w, h);
+    const part = visiblePart(rect, iw, ih, w, h);
+    if (part) ctx.drawImage(img, part.s.x, part.s.y, part.s.w, part.s.h, part.d.x, part.d.y, part.d.w, part.d.h);
     canvas.toBlob((blob) => {
       if (blob) onDone(blob);
       else if (onLoadError) onLoadError();
@@ -119,7 +122,7 @@ export default function PhotoCropEditor({ file, aspect = CROP_ASPECT, L, onDone,
         {L('BILDAUSSCHNITT', 'PHOTO CROP', 'CADRAGE DE LA PHOTO', 'ENCUADRE DE LA FOTO')}
       </div>
       <div style={{ color: '#89919D', fontSize: 12, marginBottom: 12, textAlign: 'center', maxWidth: 320, lineHeight: 1.45 }}>
-        {L('Ziehe das Bild, bis dein Gesicht in der Mitte sitzt. Zoomen mit zwei Fingern oder dem Regler.',
+        {L('Ziehe das Bild in jede Richtung, bis dein Gesicht in der Mitte sitzt. Zoomen mit zwei Fingern oder dem Regler.',
           'Drag the photo until your face sits in the middle. Zoom with two fingers or the slider.',
           'Fais glisser la photo jusqu’à ce que ton visage soit au centre. Zoom à deux doigts ou avec le curseur.',
           'Arrastra la foto hasta que tu cara quede en el centro. Zoom con dos dedos o con el control.')}
