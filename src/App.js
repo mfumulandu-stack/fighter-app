@@ -3702,9 +3702,17 @@ function MainApp(){
                     showMsg(L('Konto wird gelöscht…','Deleting account…','Suppression du compte…','Eliminando cuenta…'));
                     const ok=await requestAccountDeletion(session.token);
                     if(!ok){showMsg(L('Löschen fehlgeschlagen. Bitte später erneut versuchen oder support@fighterapp.de kontaktieren.','Deletion failed. Please try again later or contact support@fighterapp.de.','Échec de la suppression. Réessaie plus tard ou contacte support@fighterapp.de.','No se pudo eliminar. Inténtalo más tarde o escribe a support@fighterapp.de.'));return;}
+                    // FX_DELETE_RESET: alle Profildaten aus dem Speicher der App
+                    // entfernen. Vorher blieben Name, Werte und alte Bild-URL im
+                    // Formular stehen; beim naechsten Login wurde daraus ohne
+                    // Nachfrage ein neues Profil (ohne Bild, Foto war geloescht).
                     try{localStorage.clear();}catch{}
+                    try{sessionStorage.clear();}catch{}
                     setSession(null);setMyProfile(null);setShowMenu(false);
+                    setProfile({name:'',age:'',city:'',gym:'',height:'',weight:'',weightClass:'',style:'',bio:''});setStats({wins:0,losses:0,draws:0,ko:0});setAvatarUrl('');setAvatarPreview('');
                     alert(L('Dein Konto wurde gelöscht.','Your account has been deleted.','Ton compte a été supprimé.','Tu cuenta ha sido eliminada.'));
+                    // App komplett neu starten, damit kein Rest im Speicher bleibt
+                    try{window.location.replace(window.location.pathname||'/');}catch{}
                   })();
                 };
   function chatSegMatch(m,k){const txt=m&&m.last_message_text||'';return k==='chats'?!!txt:k==='matches'?!txt:txt.startsWith('⚔️');}
