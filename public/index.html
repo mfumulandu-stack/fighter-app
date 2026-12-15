@@ -100,10 +100,19 @@
           for (var i = 0; i < queue.length; i++) paint(queue[i]);
           queue = [];
         });
+        // Laedt spaeter ein gueltiges Bild in dasselbe Element, wieder einblenden.
+        document.addEventListener('load', function (e) {
+          try { var t = e && e.target; if (t && t.tagName === 'IMG' && t.style.visibility === 'hidden') { t.style.visibility = ''; } } catch (e4) {}
+        }, true);
         window.addEventListener('error', function (e) {
           // Ein Bild oder Skript, das nicht laedt, ist kein Absturz (kommt
           // ohne Meldung) - das hat den Balken "FEHLER: (ohne Meldung)" erzeugt.
-          if (e && e.target && e.target !== window && !e.error) return;
+          if (e && e.target && e.target !== window && !e.error) {
+            // FX_IMG_HIDE: kaputtes Bild ausblenden statt Fragezeichen-Symbol
+            // und Alt-Text; der Platzhalter dahinter bleibt sichtbar.
+            try { if (e.target.tagName === 'IMG') { e.target.style.visibility = 'hidden'; } } catch (e3) {}
+            return;
+          }
           show('FEHLER: ' + (e.message || '(ohne Meldung)') + '\n' + (e.filename || '') + ':' + (e.lineno || '') +
             (e.error && e.error.stack ? '\n' + String(e.error.stack).slice(0, 1200) : ''));
         }, true);

@@ -3405,7 +3405,6 @@ function MainApp(){
               {[[L('Mann', 'Male', 'Homme', 'Hombre'),'♂️','male'],[L('Frau', 'Female', 'Femme', 'Mujer'),'♀️','female']].map(([label,icon,val])=>(
                 <button key={val} onClick={()=>setProfile(p=>({...p,gender:val}))}
                   style={{flex:1,padding:'12px 6px',borderRadius:10,border:'2px solid '+(profile.gender===val?RED:'var(--fx-border)'),background:profile.gender===val?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
-                  <div style={{fontSize:22,marginBottom:3}}>{icon}</div>
                   <div style={{color:profile.gender===val?RED:'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:15,letterSpacing:1}}>{label}</div>
                 </button>
               ))}
@@ -3415,7 +3414,6 @@ function MainApp(){
               {[['Amateur','🥋',false],['Profi','⭐',true]].map(([label,icon,val])=>(
                 <button key={label} onClick={()=>setProfile(p=>({...p,isPro:val}))}
                   style={{flex:1,padding:'14px 10px',borderRadius:10,border:'2px solid '+(profile.isPro===val?RED:'var(--fx-border)'),background:profile.isPro===val?'var(--fx-surface-2)':'var(--fx-surface)',cursor:'pointer',textAlign:'center',transition:'all 0.2s'}}>
-                  <div style={{fontSize:26,marginBottom:4}}>{icon}</div>
                   <div style={{color:profile.isPro===val?RED:'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:16,letterSpacing:1}}>{label}</div>
                   <div style={{color:'var(--fx-muted)',fontSize:10,marginTop:2}}>{val?L('Profi-Vertrag oder Geld verdient', 'Pro contract or paid fights', 'Contrat pro ou combats rémunérés', 'Contrato profesional o combates pagados'):L('Alles andere – auch mit Wettkämpfen', 'Everything else – even with competitions', 'Tout le reste – même avec des compétitions', 'Todo lo demás – también con competiciones')}</div>
                 </button>
@@ -3426,7 +3424,7 @@ function MainApp(){
             <select value={profile.country||''} onChange={e=>setProfile(p=>({...p,country:e.target.value}))} style={{background:'var(--fx-surface)',border:'1px solid var(--fx-border)',borderRadius:8,padding:'12px 13px',color:profile.country?'var(--fx-text)':'var(--fx-muted)',fontSize:14,width:'100%',marginTop:2}}>
               <option value=''>{L('Land wählen', 'Choose country', 'Choisir le pays', 'Elige el país')}</option>
               {[['🇩🇪','DE','Deutschland'],['🇦🇹','AT','Österreich'],['🇨🇭','CH','Schweiz'],['🇫🇷','FR','Frankreich'],['🇬🇧','GB','UK'],['🇺🇸','US','USA'],['🇳🇱','NL','Niederlande'],['🇧🇪','BE','Belgien'],['🇮🇹','IT','Italien'],['🇪🇸','ES','Spanien'],['🇧🇬','BG','Bulgarien'],['🇭🇷','HR','Kroatien'],['🇨🇾','CY','Zypern'],['🇨🇿','CZ','Tschechien'],['🇩🇰','DK','Dänemark'],['🇪🇪','EE','Estland'],['🇫🇮','FI','Finnland'],['🇬🇷','GR','Griechenland'],['🇭🇺','HU','Ungarn'],['🇮🇪','IE','Irland'],['🇱🇻','LV','Lettland'],['🇱🇹','LT','Litauen'],['🇱🇺','LU','Luxemburg'],['🇲🇹','MT','Malta'],['🇵🇱','PL','Polen'],['🇵🇹','PT','Portugal'],['🇷🇴','RO','Rumänien'],['🇸🇰','SK','Slowakei'],['🇸🇮','SI','Slowenien'],['🇸🇪','SE','Schweden'],['🌍','OTHER','Andere']].map(([flag,code,name])=>(
-                <option key={code} value={code}>{flag+' '+countryName(code,name,appLang)}</option>
+                <option key={code} value={code}>{countryName(code,name,appLang)}</option>
               ))}
             </select>
             </>
@@ -4552,7 +4550,6 @@ function MainApp(){
                         {[[L('Mann', 'Male', 'Homme', 'Hombre'),'♂️','male'],[L('Frau', 'Female', 'Femme', 'Mujer'),'♀️','female']].map(([label,icon,val])=>(
                           <button key={val} onClick={()=>setEditProfile(p=>({...p,gender:val}))}
                             style={{flex:1,padding:'8px 4px',borderRadius:10,border:'2px solid '+((editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#29394B':'#D5DCE5')),background:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?'#ffffff':'transparent',cursor:'pointer',textAlign:'center'}}>
-                            <div style={{fontSize:18}}>{icon}</div>
                             <div style={{color:(editProfile.gender!==undefined?editProfile.gender:(profile.gender||'male'))===val?RED:(darkMode?'#89919D':'#647184'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:12}}>{label}</div>
                           </button>
                         ))}
@@ -4564,7 +4561,6 @@ function MainApp(){
                         {[['Amateur','🥋',false],['Profi','⭐',true]].map(([label,icon,val])=>(
                           <button key={label} onClick={()=>setEditProfile(p=>({...p,isPro:val}))}
                             style={{flex:1,padding:'10px',borderRadius:10,border:'2px solid '+((editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#29394B':'#D5DCE5')),background:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?'#ffffff':'transparent',cursor:'pointer'}}>
-                            <div style={{fontSize:18}}>{icon}</div>
                             <div style={{color:(editProfile.isPro!==undefined?editProfile.isPro:profile.isPro)===val?RED:(darkMode?'#89919D':'#647184'),fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:13}}>{label}</div>
                           </button>
                         ))}
@@ -4576,7 +4572,7 @@ function MainApp(){
                       <select defaultValue={profile.country||'DE'} onChange={e=>setEditProfile(p=>({...p,country:e.target.value}))}
                         style={{width:'100%',padding:'11px 13px',borderRadius:10,border:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),background:darkMode?'#111':'#F3F5F7',color:darkMode?'#fff':'#101E35',fontSize:14,fontFamily:'Inter,sans-serif'}}>
                         {[['DE','🇩🇪 Deutschland'],['AT','🇦🇹 Österreich'],['CH','🇨🇭 Schweiz'],['FR','🇫🇷 Frankreich'],['GB','🇬🇧 UK'],['US','🇺🇸 USA'],['NL','🇳🇱 Niederlande'],['BE','🇧🇪 Belgien'],['IT','🇮🇹 Italien'],['ES','🇪🇸 Spanien'],['BG','🇧🇬 Bulgarien'],['HR','🇭🇷 Kroatien'],['CY','🇨🇾 Zypern'],['CZ','🇨🇿 Tschechien'],['DK','🇩🇰 Dänemark'],['EE','🇪🇪 Estland'],['FI','🇫🇮 Finnland'],['GR','🇬🇷 Griechenland'],['HU','🇭🇺 Ungarn'],['IE','🇮🇪 Irland'],['LV','🇱🇻 Lettland'],['LT','🇱🇹 Litauen'],['LU','🇱🇺 Luxemburg'],['MT','🇲🇹 Malta'],['PL','🇵🇱 Polen'],['PT','🇵🇹 Portugal'],['RO','🇷🇴 Rumänien'],['SK','🇸🇰 Slowakei'],['SI','🇸🇮 Slowenien'],['SE','🇸🇪 Schweden'],['OTHER','Andere']].map(([code,label])=>(
-                          <option key={code} value={code}>{label.slice(0,label.indexOf(' ')+1)+countryName(code,label.slice(label.indexOf(' ')+1),appLang)}</option>
+                          <option key={code} value={code}>{countryName(code,label.slice(label.indexOf(' ')+1),appLang)}</option>
                         ))}
                       </select>
                       <div style={{color:'#89919D',fontSize:11,marginTop:5,lineHeight:1.4}}>{L('Wirkt sich sofort auf dein Matching aus (z.B. Land-Filter und Rangliste).', 'Takes effect on your matching immediately (e.g. country filter and ranking).', 'Prend effet immédiatement sur ton matching (p. ex. filtre pays et classement).', 'Afecta de inmediato a tu matching (p. ej., filtro de país y ranking).')}</div>
