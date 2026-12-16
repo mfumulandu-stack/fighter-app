@@ -51,6 +51,7 @@ import { checkMyPhotos, reportProfile, fetchPhotoNotice } from './photoCheck';
 import { LEARNED_MATCHING_ON, featuresOf, learnPrefs, learnedBonusKm, samplesFromSwipes } from './learnedMatch';
 import { SkeletonCard, SkeletonRank } from './Skeleton';
 import { tapLight, tapMedium, success as hapticSuccess } from './haptics';
+import { isAllowedAge, isMinorProfile, MIN_AGE } from './ageGate'; // FX_AGE_GATE
 import { WEIGHT_CLASSES, normalizeWeightClass, STYLES, BELT_STYLES, BELT_RANKS, FIGHTERS, GYMS, TRAINERS, SPORTS, getDistanceKm, getDistanceKmCoords, getBundesland, getLocationByIP } from './appData';
 // Weiterreichen nach aussen: auth.test.js und andere importieren diese
 // Funktionen aus './App' - das bleibt dadurch unveraendert gueltig.
@@ -1256,6 +1257,8 @@ function MainApp(){
   // IDs die in dieser Session bereits geswiped wurden — verhindert Karten-Reset bei Reload
   const sessionSwipedRef=React.useRef(new Set());
   const swipingRef=React.useRef(false); // FX_FEEDBACK_ERAY
+  const savingRef=React.useRef(false); // FX_HANG_FIX
+  const dragLiveRef=React.useRef(null); // FX_HANG_FIX
   const cardsLoadedAtRef=React.useRef(0);
   useEffect(()=>{
     const onVis=()=>{
@@ -2136,9 +2139,23 @@ function MainApp(){
   }
 
   async function saveProfile(){
-    if(!session)return;
+    // FX_HANG_FIX: nie still nichts tun - ohne Anmeldung Hinweis, doppeltes
+    // Tippen ignorieren, und nach 25 s ohne Antwort Button wieder freigeben
+    if(!session){showMsg(L('Bitte melde dich neu an.','Please sign in again.','Merci de te reconnecter.','Vuelve a iniciar sesión.'));return;}
+    if(savingRef.current)return;
+    savingRef.current=true;
+    const wd=setTimeout(()=>{savingRef.current=false;setSaving(false);showMsg(L('Speichern dauert zu lange. Bitte Internet prüfen und nochmal tippen.','Saving is taking too long. Check your connection and tap again.','L\'enregistrement prend trop de temps. Vérifie ta connexion et réessaie.','Guardar tarda demasiado. Revisa tu conexión y vuelve a tocar.'));},25000);
+    try{await saveProfileInner();}catch(e){setSaving(false);showMsg(L('Fehler: ','Error: ','Erreur : ','Error: ')+(e&&e.message));}
+    finally{clearTimeout(wd);savingRef.current=false;}
+  }
+  async function saveProfileInner(){
     setSaving(true);
 
+    if(!profile.isBrand&&!isAllowedAge(profile.age)){
+      showMsg(L('FIGHTER ist ab '+MIN_AGE+' Jahren.','FIGHTER is for ages '+MIN_AGE+'+.','FIGHTER est réservé aux '+MIN_AGE+' ans et plus.','FIGHTER es para mayores de '+MIN_AGE+'.'));
+      setSaving(false);
+      return;
+    }
     // Marken-Konto: komplett eigener, kurzer Pfad - kein Foto, kein
     // Gewicht/Alter/Stil noetig, landet direkt in der eingeschraenkten
     // Brand-Ansicht statt im normalen Fighter-Setup.
@@ -2505,6 +2522,7 @@ function MainApp(){
   const candidatesBase=cards
     .filter(f=>!blockedUsers.includes(f.id)&&!blockedBy.includes(f.id))
     .filter(f=>!f.banned)
+    .filter(f=>!isMinorProfile(f))
     // Geschlecht: harter Ausschluss, kein "spaeter vielleicht" mehr. Frauen
     // sehen ausschliesslich Frauen, Maenner ausschliesslich Maenner. Wer
     // "other"/kein Geschlecht angegeben hat, wird nicht ausgeschlossen (weder
@@ -2666,42 +2684,50 @@ function MainApp(){
   },[filteredCards,swipeVersion]);
   const top=visibleCards[visibleCards.length-1];
   const lastTapRef=useRef(0);
+  // FX_HANG_FIX: Ziehen ueber Refs statt nur ueber State. Bei schnellen
+  // Wischern kam touchend, bevor React neu gezeichnet hatte - dragEnd sah
+  // dann noch "nicht am Ziehen" und brach ab, und die Karte blieb danach im
+  // Zieh-Modus haengen. Refs sind sofort aktuell.
   function dragStart(e){
     if(e.touches)e.preventDefault();
     const p=e.touches&&e.touches[0]?e.touches[0]:e;
     if(!p||p.clientX===undefined)return;
+    dragLiveRef.current={on:true,sx:p.clientX,sy:p.clientY,x:0,y:0};
     setStart({x:p.clientX,y:p.clientY});
-    dragVelocityRef.current={x:0,time:Date.now()};
+    dragVelocityRef.current={x:0,time:Date.now(),px:0,pt:Date.now()};
     setDrag(true);
   }
   function dragMove(e){
-    if(!drag)return;
+    const L0=dragLiveRef.current;
+    if(!L0||!L0.on)return;
     if(e.touches)e.preventDefault();
     const p=e.touches&&e.touches[0]?e.touches[0]:e;
     if(!p||p.clientX===undefined)return;
-    const dx=p.clientX-start.x;
-    const dy=p.clientY-start.y;
-    // Immer horizontal updaten - auch bei leicht schrägen Swipes
-    // Keine "Totzone" mehr - die Karte folgt dem Finger sofort ab der
-    // ersten Bewegung, statt erst nach 10px ploetzlich "aufzuwachen". Das
-    // hatte sich wie ein kurzes Haengenbleiben/Kleben am Anfang angefuehlt.
+    const dx=p.clientX-L0.sx;
+    const dy=p.clientY-L0.sy;
+    L0.x=dx;L0.y=dy;
     setOffset({x:dx,y:dy*0.2});
-    dragVelocityRef.current={x:dx,time:Date.now()};
+    const prevV=dragVelocityRef.current||{x:dx,time:Date.now()};
+    dragVelocityRef.current={x:dx,time:Date.now(),px:prevV.x,pt:prevV.time};
+  }
+  function dragCancel(){
+    // iOS bricht Beruehrungen manchmal ab (Mitteilung, Systemgeste)
+    if(dragLiveRef.current)dragLiveRef.current.on=false;
+    setDrag(false);setOffset({x:0,y:0});
   }
   function dragEnd(e){
-    if(!drag)return;
+    const L0=dragLiveRef.current;
+    if(!L0||!L0.on)return;
+    L0.on=false;
     setDrag(false);
-    // Geschwindigkeit der letzten Bewegung berechnen (px pro Millisekunde) -
-    // damit auch ein schneller, kurzer "Wisch" zuverlaessig als Swipe zaehlt,
-    // nicht nur eine grosse zurueckgelegte Distanz. Ohne das musste man die
-    // Karte "brav" bis zur Schwelle ziehen, sonst schnappte sie zurueck -
-    // das fuehlte sich unnoetig zoegerlich an.
+    const ox=L0.x||0;
     const now=Date.now();
-    const dt=Math.max(now-dragVelocityRef.current.time,1);
-    const velocity=(offset.x-dragVelocityRef.current.x)/dt; // px/ms
-    const isFastFlick=Math.abs(velocity)>0.5&&Math.abs(offset.x)>15;
-    if(offset.x>SW||(isFastFlick&&offset.x>0))doSwipe('ch');
-    else if(offset.x<-SW||(isFastFlick&&offset.x<0))doSwipe('de');
+    const vr=dragVelocityRef.current||{};
+    const dt=Math.max((vr.time||now)-(vr.pt||vr.time||now),1);
+    const velocity=(now-(vr.time||now))>120?0:((vr.x||0)-(vr.px??vr.x??0))/dt; // px/ms
+    const isFastFlick=Math.abs(velocity)>0.5&&Math.abs(ox)>15;
+    if(ox>SW||(isFastFlick&&ox>0))doSwipe('ch');
+    else if(ox<-SW||(isFastFlick&&ox<0))doSwipe('de');
     else setOffset({x:0,y:0});
   }
 
@@ -2723,7 +2749,10 @@ function MainApp(){
   }
 
   async function doSwipe(dir){
-    if(!top||swipingRef.current)return;
+    if(!top)return;
+    // FX_HANG_FIX: zweiter Swipe waehrend der Flug-Animation - Karte nicht
+    // verschoben haengen lassen, sondern zuruecksetzen
+    if(swipingRef.current){setOffset({x:0,y:0});return;}
     if(dir==='ch')tapMedium();else tapLight();
     // Die geswipte Karte bleibt waehrend der Flug-Animation oben liegen und
     // wird erst danach aus dem Stapel genommen. Vorher wurde sie sofort
@@ -2819,8 +2848,23 @@ function MainApp(){
     // schnelles Ease-Out ohne Ueberschwingen.
     :{transform:'translateX(0) rotate(0deg)',transition:'transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94)'};
 
+  function missingSetupHint(){
+    const miss=[];
+    if(step===1){
+      if(!profile.name)miss.push(L('Name','name','nom','nombre'));
+      if(!isAllowedAge(profile.age))miss.push(L('Alter (ab 18)','age (18+)','âge (18+)','edad (18+)'));
+      if(!profile.city)miss.push(L('Stadt','city','ville','ciudad'));
+      if(!(avatarPreview||avatarUrl))miss.push(L('Profilbild','profile photo','photo de profil','foto de perfil'));
+    }
+    if(step===2&&!profile.style)miss.push(L('Kampfstil','fighting style','style de combat','estilo de combate'));
+    if(step===4){
+      if(!profile.coachGym)miss.push(L('Trainer-Gym','coaching gym','salle','gimnasio'));
+      if(!profile.coachStyles)miss.push(L('Trainer-Sportarten','coaching styles','styles enseignés','estilos'));
+    }
+    return L('Bitte noch ausfüllen: ','Please fill in: ','Merci de compléter : ','Completa: ')+(miss.join(', ')||'?');
+  }
   function canGo(){
-    if(step===1)return !!(profile.name&&profile.age&&profile.city&&(avatarPreview||avatarUrl)); // Profilbild wieder Pflicht
+    if(step===1)return !!(profile.name&&isAllowedAge(profile.age)&&profile.city&&(avatarPreview||avatarUrl)); // Profilbild wieder Pflicht
     if(step===2)return !!(profile.style);
     if(step===3)return true; // Alles optional auf Step 3
     if(step===4)return !!(profile.coachGym&&profile.coachStyles); // Trainer-Pflichtfelder
@@ -3656,13 +3700,14 @@ function MainApp(){
           {step>1&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,padding:'13px',borderRadius:8,background:'var(--fx-surface)',border:'1px solid var(--fx-border)',color:'var(--fx-muted)',fontFamily:'Inter,sans-serif',fontWeight:700,fontSize:14,cursor:'pointer'}}>{L('Zurueck', 'Back', 'Retour', 'Volver')}</button>}
           <div style={{flex:2,display:'flex',flexDirection:'column',gap:4}}>
             <button onClick={async()=>{
-              if(!canGo())return;
+              if(!canGo()){showMsg(missingSetupHint());return;}
               const maxStep=profile.isCoach?4:3;
               if(step<maxStep)setStep(s=>s+1);
               else await saveProfile();
             }} style={{width:'100%',padding:'13px',borderRadius:8,background:canGo()?`linear-gradient(135deg,#253B59,#345C85)`:'var(--fx-border)',border:'none',color:canGo()?'#fff':'var(--fx-muted)',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700,fontSize:18,letterSpacing:2,cursor:canGo()?'pointer':'not-allowed',transition:'all 0.2s'}}>
               {saving?t.saving:(step===3&&!profile.isCoach)||step===4?t.letsGo:t.next}
             </button>
+            {step===1&&String(profile.age||'').trim()!==''&&!isAllowedAge(profile.age)&&<div style={{color:RED,fontSize:11,textAlign:'center',fontWeight:600}}>{L('FIGHTER ist ab '+MIN_AGE+' Jahren. Bitte gib dein echtes Alter an.','FIGHTER is for ages '+MIN_AGE+'+. Please enter your real age.','FIGHTER est réservé aux '+MIN_AGE+' ans et plus. Indique ton âge réel.','FIGHTER es para mayores de '+MIN_AGE+'. Indica tu edad real.')}</div>}
             {step===1&&!(avatarPreview||avatarUrl)&&<div style={{color:RED,fontSize:10,textAlign:'center',fontWeight:600}}>{L('Profilbild hochladen um fortzufahren', 'Upload profile photo to continue', 'Télécharger une photo pour continuer', 'Sube una foto de perfil para continuar')}</div>}
           </div>
         </div>
@@ -3731,7 +3776,7 @@ function MainApp(){
 
   return(
     <ErrorBoundary>
-    <div style={{height:'100dvh',background:darkMode?'#111C2A':'#F3F5F7',fontFamily:'Inter,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd}>
+    <div style={{height:'100dvh',background:darkMode?'#111C2A':'#F3F5F7',fontFamily:'Inter,sans-serif',display:'flex',flexDirection:'column',overflow:'hidden'}} onMouseMove={dragMove} onMouseUp={dragEnd} onTouchMove={dragMove} onTouchEnd={dragEnd} onTouchCancel={dragCancel}>
       <style>{css}</style>
       {msg&&createPortal(<div style={{position:'fixed',top:60,left:'50%',transform:'translateX(-50%)',background:'#fff',border:'1px solid '+RED,borderRadius:20,padding:'10px 18px',color:'#101E35',fontSize:13,zIndex:9999,fontWeight:600,boxShadow:'0 4px 20px rgba(0,0,0,0.1)',whiteSpace:'pre-wrap',wordBreak:'break-word',maxWidth:'92vw',lineHeight:1.4}}>{msg}</div>,document.body)}
 
@@ -4002,7 +4047,7 @@ function MainApp(){
       )}
 
       {/* ── EQUIPMENT MODAL ── */}
-      {showEquipment&&(
+      {showEquipment&&createPortal(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0B1420':'#F3F5F7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',background:darkMode?'#111C2A':'#fff',borderBottom:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),position:'sticky',top:0,zIndex:10}}>
             <button onClick={()=>setShowEquipment(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
@@ -4017,9 +4062,9 @@ function MainApp(){
               onSuggest={()=>{setFeedbackType('wunsch');setFeedbackText('Equipment Empfehlung: ');setShowEquipment(false);setShowFeedbackModal(true);setFeedbackSent(false);}}/>
           </div>
         </div>
-      )}
+      ,document.body)}
 
-      {showSupplements&&(
+      {showSupplements&&createPortal(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0B1420':'#F3F5F7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,padding:'calc(14px + env(safe-area-inset-top)) 16px 14px',background:darkMode?'#111C2A':'#fff',borderBottom:'1px solid '+(darkMode?'#29394B':'#D5DCE5'),position:'sticky',top:0,zIndex:10}}>
             <button onClick={()=>setShowSupplements(false)} style={{background:'none',border:'none',color:RED,fontSize:20,cursor:'pointer',fontFamily:'Barlow Condensed,sans-serif',fontWeight:700}}>←</button>
@@ -4034,7 +4079,7 @@ function MainApp(){
               onSuggest={()=>{setFeedbackType('wunsch');setFeedbackText('Supplement Empfehlung: ');setShowSupplements(false);setShowFeedbackModal(true);setFeedbackSent(false);}}/>
           </div>
         </div>
-      )}
+      ,document.body)}
 
       {showNews&&(
         <div style={{position:'fixed',inset:0,background:darkMode?'#0B1420':'#F3F5F7',zIndex:900,display:'flex',flexDirection:'column',overflowY:'auto'}}>

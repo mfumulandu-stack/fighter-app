@@ -17,6 +17,7 @@ import React from 'react';
 // (In EquipmentScreen selbst ueberdecken die gleichnamigen Props diesen
 // Import - genau wie vorher in App.js.)
 import { SUPA_URL, SUPA_KEY } from './constants';
+import { openExternal, normalizeUrl } from './openExternal';
 import { computeBrandUnlockOrder, brandRank } from './rewardBrands';
 
 function EquipmentScreen({darkMode,appLang,SUPA_URL,SUPA_KEY,onSuggest,itemType='equipment',referralCount=0,onInvite}){
@@ -294,8 +295,11 @@ function EquipCard({eq,darkMode,RED,rank,referralCount=0,onInvite}){
         </div>
       </div>
       {eq.url&&(
-        <a href={eq.url} target='_blank' rel='noopener noreferrer'
-          onClick={()=>{
+        <a href={normalizeUrl(eq.url)||undefined} target='_blank' rel='noopener noreferrer'
+          onClick={(ev)=>{
+            // FX_HANG_FIX: selbst oeffnen (iOS ignoriert target=_blank teils)
+            ev.preventDefault();
+            openExternal(eq.url);
             // Klick zaehlen (still im Hintergrund, blockiert das Oeffnen nicht)
             fetch(SUPA_URL+'/functions/v1/track-equipment-click',{
               method:'POST',
