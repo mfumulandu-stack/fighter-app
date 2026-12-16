@@ -15,6 +15,7 @@ import { SUPA_URL, SUPA_KEY, RED } from './constants';
 import { dbSelect, dbInsert, uploadPhoto } from './supabaseApi';
 import { safeLocalNotification } from './notifications';
 import LineIcon from './LineIcon';
+import { replySnippet, isReplySwipe } from './chatReply'; // FX_CHAT_REPLY
 /* CHAT-ROADWORK */
 
 function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkMode,t,appLang,isAdmin}){
@@ -32,6 +33,46 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
   const [fightType,setFightType]=useState('Sparring');
   const [fightSent,setFightSent]=useState(false);
   const [otherTyping,setOtherTyping]=useState(false);
+  // FX_CHAT_REPLY: auf eine Nachricht antworten (nach rechts ziehen,
+  // lange druecken oder Doppelklick)
+  const L=(de,en,fr,es)=>(({de,en,fr,es})[appLang])||de;
+  const [replyTo,setReplyTo]=useState(null);
+  const [swipeMsg,setSwipeMsg]=useState({id:null,dx:0});
+  const msgTouchRef=useRef(null);
+  const inputRef=useRef(null);
+  function startReply(m){
+    if(!m||String(m.id).startsWith('tmp_'))return;
+    setReplyTo(m);
+    try{if(navigator.vibrate)navigator.vibrate(10);}catch{}
+    setTimeout(()=>{try{inputRef.current&&inputRef.current.focus();}catch{}},50);
+  }
+  function jumpTo(id){
+    const el=document.getElementById('msg-'+id);
+    if(!el)return;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.style.transition='background 0.3s';el.style.background='rgba(52,92,133,0.18)';
+    setTimeout(()=>{el.style.background='transparent';},900);
+  }
+  function msgTouchStart(m,e){
+    const t0=e.touches&&e.touches[0];if(!t0)return;
+    const lp=setTimeout(()=>{msgTouchRef.current&&(msgTouchRef.current.fired=true);startReply(m);setSwipeMsg({id:null,dx:0});},450);
+    msgTouchRef.current={id:m.id,x:t0.clientX,y:t0.clientY,lp,fired:false};
+  }
+  function msgTouchMove(m,e){
+    const r=msgTouchRef.current;const t0=e.touches&&e.touches[0];
+    if(!r||r.id!==m.id||!t0)return;
+    const dx=t0.clientX-r.x,dy=t0.clientY-r.y;
+    if(Math.abs(dx)>8||Math.abs(dy)>8)clearTimeout(r.lp);
+    if(dx>0&&Math.abs(dy)<40)setSwipeMsg({id:m.id,dx:Math.min(dx,90)});
+    r.dx=dx;r.dy=dy;
+  }
+  function msgTouchEnd(m){
+    const r=msgTouchRef.current;msgTouchRef.current=null;
+    if(!r)return;
+    clearTimeout(r.lp);
+    if(!r.fired&&isReplySwipe(r.dx||0,r.dy||0))startReply(m);
+    setSwipeMsg({id:null,dx:0});
+  }
   const endRef=useRef(null);
   const pollRef=useRef(null);
   const typingRef=useRef(null);
@@ -138,22 +179,10 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
         body:JSON.stringify({recipientUserId,title,body})
       });
       const d=await r.json().catch(()=>({}));
-      if(isAdmin&&typeof window!=='undefined'){
-        const el=document.createElement('div');
-        el.textContent='🔔 Push-Diagnose (Nachricht): '+JSON.stringify(d).slice(0,200);
-        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#101E35;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
-        document.body.appendChild(el);
-        setTimeout(()=>el.remove(),6000);
-      }
+      // Diagnose nur noch in der Konsole (der Hinweis kam bei jeder Nachricht)
+      if(isAdmin)console.log('Push-Diagnose (Nachricht)',d);
     }catch(err){
       console.error('sendPushTo Fehler (Nachricht)',err);
-      if(isAdmin&&typeof window!=='undefined'){
-        const el=document.createElement('div');
-        el.textContent='❌ Push-Fehler (Nachricht): '+err.message;
-        el.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#345C85;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.3)';
-        document.body.appendChild(el);
-        setTimeout(()=>el.remove(),6000);
-      }
     }
   }
 
@@ -205,14 +234,17 @@ function ChatOverlay({match,myProfileId,myName,token,onClose,onViewProfile,darkM
   async function send(){
     if(!input.trim())return;
     const text=input.trim();setInput('');
+    const rep=replyTo;setReplyTo(null);
     sendTypingStatus(false);
     clearTimeout(typingRef.current);
     // Sofort optimistisch anzeigen
     const tmpId='tmp_'+Date.now();
-    const tmp={id:tmpId,match_id:match.id,sender_id:myProfileId,content:text,created_at:new Date().toISOString()};
+    const tmp={id:tmpId,match_id:match.id,sender_id:myProfileId,content:text,created_at:new Date().toISOString(),reply_to_id:rep?rep.id:null};
     setMessages(m=>[...m,tmp]);
     try{
-      const saved=await dbInsert('messages',{match_id:match.id,sender_id:myProfileId,content:text},token);
+      let saved=await dbInsert('messages',rep?{match_id:match.id,sender_id:myProfileId,content:text,reply_to_id:rep.id}:{match_id:match.id,sender_id:myProfileId,content:text},token);
+      // Spalte reply_to_id noch nicht angelegt: ohne Bezug senden statt Nachricht zu verlieren
+      if(rep&&!(Array.isArray(saved)&&saved[0]))saved=await dbInsert('messages',{match_id:match.id,sender_id:myProfileId,content:text},token);
       // tmp durch echte Nachricht ersetzen
       if(Array.isArray(saved)&&saved[0]){
         setMessages(m=>m.map(msg=>msg.id===tmpId?saved[0]:msg));
@@ -530,7 +562,11 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
           }
 
           return(
-            <div key={m.id} style={{display:'flex',justifyContent:isMe?'flex-end':'flex-start',alignItems:'flex-end',gap:6}}>
+            <div key={m.id} id={'msg-'+m.id}
+              onTouchStart={e=>msgTouchStart(m,e)} onTouchMove={e=>msgTouchMove(m,e)} onTouchEnd={()=>msgTouchEnd(m)} onTouchCancel={()=>msgTouchEnd(m)}
+              onDoubleClick={()=>startReply(m)} onContextMenu={e=>{e.preventDefault();startReply(m);}}
+              style={{display:'flex',justifyContent:isMe?'flex-end':'flex-start',alignItems:'flex-end',gap:6,position:'relative',borderRadius:10,transform:swipeMsg.id===m.id?'translateX('+swipeMsg.dx+'px)':'none',transition:swipeMsg.id===m.id?'none':'transform 0.2s ease',WebkitUserSelect:'none',userSelect:'none',WebkitTouchCallout:'none'}}>
+              {swipeMsg.id===m.id&&swipeMsg.dx>20&&<div aria-hidden='true' style={{position:'absolute',left:-34,top:'50%',marginTop:-13,width:26,height:26,borderRadius:'50%',background:C.el,color:C.mu,display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,opacity:Math.min(1,swipeMsg.dx/60)}}>↩</div>}
               {!isMe&&(
                 <div onClick={()=>setShowProfilePanel(true)} style={{cursor:'pointer',flexShrink:0}}>
                   {other?.avatar_url
@@ -539,6 +575,11 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
                 </div>
               )}
               <div style={{maxWidth:'72%',padding:m.image_url?'6px':'9px 13px',borderRadius:isMe?'14px 14px 3px 14px':'14px 14px 14px 3px',background:isMe?'linear-gradient(135deg,#253B59,#345C85)':C.surf,color:isMe?'#F5F6F8':C.tx,fontSize:14,border:isMe?'none':'1px solid '+C.bd,boxShadow:'none',overflow:'hidden'}}>
+                {m.reply_to_id&&(()=>{const orig=messages.find(x=>x.id===m.reply_to_id);return(
+                  <div onClick={e=>{e.stopPropagation();jumpTo(m.reply_to_id);}} style={{borderLeft:'3px solid '+(isMe?'rgba(245,246,248,0.7)':accent),background:isMe?'rgba(255,255,255,0.12)':C.el,borderRadius:6,padding:'4px 8px',marginBottom:6,cursor:'pointer'}}>
+                    <div style={{fontSize:11,fontWeight:700,color:isMe?'#F5F6F8':accent}}>{orig?(orig.sender_id===myProfileId?L('Du','You','Toi','Tú'):(other?.name||'').split(' ')[0]):''}</div>
+                    <div style={{fontSize:12,opacity:0.85,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:220}}>{orig?replySnippet(orig,60):L('Nachricht','Message','Message','Mensaje')}</div>
+                  </div>);})()}
                 {m.image_url&&(
                   <img loading="lazy" src={m.image_url} onClick={()=>setLightboxImg(m.image_url)} style={{width:'100%',maxWidth:220,borderRadius:10,display:'block',cursor:'zoom-in',marginBottom:m.content?6:0}} alt=''/>
                 )}
@@ -576,6 +617,15 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
           ⚔️ FIGHT REQUEST SENDEN
         </button>
       </div>
+      {replyTo&&(
+        <div style={{padding:'8px 12px 0',background:C.surf,display:'flex',alignItems:'center',gap:10}}>
+          <div style={{flex:1,minWidth:0,borderLeft:'3px solid '+accent,background:C.el,borderRadius:8,padding:'6px 10px'}}>
+            <div style={{fontSize:11,fontWeight:700,color:accent}}>{L('Antwort an ','Replying to ','Réponse à ','Respuesta a ')}{replyTo.sender_id===myProfileId?L('dich','yourself','toi','ti'):(other?.name||'').split(' ')[0]}</div>
+            <div style={{fontSize:12,color:C.mu,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{replySnippet(replyTo,70)}</div>
+          </div>
+          <button onClick={()=>setReplyTo(null)} aria-label={L('Antwort abbrechen','Cancel reply','Annuler','Cancelar')} style={{width:32,height:32,borderRadius:'50%',background:C.el,border:'none',color:C.mu,fontSize:16,cursor:'pointer',flexShrink:0}}>✕</button>
+        </div>
+      )}
       <div style={{padding:'6px 12px calc(10px + env(safe-area-inset-bottom))',background:C.surf,display:'flex',gap:8,alignItems:'flex-end'}}>
         <label style={{width:42,height:42,borderRadius:'50%',background:C.bg,border:'1px solid '+C.bd,color:C.mu,fontSize:18,cursor:sendingPhoto?'not-allowed':'pointer',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,opacity:sendingPhoto?0.5:1}}>
           {sendingPhoto?'…':<LineIcon name='camera' size={19}/>}
@@ -590,7 +640,7 @@ Leider kann ich diesen Termin nicht wahrnehmen.`;
                 }else{sendTypingStatus(false);}
               }}
           onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}}}
-          placeholder={t.message} rows={1}
+          ref={inputRef} placeholder={t.message} rows={1}
           style={{flex:1,background:C.el,border:'1px solid '+C.bd,borderRadius:20,padding:'11px 14px',fontSize:16,color:C.tx,maxHeight:96,outline:'none'}}/>
         <button onClick={send} disabled={!input.trim()}
           style={{width:42,height:42,borderRadius:'50%',background:input.trim()?'linear-gradient(135deg,#253B59,#345C85)':C.el,border:'none',color:input.trim()?'#fff':'#89919D',fontSize:17,cursor:input.trim()?'pointer':'not-allowed',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
